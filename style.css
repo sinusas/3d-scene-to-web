@@ -5,7 +5,7 @@
 :root {
   --background: #ffffff;   /* the page */
   --text:       #111418;   /* writing */
-  --quiet-text: #5b6470;   /* small grey notes */
+  --quiet-text: #5b6470;   /* small gray notes */
   --line:       #dde1e6;   /* thin lines between things */
   --panel:      #f4f6f8;   /* light boxes */
   --code-back:  #0e1116;   /* behind code */
@@ -40,7 +40,7 @@ body {
   line-height: 1.55;
 }
 
-/* The top and the main part: a readable width, centred, never touching the edges */
+/* The top and the main part: a readable width, centered, never touching the edges */
 header,
 main {
   max-width: 1180px;
@@ -154,7 +154,7 @@ kbd {
   color: var(--quiet-text);
 }
 
-/* Each station: a white circle with a thick coloured border */
+/* Each station: a white circle with a thick colored border */
 .circle {
   display: block;
   width: 66px;
@@ -174,7 +174,7 @@ kbd {
   transform: scale(1.08);
 }
 
-/* Border colours: each part of the page has a class for its app */
+/* Border colors: each part of the page has a class for its app */
 .maya .circle,
 .maya .number {
   border-color: var(--maya);

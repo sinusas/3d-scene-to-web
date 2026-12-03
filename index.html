@@ -67,15 +67,15 @@
                             <li>Delete or hide anything you don't want online: test cubes, a giant floor far away,
                                 extra copies. The viewer zooms out to fit <b>everything</b>, so one stray object
                                 makes your scene look tiny.</li>
-                            <li>Used the Mr. Sinusas character? Press <kbd>6</kbd> over the viewport. If he's grey
-                                or white instead of in colour, do <a href="#textures">Fix the character's textures</a> first.</li>
+                            <li>Used the Mr. Sinusas character? Press <kbd>6</kbd> over the viewport. If he's gray
+                                or white instead of in color, do <a href="#textures">Fix the character's textures</a> first.</li>
                             <li>Save: <b>File › Save Scene</b>.</li>
                         </ol>
                     </div>
                     <div class="box">
                         <h3>What comes across, and what doesn't</h3>
                         <ul>
-                            <li>Comes across: models, colours, shine, glass, the hand and character rigs and
+                            <li>Comes across: models, colors, shine, glass, the hand and character rigs and
                                 their textures, and all your keyframed animation.</li>
                             <li>Doesn't: cameras, lights, Arnold render settings. Visitors move their own camera
                                 and the scene gets soft studio light.</li>
@@ -260,7 +260,7 @@
                             </div>
                             <div class="code">
                                 <div class="code-label">CSS <button class="copy-button" data-copy="scene-css">Copy</button></div>
-                                <pre id="scene-css">/* The 3D viewer's size and the colour behind your scene */
+                                <pre id="scene-css">/* The 3D viewer's size and the color behind your scene */
 model-viewer {
     width: 100%;
     height: 480px;
@@ -281,7 +281,7 @@ model-viewer {
                             <tr><td><code>exposure="1.3"</code></td><td>Brighter (above 1) or darker (below 1).</td></tr>
                             <tr><td><code>shadow-intensity="1"</code></td><td>Shadow under the scene, from 0 (none) to 1 (strong).</td></tr>
                             <tr><td><code>poster="media/render.webp"</code></td><td>Shows a picture while the 3D file loads.</td></tr>
-                            <tr><td>CSS <code>height</code>, <code>background-color</code></td><td>How tall the viewer is, and the colour behind your scene. Use a variable from your palette.</td></tr>
+                            <tr><td>CSS <code>height</code>, <code>background-color</code></td><td>How tall the viewer is, and the color behind your scene. Use a variable from your palette.</td></tr>
                         </table>
                     </div>
                 </div>
@@ -352,7 +352,7 @@ video {
                         <p>The Mr. Sinusas character gets his skin, face, eyes, hair, glasses and watch from six
                             pictures in the <code>sourceimages</code> folder of the project you downloaded with him.
                             Your scene remembers exactly where that folder was: in Downloads, on the Mac you used that day.
-                            On another Mac, or once Downloads is cleaned out, Maya can't find them and he turns grey or white.</p>
+                            On another Mac, or once Downloads is cleaned out, Maya can't find them and he turns gray or white.</p>
                         <h3>Fix it once, for good</h3>
                         <ol>
                             <li>Get the project folder you downloaded with the character (<code>MayaProject_wChar</code>,
@@ -361,7 +361,7 @@ video {
                             <li><b>File › Set Project…</b>, choose that project folder, click <b>Set</b>.</li>
                             <li><b>Windows › General Editors › File Path Editor</b>. Missing pictures are listed in red.</li>
                             <li>Select them all, click <b>Repath</b> and choose the project's <code>sourceimages</code> folder.</li>
-                            <li>Press <kbd>6</kbd> over the viewport: he should be in colour. Save.</li>
+                            <li>Press <kbd>6</kbd> over the viewport: he should be in color. Save.</li>
                         </ol>
                     </div>
                     <div class="box">
@@ -392,8 +392,8 @@ video {
                         <table>
                             <tr><th>You see</th><th>Fix</th></tr>
                             <tr><td>Empty box</td><td>Opened by double-clicking? That's normal until your page is on GitHub Pages (step 5). Online: check <code>src="media/model.glb"</code> letter for letter, including capitals, and that the file is uploaded.</td></tr>
-                            <tr><td>Everything is white or grey</td><td>The materials weren't translated. Export again with the script in step 2.</td></tr>
-                            <tr><td>The character is white or grey</td><td>Maya can't find his pictures: <a href="#textures">fix the textures</a>, then export again.</td></tr>
+                            <tr><td>Everything is white or gray</td><td>The materials weren't translated. Export again with the script in step 2.</td></tr>
+                            <tr><td>The character is white or gray</td><td>Maya can't find his pictures: <a href="#textures">fix the textures</a>, then export again.</td></tr>
                             <tr><td>Everything looks matte</td><td>Run blender_to_glb.py in step 3 instead of exporting from the menu.</td></tr>
                             <tr><td>Only one thing moves</td><td>Export again from Blender with Animation › Mode set to <b>Active actions merged</b> (the script does this).</td></tr>
                             <tr><td>Nothing moves, or a character stands in a T-pose</td><td>Your timeline is too short, or the animation wasn't baked. Use the script in step 2.</td></tr>

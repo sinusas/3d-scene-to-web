@@ -9,7 +9,7 @@ IN THE TERMINAL:
   mayapy maya_to_fbx.py "My Scene.mb" out.fbx
 
 What it does: finds the character's texture images if they moved. Blender can't read standardSurface / openPBR / Arnold materials from an
-FBX, so it copies each one's colour onto a plain Lambert and saves its roughness and
+FBX, so it copies each one's color onto a plain Lambert and saves its roughness and
 metalness in a note that blender_to_glb.py puts back. It also bakes the timeline's
 animation and leaves out cameras and lights.
 """
@@ -52,7 +52,7 @@ def find_textures(scene_path):
                 mc.setAttr(node + ".fileTextureName", os.path.join(place, name), type="string")
                 fixed += 1
                 break
-        else:                                       # only colour images matter on the web
+        else:                                       # only color images matter on the web
             used = mc.listConnections(node + ".outColor", source=False, destination=True, plugs=True) or []
             if any(u.endswith((".baseColor", ".color")) for u in used):
                 missing.append(name)
@@ -60,7 +60,7 @@ def find_textures(scene_path):
     return sorted(set(missing))
 
 def lambert_everything():
-    """Give FBX a colour it understands (Lambert) and keep the standardSurface / openPBR
+    """Give FBX a color it understands (Lambert) and keep the standardSurface / openPBR
     roughness and metalness in a note that blender_to_glb.py puts back."""
     extra = {}
     for se in mc.ls(type="shadingEngine"):
@@ -74,7 +74,7 @@ def lambert_everything():
                     return v[0] if isinstance(v, list) else v
             return default
         col = get("baseColor", "color", default=(0.6, 0.6, 0.6))
-        tex = None                                  # an image texture plugged into the colour
+        tex = None                                  # an image texture plugged into the color
         for a in ("baseColor", "color"):
             if mc.objExists(sh + "." + a):
                 src = mc.listConnections(sh + "." + a, source=True, destination=False, plugs=True)
@@ -92,7 +92,7 @@ def lambert_everything():
         if tex:
             try:
                 mc.connectAttr(tex, lam + ".color", force=True)
-            except Exception:                       # not a colour output: neutral grey instead
+            except Exception:                       # not a color output: neutral gray instead
                 mc.setAttr(lam + ".color", 0.62, 0.6, 0.57, type="double3")
         if glass:
             mc.setAttr(lam + ".transparency", *[min(0.85, glass)] * 3, type="double3")
