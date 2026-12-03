@@ -1,0 +1,465 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap');
+/* 1. The font, from Google Fonts by @import (it must stay the FIRST line of the file). */
+
+/* 2. The palette and fonts, as variables. */
+:root {
+  --background: #ffffff;   /* the page */
+  --text:       #111418;   /* writing */
+  --quiet-text: #5b6470;   /* small grey notes */
+  --line:       #dde1e6;   /* thin lines between things */
+  --panel:      #f4f6f8;   /* light boxes */
+  --code-back:  #0e1116;   /* behind code */
+  --code-text:  #e9edf2;   /* code */
+  --code-label: #9aa4b1;   /* the name above a code box */
+  --maya:       #0a5cff;   /* blue: steps in Maya */
+  --blender:    #ffb400;   /* orange: Blender */
+  --web:        #00a05a;   /* green: your website */
+  --warning:    #e6261f;   /* red: warnings */
+
+  --heading-font: "Figtree", sans-serif;
+  --body-font:    "Figtree", sans-serif;
+  --code-font:    Menlo, Consolas, monospace;   /* fonts already on the computer, for code */
+}
+
+/* 3. Below here, use the names: no hex codes, no font names. */
+
+
+/* ---------- The whole page ---------- */
+
+/* NEW: makes width include padding and border, so sizes add up the way you expect */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--background);
+  color: var(--text);
+  font-family: var(--body-font);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+/* The top and the main part: a readable width, centred, never touching the edges */
+header,
+main {
+  max-width: 1180px;
+  margin: auto;
+  padding: 0 24px;
+}
+
+h1, h2, h3 {
+  font-family: var(--heading-font);
+}
+
+h1 {
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.05;
+  margin: 48px 0 12px;
+}
+
+h2 {
+  font-size: 26px;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+h3 {
+  font-size: 17px;
+  margin: 18px 0 6px;
+}
+
+p {
+  margin: 0 0 10px;
+}
+
+li {
+  margin: 4px 0;
+}
+
+a {
+  color: var(--maya);
+}
+
+/* Bits of code inside a sentence */
+code {
+  font-family: var(--code-font);
+  font-size: 14px;
+  background-color: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0 4px;
+  overflow-wrap: anywhere;   /* NEW: a long path can break onto the next line */
+}
+
+/* Keys to press, like ⌘ Cmd and Return */
+kbd {
+  font-family: var(--body-font);
+  font-size: 13px;
+  font-weight: 600;
+  background-color: var(--panel);
+  border: 1px solid var(--line);
+  border-bottom: 3px solid var(--line);
+  border-radius: 5px;
+  padding: 0 6px;
+}
+
+.intro {
+  font-size: 18px;
+  color: var(--quiet-text);
+  max-width: 640px;
+}
+
+.small {
+  font-size: 14px;
+  color: var(--quiet-text);
+}
+
+
+/* ---------- The route of five steps at the top ---------- */
+
+/* NEW: display: flex puts the five stops side by side in a row */
+.route {
+  display: flex;
+  position: relative;   /* NEW: lets the track below be placed exactly inside it */
+  margin: 32px 0 8px;
+}
+
+/* The thick line behind the circles.
+   NEW: position: absolute places it exactly, measured from the edges of .route.
+   NEW: linear-gradient paints blue, then orange, then green, with hard edges between them. */
+.track {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 27px;
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(to right, var(--maya) 25%, var(--blender) 25%, var(--blender) 62%, var(--web) 62%);
+}
+
+.stop {
+  flex: 1;              /* NEW: every stop gets an equal share of the row */
+  position: relative;   /* NEW: keeps the stops on top of the track */
+  text-align: center;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.stop small {
+  display: block;       /* NEW: block puts it on its own line */
+  font-size: 13px;
+  color: var(--quiet-text);
+}
+
+/* Each station: a white circle with a thick coloured border */
+.circle {
+  display: block;
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 10px;
+  border: 9px solid;
+  border-radius: 50%;
+  background-color: var(--background);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 48px;    /* the number in the middle, top to bottom */
+  text-align: center;   /* and left to right */
+}
+
+/* NEW: transform: scale makes it 8% bigger while your pointer's over the stop */
+.stop:hover .circle {
+  transform: scale(1.08);
+}
+
+/* Border colours: each part of the page has a class for its app */
+.maya .circle,
+.maya .number {
+  border-color: var(--maya);
+}
+
+.blender .circle,
+.blender .number {
+  border-color: var(--blender);
+}
+
+.web .circle,
+.web .number {
+  border-color: var(--web);
+}
+
+.help .number {
+  border-color: var(--warning);
+}
+
+
+/* ---------- The menus / Terminal switch ---------- */
+
+.switch {
+  display: flex;
+  flex-wrap: wrap;        /* NEW: things move to the next line when there isn't room */
+  align-items: center;    /* NEW: lines them up through their middles */
+  gap: 8px;               /* NEW: space between them */
+  margin-top: 28px;
+}
+
+.switch-button {
+  font-family: var(--body-font);
+  font-size: 16px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border: 2px solid var(--text);
+  border-radius: 999px;   /* a huge number makes round "pill" ends */
+  background-color: var(--background);
+  color: var(--text);
+  cursor: pointer;        /* NEW: the pointing-hand cursor, like on a link */
+}
+
+/* script.js gives the chosen button the class "selected" */
+.selected {
+  background-color: var(--text);
+  color: var(--background);
+}
+
+.hint {
+  font-size: 14px;
+  color: var(--quiet-text);
+  margin-left: 8px;
+}
+
+.more {
+  margin: 20px 0 8px;
+  font-size: 15px;
+}
+
+/* Only one way of working shows at a time.
+   NEW: display: none hides something completely.
+   script.js adds the class "terminal-mode" to <body> when "Use the Terminal" is picked. */
+.terminal-way {
+  display: none;
+}
+
+.terminal-mode .terminal-way {
+  display: block;
+}
+
+.terminal-mode .menus-way {
+  display: none;
+}
+
+
+/* ---------- Each step ---------- */
+
+/* The circled number on the left, everything else on the right */
+.step {
+  display: flex;
+  gap: 18px;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+}
+
+.number {
+  flex: none;             /* NEW: never squeeze the circle smaller */
+  width: 52px;
+  height: 52px;
+  border: 8px solid;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 36px;
+  text-align: center;
+}
+
+.content {
+  flex: 1;                /* NEW: take all the space that's left */
+  min-width: 0;           /* NEW: lets a wide code box scroll instead of stretching the page */
+}
+
+/* NEW: display: grid with two equal columns (they stack on phones: see the end of the file) */
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;     /* NEW: each column only as tall as what's in it */
+}
+
+/* Same reason as .content above: long code lines can't stretch a column */
+.columns div {
+  min-width: 0;
+}
+
+/* A light box for side notes */
+.box {
+  background-color: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.box h3 {
+  margin-top: 0;
+}
+
+.warning {
+  border-left: 6px solid var(--warning);
+}
+
+
+/* ---------- Code boxes with a Copy button ---------- */
+
+.code {
+  margin-bottom: 14px;
+}
+
+/* The dark strip on top, with the file's name on the left and Copy on the right */
+.code-label {
+  display: flex;
+  justify-content: space-between;   /* NEW: pushes the two things to opposite ends */
+  align-items: center;
+  background-color: var(--code-back);
+  color: var(--code-label);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 8px 0 16px;
+  border-radius: 10px 10px 0 0;     /* four corners, clockwise from top left: only the top ones round */
+}
+
+/* NEW: <pre> keeps every space and line break exactly as typed. Good for code. */
+pre {
+  margin: 0;
+  background-color: var(--code-back);
+  color: var(--code-text);
+  font-family: var(--code-font);
+  font-size: 13.5px;
+  line-height: 1.55;
+  padding: 10px 16px 14px;
+  border-radius: 0 0 10px 10px;
+  overflow: auto;        /* NEW: too long or too tall? It scrolls instead of spilling out */
+}
+
+/* The two long scripts: never taller than 300px, scroll to see the rest */
+.long {
+  max-height: 300px;
+}
+
+/* Terminal commands wrap onto the next line, so you can see the whole thing */
+.wrap {
+  white-space: pre-wrap;   /* NEW: keep the spaces like <pre>, but allow wrapping */
+  word-break: break-all;   /* NEW: break anywhere, even in the middle of a long path */
+}
+
+.copy-button {
+  font-family: var(--body-font);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border: 1px solid var(--quiet-text);
+  border-radius: 6px;
+  background-color: var(--code-back);
+  color: var(--code-text);
+  cursor: pointer;
+}
+
+/* script.js adds "copied" for two seconds after a click */
+.copied {
+  background-color: var(--web);
+  border-color: var(--web);
+}
+
+
+/* ---------- The folder picture in step 4 ---------- */
+
+.folders {
+  background-color: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.folders b {
+  color: var(--web);
+}
+
+
+/* ---------- Tables ---------- */
+
+/* A wide table scrolls sideways on a phone instead of breaking the page */
+.table-scroll {
+  overflow: auto;
+}
+
+table {
+  border-collapse: collapse;   /* NEW: one line between cells instead of two */
+  width: 100%;
+  font-size: 15px;
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: top;         /* NEW: text starts at the top of each cell */
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--quiet-text);
+}
+
+
+/* ---------- Phones and narrow windows ----------
+   NEW: @media: the rules inside only count when the window is 700px wide or less. */
+@media (max-width: 700px) {
+
+  h1 {
+    font-size: 34px;
+    margin-top: 28px;
+  }
+
+  /* One column: the second goes under the first */
+  .columns {
+    grid-template-columns: 1fr;
+  }
+
+  /* The route turns from a row into a column, with the track running down the left */
+  .route {
+    flex-direction: column;   /* NEW: flex stacks things top to bottom instead of left to right */
+    gap: 14px;
+  }
+
+  .track {
+    left: 27px;
+    right: auto;
+    top: 20px;
+    bottom: 20px;
+    width: 12px;
+    height: auto;
+    background: linear-gradient(to bottom, var(--maya) 30%, var(--blender) 30%, var(--blender) 62%, var(--web) 62%);
+  }
+
+  .stop {
+    text-align: left;
+    padding-left: 80px;   /* room for the circle on the left */
+    min-height: 66px;
+  }
+
+  .circle {
+    position: absolute;
+    left: 0;
+    top: 0;
+    margin: 0;
+  }
+
+  /* The circled number goes above its step instead of beside it */
+  .step {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
