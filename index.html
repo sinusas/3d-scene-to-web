@@ -228,23 +228,42 @@ curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
                 <div class="content columns">
                     <div>
                         <h2>Put model.glb in your media folder</h2>
-                        <p>Your <code>media</code> folder is next to <code>blackbox.html</code>, with your images.</p>
+                        <p>Your <code>media</code> folder is next to <code>blackbox.html</code>, with your images.
+                            Drag <code>model.glb</code> there in Finder, or in Terminal (still in your scene's folder):</p>
+                        <div class="code">
+                            <div class="code-label">Terminal: copy it into media <button class="copy-button" data-copy="copy-model">Copy</button></div>
+                            <pre id="copy-model" class="wrap">cp model.glb ~/Desktop/blackbox_yourname/media/</pre>
+                        </div>
                         <ul>
                             <li>No spaces in file names. Use lowercase letters, numbers and dashes.</li>
                             <li>Capitals must match exactly. On the web, <code>Model.glb</code> and
                                 <code>model.glb</code> are different files.</li>
                             <li>Most scenes come out under 1 MB. GitHub's website takes files up to 25 MB.</li>
                         </ul>
+                        <div class="box warning">
+                            <h3>Only what your page shows goes in your website folder</h3>
+                            <p>Everything in <code>blackbox_yourname</code> goes onto GitHub next class, where anyone
+                                can see it. Your Maya project, the .mb, the .fbx and the two .py scripts stay where they are,
+                                <b>outside</b> it: they're big, and your page doesn't use them.</p>
+                        </div>
                     </div>
                     <!-- A picture of the folders, typed as text -->
-                    <pre class="folders">blackbox/
-    blackbox.html
-    style.css
-    favicon.png
-    media/
-        <b>model.glb</b>
-        <b>animation.mp4</b>
-        photo.webp</pre>
+                    <pre class="folders">Desktop/
+    <b>blackbox_yourname/</b>      ← your website: goes on GitHub
+        blackbox.html
+        style.css
+        favicon.png
+        media/
+            <b>model.glb</b>
+            <b>animation.mp4</b>
+            photo.jpg
+
+    MayaProject_wChar/      ← stays on your Mac
+        scenes/
+            My Scene.mb
+            my-scene.fbx
+            maya_to_fbx.py
+            blender_to_glb.py</pre>
                 </div>
             </section>
 
@@ -306,7 +325,7 @@ model-viewer {
                             <tr><td><code>camera-orbit="30deg 70deg 90%"</code></td><td>Starting view: turn left or right, angle from above, distance (a smaller % is closer).</td></tr>
                             <tr><td><code>exposure="1.3"</code></td><td>Brighter (above 1) or darker (below 1).</td></tr>
                             <tr><td><code>shadow-intensity="1"</code></td><td>Shadow under the scene, from 0 (none) to 1 (strong).</td></tr>
-                            <tr><td><code>poster="media/render.webp"</code></td><td>Shows a picture while the 3D file loads.</td></tr>
+                            <tr><td><code>poster="media/render.jpg"</code></td><td>Shows a picture while the 3D file loads.</td></tr>
                             <tr><td>CSS <code>height</code>, <code>background-color</code></td><td>How tall the viewer is, and the color behind your scene. Use a variable from your palette.</td></tr>
                         </table>
                     </div>
