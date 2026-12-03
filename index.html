@@ -195,9 +195,9 @@ curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
                         </div>
                         <div>
                             <div class="code change">
-                                <div class="change-note">✏️ Click the red part and type <b>your</b> FBX's name (the end of the <code>Wrote …</code> line from step 2), then Copy.</div>
+                                <div class="change-note">✏️ Click the red part and type <b>your</b> FBX's name (the end of the <code>Wrote …</code> line from step 2), then Copy. The quotes stay.</div>
                                 <div class="code-label">Terminal: make model.glb <button class="copy-button" data-copy="blender-command">Copy</button></div>
-                                <pre id="blender-command" class="wrap">/Applications/Blender.app/Contents/MacOS/Blender -b --python blender_to_glb.py -- <mark class="change" data-field="fbx" contenteditable="plaintext-only" spellcheck="false">my-scene.fbx</mark> model.glb</pre>
+                                <pre id="blender-command" class="wrap">/Applications/Blender.app/Contents/MacOS/Blender -b --python blender_to_glb.py -- "<mark class="change" data-field="fbx" contenteditable="plaintext-only" spellcheck="false">my-scene.fbx</mark>" model.glb</pre>
                             </div>
                             <div class="box">
                                 <h3>What's in this command?</h3>
@@ -206,7 +206,7 @@ curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
                                     <li><code>-b</code>: "background": no window.</li>
                                     <li><code>--python blender_to_glb.py</code>: run this script.</li>
                                     <li><code>--</code>: everything after this is for the script, not for Blender.</li>
-                                    <li><code>my-scene.fbx model.glb</code>: the file to read, then the file to make. Use your FBX's
+                                    <li><code>"my-scene.fbx" model.glb</code>: the file to read, then the file to make. The quotes keep a name with spaces in one piece. Use your FBX's
                                         name: the end of the <code>Wrote …</code> line step 2 printed.</li>
                                 </ul>
                             </div>
@@ -226,9 +226,9 @@ curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
                             paste the <b>copy it into media</b> box, with your folder's name instead of
                             <code>blackbox_yourname</code>:</p>
                         <div class="code change">
-                            <div class="change-note">✏️ Click the red part and type <b>your</b> website folder's name, then Copy.</div>
+                            <div class="change-note">✏️ Click the red part and type <b>your</b> website folder's name, then Copy. The quotes stay.</div>
                             <div class="code-label">Terminal: copy it into media <button class="copy-button" data-copy="copy-model">Copy</button></div>
-                            <pre id="copy-model" class="wrap">cp model.glb ~/Desktop/<mark class="change" data-field="folder" contenteditable="plaintext-only" spellcheck="false">blackbox_yourname</mark>/media/</pre>
+                            <pre id="copy-model" class="wrap">cp model.glb ~/Desktop/"<mark class="change" data-field="folder" contenteditable="plaintext-only" spellcheck="false">blackbox_yourname</mark>"/media/</pre>
                         </div>
                         <ul>
                             <li>No spaces in file names. Use lowercase letters, numbers and dashes.</li>
@@ -459,9 +459,9 @@ video {
                         </div>
                         <div>
                             <div class="code change">
-                                <div class="change-note">✏️ Click the red part and type <b>your</b> website folder's name, then Copy.</div>
+                                <div class="change-note">✏️ Click the red part and type <b>your</b> website folder's name, then Copy. The quotes stay.</div>
                                 <div class="code-label">Terminal: go to your website folder <button class="copy-button" data-copy="go-to-site">Copy</button></div>
-                                <pre id="go-to-site" class="wrap">cd ~/Desktop/<mark class="change" data-field="folder" contenteditable="plaintext-only" spellcheck="false">blackbox_yourname</mark></pre>
+                                <pre id="go-to-site" class="wrap">cd ~/Desktop/"<mark class="change" data-field="folder" contenteditable="plaintext-only" spellcheck="false">blackbox_yourname</mark>"</pre>
                             </div>
                             <div class="code">
                                 <div class="code-label">Terminal: shrink <button class="copy-button" data-copy="shrink-command">Copy</button></div>
