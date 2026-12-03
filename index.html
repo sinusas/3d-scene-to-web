@@ -45,6 +45,7 @@
             <p class="more">
                 Also here:
                 <a href="#video">Add your animation video</a> ·
+                <a href="#diagram">Add your animated diagram</a> ·
                 <a href="#shrink">Shrink your pictures</a> ·
                 <a href="#textures">Fix the character's textures</a> ·
                 <a href="#help">If something looks wrong</a>
@@ -256,6 +257,7 @@ curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
         media/
             <b>model.glb</b>
             <b>animation.mp4</b>
+            <b>diagram.gif</b>
             photo.jpg
 
     MayaProject_wChar/      ← stays on your Mac
@@ -383,6 +385,50 @@ video {
                             <b>avfoundation</b> (or <b>qt</b>), Encoding <b>H.264</b>, Display size <b>Custom 1280 × 720</b>,
                             tick <b>Save to file</b>, name it <code>animation</code>, and click <b>Playblast</b>. You get a
                             <code>.mov</code>: use <code>src="media/animation.mov"</code>.</p>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ===== The animated diagram ===== -->
+            <section class="step web" id="diagram">
+                <div class="number">✎</div>
+                <div class="content">
+                    <div class="columns">
+                        <div>
+                            <h2>Add your animated diagram</h2>
+                            <p>Your Animated 2D Diagram of the black box from last quarter can go on your page too,
+                                as a GIF: it plays by itself, like a tiny video, and it's just an <code>&lt;img&gt;</code>.</p>
+                            <ol>
+                                <li>In Google Classroom, open <b>Animated 2D Diagram of Black Box Model</b>. Under
+                                    <b>Your work</b>, download your <code>.psd</code>.</li>
+                                <li>Open it in Photoshop and press <kbd>Space</kbd> to check it plays
+                                    (<b>Window › Timeline</b> if you can't see the timeline).</li>
+                                <li><b>File › Export › Save for Web (Legacy)…</b> Pick <b>GIF</b> at the top right,
+                                    set <b>Width</b> to <b>800</b> under Image Size, and <b>Looping Options</b> to
+                                    <b>Forever</b>. Click <b>Save…</b></li>
+                                <li>Name it <code>diagram.gif</code> and save it in your <code>media</code> folder.</li>
+                                <li>Paste the HTML where the diagram should go.</li>
+                            </ol>
+                            <p class="small">Turned in a GIF instead of a .psd? Download that, rename it
+                                <code>diagram.gif</code>, and skip to step 4. The Shrink script leaves GIFs alone.</p>
+                        </div>
+                        <div>
+                            <div class="code">
+                                <div class="code-label">HTML <button class="copy-button" data-copy="diagram-html">Copy</button></div>
+                                <pre id="diagram-html" class="wrap">&lt;img src="media/diagram.gif" alt="Animated diagram of what happens inside my black box"&gt;</pre>
+                            </div>
+                            <div class="box">
+                                <h3>Too big?</h3>
+                                <p>Check its size in Finder (or <code>ls -l media</code>). Over about 5 MB, your page gets
+                                    slow: save it again with a smaller Width (600), or fewer <b>Colors</b> (64).</p>
+                            </div>
+                            <div class="box">
+                                <h3>Doesn't move?</h3>
+                                <p>Then the timeline has only one frame, or Looping was set to Once. Check it plays in
+                                    Photoshop first, then export again.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
