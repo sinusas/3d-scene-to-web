@@ -9,17 +9,19 @@
 const terminalButton = document.getElementById("terminal-button");
 const menusButton = document.getElementById("menus-button");
 
-terminalButton.addEventListener("click", function () {
-  document.body.classList.remove("menus-mode");
-  terminalButton.classList.add("selected");
-  menusButton.classList.remove("selected");
-});
+if (terminalButton && menusButton) {   // only on pages that have the switch (not ar.html)
+  terminalButton.addEventListener("click", function () {
+    document.body.classList.remove("menus-mode");
+    terminalButton.classList.add("selected");
+    menusButton.classList.remove("selected");
+  });
 
-menusButton.addEventListener("click", function () {
-  document.body.classList.add("menus-mode");
-  menusButton.classList.add("selected");
-  terminalButton.classList.remove("selected");
-});
+  menusButton.addEventListener("click", function () {
+    document.body.classList.add("menus-mode");
+    menusButton.classList.add("selected");
+    terminalButton.classList.remove("selected");
+  });
+}
 
 
 // 2. The Copy buttons.

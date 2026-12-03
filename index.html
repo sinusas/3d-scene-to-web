@@ -22,6 +22,7 @@
             <p class="intro">
                 Your Maya scene goes through Blender and becomes one <code>model.glb</code> file
                 that visitors can spin, zoom into and play. Your render video goes on the page too.
+                Then hold it in your hand in AR: <a href="ar.html">Your 3D scene in AR, with MERGE</a>.
             </p>
 
             <!-- NEW: <nav> holds links that move around the site or page -->
@@ -48,7 +49,8 @@
                 <a href="#diagram">Add your animated diagram</a> ·
                 <a href="#shrink">Shrink your pictures</a> ·
                 <a href="#textures">Check the character's pictures</a> ·
-                <a href="#help">If something looks wrong</a>
+                <a href="#help">If something looks wrong</a> ·
+                <a href="ar.html"><b>Your 3D scene in AR (MERGE)</b></a>
             </p>
         </header>
 
@@ -221,7 +223,8 @@ curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
                                 <p>In the same Terminal folder, copy and paste the <b>make model.glb</b> box on the right and press
                                     <kbd>Return</kbd>. It removes cameras and
                                     lights, puts back your materials' shine, merges all the animation into one clip,
-                                    makes the file smaller and writes <code>model.glb</code>. It also tells you the file size.</p>
+                                    makes the file smaller and writes <code>model.glb</code>. It also tells you the file size, and
+                                    writes <code>model-merge.glb</code>, the same model unsqueezed, for <a href="ar.html">MERGE</a>.</p>
                                 <p class="small">Not found? See what Blender is called in Applications:
                                     <code>ls /Applications | grep -i blender</code></p>
                             </div>
@@ -257,6 +260,8 @@ curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
                                     <li>Click <b>Copy</b> on the <b>blender_to_glb.py</b> box on the right, paste it, and click <b>Run Script</b> (▶).</li>
                                     <li>The export window opens with the settings already chosen. Go to your
                                         <code>media</code> folder, name it <code>model.glb</code> and click <b>Export glTF 2.0</b>.</li>
+                                    <li>The script also saved <code>model-merge.glb</code> in your Downloads, for
+                                        <a href="ar.html">MERGE</a>.</li>
                                 </ol>
                                 <div class="box">
                                     <h3>Exporting without the script</h3>

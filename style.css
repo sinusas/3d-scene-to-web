@@ -14,6 +14,7 @@
   --maya:       #0a5cff;   /* blue: steps in Maya */
   --blender:    #ffb400;   /* orange: Blender */
   --web:        #00a05a;   /* green: your website */
+  --merge:      #7a3ff2;   /* purple: MERGE (the AR page) */
   --warning:    #e6261f;   /* red: warnings */
 
   --heading-font: "Figtree", sans-serif;
@@ -188,6 +189,10 @@ kbd {
 .web .circle,
 .web .number {
   border-color: var(--web);
+}
+
+.merge .number {
+  border-color: var(--merge);
 }
 
 .help .number {
