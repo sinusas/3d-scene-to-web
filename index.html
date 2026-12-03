@@ -347,7 +347,10 @@ model-viewer {
                         <div>
                             <div class="code">
                                 <div class="code-label">HTML <button class="copy-button" data-copy="video-html">Copy</button></div>
-                                <pre id="video-html">&lt;video src="media/animation.mp4" controls autoplay muted loop playsinline&gt;&lt;/video&gt;</pre>
+                                <pre id="video-html">&lt;video controls autoplay muted loop playsinline&gt;
+    &lt;source src="media/animation.mp4" type="video/mp4"&gt;
+    Your browser does not support the video tag.
+&lt;/video&gt;</pre>
                             </div>
                             <div class="code">
                                 <div class="code-label">CSS <button class="copy-button" data-copy="video-css">Copy</button></div>
@@ -360,6 +363,7 @@ video {
                             <div class="table-scroll">
                                 <table>
                                     <tr><th>Word</th><th>What it does</th></tr>
+                                    <tr><td><code>&lt;source&gt;</code></td><td>Inside <code>&lt;video&gt;</code>: the file (<code>src</code>) and its type. The text after it shows only if a browser can't play video.</td></tr>
                                     <tr><td><code>controls</code></td><td>Play button, timeline and full screen.</td></tr>
                                     <tr><td><code>autoplay muted</code></td><td>Plays by itself. Browsers only allow that for muted video.</td></tr>
                                     <tr><td><code>loop</code></td><td>Starts again at the end.</td></tr>
@@ -374,7 +378,7 @@ video {
                             <b>Windows › Playblast ☐</b> (the box opens the options). Set Format to
                             <b>avfoundation</b> (or <b>qt</b>), Encoding <b>H.264</b>, Display size <b>Custom 1280 × 720</b>,
                             tick <b>Save to file</b>, name it <code>animation</code>, and click <b>Playblast</b>. You get a
-                            <code>.mov</code>: use <code>src="media/animation.mov"</code>.</p>
+                            <code>.mov</code>: in the <code>&lt;source&gt;</code> tag use <code>src="media/animation.mov" type="video/quicktime"</code>.</p>
                     </div>
                 </div>
             </section>
@@ -551,7 +555,7 @@ cd ~/Downloads</pre>
                             <tr><td>Only one thing moves</td><td>Export again from Blender with Animation › Mode set to <b>Active actions merged</b> (the script does this).</td></tr>
                             <tr><td>Nothing moves, or a character stands in a T-pose</td><td>Your timeline is too short, or the animation wasn't baked. Use the script in step 2.</td></tr>
                             <tr><td>Scene is tiny</td><td>Something is far from the rest, maybe a huge plane or a forgotten object. Hide or delete it, then export again.</td></tr>
-                            <tr><td>Video won't play</td><td>Check its name in <code>src</code>. A <code>.mov</code> may not play in every browser; the <code>.mp4</code> from Classroom does.</td></tr>
+                            <tr><td>Video won't play</td><td>Check its name in the <code>&lt;source&gt;</code> tag's <code>src</code>. A <code>.mov</code> may not play in every browser; the <code>.mp4</code> from Classroom does.</td></tr>
                         </table>
                     </div>
                 </div>
