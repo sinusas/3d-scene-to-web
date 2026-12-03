@@ -11,7 +11,7 @@ IN THE TERMINAL:
 What it does: finds the character's texture images if they moved. Blender can't read standardSurface / openPBR / Arnold materials from an
 FBX, so it copies each one's color onto a plain Lambert and saves its roughness and
 metalness in a note that blender_to_glb.py puts back. It also bakes the timeline's
-animation and leaves out cameras and lights.
+animation and leaves out cameras, lights and anything you hid (unless its hiding is keyframed).
 """
 import json, os, re, sys
 import maya.cmds as mc
@@ -111,6 +111,33 @@ def lambert_everything():
         except Exception:
             pass
 
+def drop_hidden():
+    """Leave out meshes hidden in Maya (Display > Hide, or a hidden layer): the web viewer would
+    show them, and zoom out to fit them. Kept: anything whose visibility is keyframed, and any
+    mesh another node reads (like the character rig's)."""
+    gone = []
+    for m in mc.ls(type="mesh", long=True) or []:
+        if mc.getAttr(m + ".intermediateObject") or mc.ls(m, visible=True):
+            continue
+        path = [m] + (mc.listRelatives(m, allParents=True, fullPath=True) or [])
+        while True:                                 # the mesh and everything above it
+            up = mc.listRelatives(path[-1], parent=True, fullPath=True)
+            if not up:
+                break
+            path.append(up[0])
+        if any(mc.listConnections(n + ".visibility", s=True, d=False) for n in path):
+            continue                                # keyframed: it appears at some point
+        if mc.listConnections(m + ".worldMesh", s=False, d=True) or \
+           mc.listConnections(m + ".outMesh", s=False, d=True):
+            continue
+        try:
+            mc.delete(m)
+            gone.append(path[1].split("|")[-1] if len(path) > 1 else m)
+        except Exception:
+            pass
+    if gone:
+        print("Left out (hidden): " + ", ".join(sorted(set(gone))))
+
 def export(out):
     start = mc.playbackOptions(q=True, min=True)
     end = mc.playbackOptions(q=True, max=True)
@@ -137,6 +164,7 @@ if mc.about(batch=True):                            # terminal
         src = os.path.abspath(args[0])
         mc.file(src, open=True, force=True, ignoreVersion=True, prompt=False)
         find_textures(src)
+        drop_hidden()
         lambert_everything()
         export(os.path.abspath(args[1]) if len(args) > 1 else web_name(src))
     sys.stdout.flush()
@@ -147,6 +175,7 @@ else:                                               # Script Editor
         mc.confirmDialog(title="Save first", message="Save your scene (File > Save Scene), then run this again.")
     else:
         missing = find_textures(scene)
+        drop_hidden()
         lambert_everything()
         out = web_name(scene)
         export(out)
