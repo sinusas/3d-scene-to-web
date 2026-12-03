@@ -2,23 +2,23 @@
 // In JavaScript, lines starting with // are comments, like <!-- --> in HTML and /* */ in CSS.
 
 
-// 1. The "Use the menus" / "Use the Terminal" switch.
-//    Clicking a button adds or removes the class "terminal-mode" on <body>.
+// 1. The "Use the Terminal" / "Use the menus" switch.
+//    Clicking a button adds or removes the class "menus-mode" on <body>.
 //    style.css then hides one way of working and shows the other.
 
-const menusButton = document.getElementById("menus-button");
 const terminalButton = document.getElementById("terminal-button");
-
-menusButton.addEventListener("click", function () {
-  document.body.classList.remove("terminal-mode");
-  menusButton.classList.add("selected");
-  terminalButton.classList.remove("selected");
-});
+const menusButton = document.getElementById("menus-button");
 
 terminalButton.addEventListener("click", function () {
-  document.body.classList.add("terminal-mode");
+  document.body.classList.remove("menus-mode");
   terminalButton.classList.add("selected");
   menusButton.classList.remove("selected");
+});
+
+menusButton.addEventListener("click", function () {
+  document.body.classList.add("menus-mode");
+  menusButton.classList.add("selected");
+  terminalButton.classList.remove("selected");
 });
 
 

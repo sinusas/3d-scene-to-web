@@ -234,18 +234,18 @@ kbd {
   font-size: 15px;
 }
 
-/* Only one way of working shows at a time.
+/* Only one way of working shows at a time: the Terminal way, until "Use the menus" is picked.
    NEW: display: none hides something completely.
-   script.js adds the class "terminal-mode" to <body> when "Use the Terminal" is picked. */
-.terminal-way {
+   script.js adds the class "menus-mode" to <body> when "Use the menus" is picked. */
+.menus-way {
   display: none;
 }
 
-.terminal-mode .terminal-way {
+.menus-mode .menus-way {
   display: block;
 }
 
-.terminal-mode .menus-way {
+.menus-mode .terminal-way {
   display: none;
 }
 
@@ -347,8 +347,8 @@ pre {
 
 /* Terminal commands wrap onto the next line, so you can see the whole thing */
 .wrap {
-  white-space: pre-wrap;   /* NEW: keep the spaces like <pre>, but allow wrapping */
-  word-break: break-all;   /* NEW: break anywhere, even in the middle of a long path */
+  white-space: pre-wrap;     /* NEW: keep the spaces like <pre>, but allow wrapping */
+  overflow-wrap: anywhere;   /* NEW: break at a space if it can, inside a long path if it must */
 }
 
 .copy-button {

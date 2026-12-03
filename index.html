@@ -37,8 +37,8 @@
 
             <!-- NEW: <button> is something to click. script.js says what each one does. -->
             <div class="switch">
-                <button id="menus-button" class="switch-button selected">Use the menus</button>
-                <button id="terminal-button" class="switch-button">Use the Terminal</button>
+                <button id="terminal-button" class="switch-button selected">Use the Terminal</button>
+                <button id="menus-button" class="switch-button">Use the menus</button>
                 <span class="hint">Both get the same result. Steps 2 and 3 change when you switch.</span>
             </div>
 
@@ -93,6 +93,36 @@
                 <div class="content">
                     <h2>Export an FBX from Maya</h2>
 
+                    <!-- Shown when "Use the Terminal" is picked -->
+                    <div class="terminal-way">
+                        <div class="columns">
+                            <div>
+                                <ol>
+                                    <li>Open <b>Terminal</b>, type <code>cd</code> and a space, drag the folder with your .mb
+                                        file onto the Terminal window, and press <kbd>Return</kbd>.</li>
+                                    <li>Download the two scripts into that folder: run the first box on the right.</li>
+                                    <li>Run the second box, with your own file name in quotes.</li>
+                                </ol>
+                                <p>You get <code>my-scene.fbx</code>: lowercase name, dashes instead of spaces,
+                                    materials translated, animation baked. Your .mb isn't changed.</p>
+                                <p class="small">"No such file or directory"? Check your Maya version's folder name with
+                                    <code>ls /Applications/Autodesk</code></p>
+                            </div>
+                            <div>
+                                <div class="code">
+                                    <div class="code-label">Terminal: get the scripts <button class="copy-button" data-copy="get-scripts">Copy</button></div>
+                                    <!-- NEW: curl downloads a file from the web; -O keeps its name -->
+                                    <pre id="get-scripts" class="wrap">curl -O https://sinusas.github.io/3d-scene-to-web/maya_to_fbx.py
+curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
+                                </div>
+                                <div class="code">
+                                    <div class="code-label">Terminal: export <button class="copy-button" data-copy="maya-command">Copy</button></div>
+                                    <pre id="maya-command" class="wrap">/Applications/Autodesk/maya2027/Maya.app/Contents/bin/mayapy maya_to_fbx.py "My Scene.mb"</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- Shown when "Use the menus" is picked -->
                     <div class="menus-way">
                         <div class="columns">
@@ -118,28 +148,6 @@
                             </div>
                         </div>
                     </div>
-
-                    <!-- Shown when "Use the Terminal" is picked -->
-                    <div class="terminal-way">
-                        <div class="columns">
-                            <div>
-                                <ol>
-                                    <li>Put <b>maya_to_fbx.py</b> and <b>blender_to_glb.py</b> in the same folder as your .mb file.</li>
-                                    <li>Open <b>Terminal</b>, type <code>cd</code> and a space, drag that folder onto the
-                                        Terminal window, and press <kbd>Return</kbd>.</li>
-                                    <li>Run the line on the right, with your own file name in quotes.</li>
-                                </ol>
-                                <p>You get <code>my-scene.fbx</code>: lowercase name, dashes instead of spaces,
-                                    materials translated, animation baked. Your .mb isn't changed.</p>
-                                <p class="small">"No such file or directory"? Check your Maya version's folder name with
-                                    <code>ls /Applications/Autodesk</code></p>
-                            </div>
-                            <div class="code">
-                                <div class="code-label">Terminal <button class="copy-button" data-copy="maya-command">Copy</button></div>
-                                <pre id="maya-command" class="wrap">/Applications/Autodesk/maya2027/Maya.app/Contents/bin/mayapy maya_to_fbx.py "My Scene.mb"</pre>
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </section>
 
@@ -149,6 +157,22 @@
                 <div class="number">3</div>
                 <div class="content">
                     <h2>Turn the FBX into model.glb in Blender</h2>
+
+                    <div class="terminal-way">
+                        <div class="columns">
+                            <div>
+                                <p>In the same Terminal folder, run the line on the right. It removes cameras and
+                                    lights, puts back your materials' shine, merges all the animation into one clip,
+                                    makes the file smaller and writes <code>model.glb</code>. It also tells you the file size.</p>
+                                <p class="small">Not found? See what Blender is called in Applications:
+                                    <code>ls /Applications | grep -i blender</code></p>
+                            </div>
+                            <div class="code">
+                                <div class="code-label">Terminal <button class="copy-button" data-copy="blender-command">Copy</button></div>
+                                <pre id="blender-command" class="wrap">/Applications/Blender.app/Contents/MacOS/Blender -b --python blender_to_glb.py -- my-scene.fbx model.glb</pre>
+                            </div>
+                        </div>
+                    </div>
 
                     <div class="menus-way">
                         <div class="columns">
@@ -173,22 +197,6 @@
                             <div class="code">
                                 <div class="code-label">blender_to_glb.py <button class="copy-button" data-copy="blender-script">Copy</button></div>
                                 <pre id="blender-script" class="long load-file" data-file="blender_to_glb.py">Loading…</pre>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="terminal-way">
-                        <div class="columns">
-                            <div>
-                                <p>In the same Terminal folder, run the line on the right. It removes cameras and
-                                    lights, puts back your materials' shine, merges all the animation into one clip,
-                                    makes the file smaller and writes <code>model.glb</code>. It also tells you the file size.</p>
-                                <p class="small">Not found? See what Blender is called in Applications:
-                                    <code>ls /Applications | grep -i blender</code></p>
-                            </div>
-                            <div class="code">
-                                <div class="code-label">Terminal <button class="copy-button" data-copy="blender-command">Copy</button></div>
-                                <pre id="blender-command" class="wrap">/Applications/Blender.app/Contents/MacOS/Blender -b --python blender_to_glb.py -- my-scene.fbx model.glb</pre>
                             </div>
                         </div>
                     </div>
