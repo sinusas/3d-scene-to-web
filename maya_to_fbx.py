@@ -1,7 +1,7 @@
 """maya_to_fbx.py - export a Maya scene as an FBX ready to turn into a web .glb.
 
 IN MAYA (menus): save your scene, open Windows > General Editors > Script Editor,
-  click a Python tab, paste this whole file, press Ctrl+Enter (Mac: Cmd+Enter).
+  click a Python tab, paste this whole file, press Cmd+Return (Mac: Cmd+Enter).
   It writes  <your-scene-name>.fbx  next to your .mb, then reopens your saved scene.
 
 IN THE TERMINAL:

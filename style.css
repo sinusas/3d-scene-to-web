@@ -200,58 +200,10 @@ kbd {
 }
 
 
-/* ---------- The menus / Terminal switch ---------- */
-
-.switch {
-  display: flex;
-  flex-wrap: wrap;        /* NEW: things move to the next line when there isn't room */
-  align-items: center;    /* NEW: lines them up through their middles */
-  gap: 8px;               /* NEW: space between them */
-  margin-top: 28px;
-}
-
-.switch-button {
-  font-family: var(--body-font);
-  font-size: 16px;
-  font-weight: 600;
-  padding: 10px 20px;
-  border: 2px solid var(--text);
-  border-radius: 999px;   /* a huge number makes round "pill" ends */
-  background-color: var(--background);
-  color: var(--text);
-  cursor: pointer;        /* NEW: the pointing-hand cursor, like on a link */
-}
-
-/* script.js gives the chosen button the class "selected" */
-.selected {
-  background-color: var(--text);
-  color: var(--background);
-}
-
-.hint {
-  font-size: 14px;
-  color: var(--quiet-text);
-  margin-left: 8px;
-}
-
+/* The "Also here" links under the title */
 .more {
   margin: 20px 0 8px;
   font-size: 15px;
-}
-
-/* Only one way of working shows at a time: the Terminal way, until "Use the menus" is picked.
-   NEW: display: none hides something completely.
-   script.js adds the class "menus-mode" to <body> when "Use the menus" is picked. */
-.menus-way {
-  display: none;
-}
-
-.menus-mode .menus-way {
-  display: block;
-}
-
-.menus-mode .terminal-way {
-  display: none;
 }
 
 

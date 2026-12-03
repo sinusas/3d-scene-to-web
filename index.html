@@ -36,12 +36,6 @@
                 <a class="stop web" href="#step5"><span class="circle">5</span><b>Paste the code</b><small>viewer + play button</small></a>
             </nav>
 
-            <!-- NEW: <button> is something to click. script.js says what each one does. -->
-            <div class="switch">
-                <button id="terminal-button" class="switch-button selected">Use the Terminal</button>
-                <button id="menus-button" class="switch-button">Use the menus</button>
-                <span class="hint">Both get the same result. Steps 2 and 3 change when you switch.</span>
-            </div>
 
             <p class="more">
                 Also here:
@@ -50,10 +44,10 @@
                 <a href="#shrink">Shrink your pictures</a> ·
                 <a href="#textures">Check the character's pictures</a> ·
                 <a href="#help">If something looks wrong</a> ·
+                <a href="menus.html">Backup: steps 2 and 3 in the menus</a> ·
                 <a href="ar.html"><b>Your 3D scene in AR (MERGE)</b></a>
             </p>
         </header>
-
 
         <!-- NEW: <main> holds the main content of the page -->
         <main>
@@ -99,117 +93,90 @@
                 </div>
             </section>
 
-
-            <!-- ===== Step 2: one version for the menus, one for the Terminal ===== -->
+            <!-- ===== Step 2 ===== -->
             <section class="step maya" id="step2">
                 <div class="number">2</div>
                 <div class="content">
                     <h2>Export an FBX from Maya</h2>
 
-                    <!-- Shown when "Use the Terminal" is picked -->
-                    <div class="terminal-way">
-                        <div class="columns">
-                            <div>
-                                <ol>
-                                    <li>Open <b>Terminal</b> and go to your Downloads folder, where your .mb is: click
-                                        <b>Copy</b> on the <b>go to Downloads</b> box on the right, click in Terminal, paste
-                                        (<kbd>⌘ Cmd</kbd> + <kbd>V</kbd>) and press <kbd>Return</kbd>.</li>
-                                    <li>Type <code>ls</code> and press <kbd>Return</kbd>: you should see your .mb file listed.</li>
-                                    <li>Download the two scripts into that folder: copy and paste the <b>get the scripts</b>
-                                        box, and press <kbd>Return</kbd>. See "What's curl?" on the right.</li>
-                                    <li>Export: copy and paste the <b>export</b> box, change <code>My Scene.mb</code> to your
-                                        file's name (keep the quotes; type the first letters and press <kbd>Tab</kbd> to
-                                        finish it), and press <kbd>Return</kbd>.</li>
-                                </ol>
-                                <div class="box">
-                                    <h3>How the path works</h3>
-                                    <ul>
-                                        <li><code>~</code> is your home folder. <code>~/Downloads</code> is the Downloads folder in it.</li>
-                                        <li>Each <code>/</code> goes one folder deeper: <code>~/Desktop/blackbox_yourname/media</code>
-                                            is the <b>media</b> folder, inside <b>blackbox_yourname</b>, on the Desktop.</li>
-                                        <li>Press <kbd>Tab</kbd> after the first few letters of a name and Terminal finishes it.</li>
-                                        <li>A space in a name? Put quotes around just that name: <code>cd ~/Desktop/"My Project"</code></li>
-                                        <li>Lost? <code>pwd</code> shows where you are, <code>cd ~</code> takes you home.</li>
-                                    </ul>
-                                </div>
-                                <p>You get <code>my-scene.fbx</code>: lowercase name, dashes instead of spaces,
-                                    materials translated, animation baked. Your .mb isn't changed.</p>
-                                <p class="small">"No such file or directory"? Check your Maya version's folder name with:<br>
-                                    <code>ls /Applications/Autodesk</code></p>
+                    <div class="columns">
+                        <div>
+                            <ol>
+                                <li>Open <b>Terminal</b> and go to your Downloads folder, where your .mb is: click
+                                    <b>Copy</b> on the <b>go to Downloads</b> box on the right, click in Terminal, paste
+                                    (<kbd>⌘ Cmd</kbd> + <kbd>V</kbd>) and press <kbd>Return</kbd>.</li>
+                                <li>Type <code>ls</code> and press <kbd>Return</kbd>: you should see your .mb file listed.</li>
+                                <li>Download the two scripts into that folder: copy and paste the <b>get the scripts</b>
+                                    box, and press <kbd>Return</kbd>. See "What's curl?" on the right.</li>
+                                <li>Export: copy and paste the <b>export</b> box, change <code>My Scene.mb</code> to your
+                                    file's name (keep the quotes; type the first letters and press <kbd>Tab</kbd> to
+                                    finish it), and press <kbd>Return</kbd>.</li>
+                            </ol>
+                            <div class="box">
+                                <h3>How the path works</h3>
+                                <ul>
+                                    <li><code>~</code> is your home folder. <code>~/Downloads</code> is the Downloads folder in it.</li>
+                                    <li>Each <code>/</code> goes one folder deeper: <code>~/Desktop/blackbox_yourname/media</code>
+                                        is the <b>media</b> folder, inside <b>blackbox_yourname</b>, on the Desktop.</li>
+                                    <li>Press <kbd>Tab</kbd> after the first few letters of a name and Terminal finishes it.</li>
+                                    <li>A space in a name? Put quotes around just that name: <code>cd ~/Desktop/"My Project"</code></li>
+                                    <li>Lost? <code>pwd</code> shows where you are, <code>cd ~</code> takes you home.</li>
+                                </ul>
                             </div>
-                            <div>
-                                <div class="code">
-                                    <div class="code-label">Terminal: go to Downloads <button class="copy-button" data-copy="go-to-scene">Copy</button></div>
-                                    <pre id="go-to-scene" class="wrap">cd ~/Downloads</pre>
-                                </div>
-                                <div class="code">
-                                    <div class="code-label">Terminal: get the scripts <button class="copy-button" data-copy="get-scripts">Copy</button></div>
-                                    <!-- NEW: curl downloads a file from the web; -O keeps its name -->
-                                    <pre id="get-scripts" class="wrap">curl -O https://sinusas.github.io/3d-scene-to-web/maya_to_fbx.py
-curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
-                                </div>
-                                <div class="box">
-                                    <h3>What's curl?</h3>
-                                    <ul>
-                                        <li><code>curl</code> downloads a file from a web address, like Chrome's Download,
-                                            but into the folder Terminal is in.</li>
-                                        <li><code>-O</code> (a capital letter O) keeps the file's own name, so you get
-                                            <code>maya_to_fbx.py</code>. Without it, curl just prints the file on the screen.</li>
-                                        <li>The box has two lines, one for each script. Paste both at once: Terminal runs them one
-                                            after the other.</li>
-                                        <li>For each file you'll see a small table of numbers (how much came down, how fast).
-                                            Then <code>ls</code> should show both scripts next to your .mb.</li>
-                                    </ul>
-                                </div>
-                                <div class="code">
-                                    <div class="code-label">Terminal: export <button class="copy-button" data-copy="maya-command">Copy</button></div>
-                                    <pre id="maya-command" class="wrap">/Applications/Autodesk/maya2027/Maya.app/Contents/bin/mayapy maya_to_fbx.py "My Scene.mb"</pre>
-                                </div>
-                                <div class="box">
-                                    <h3>What's in this command?</h3>
-                                    <p>Three parts, with a space between each:</p>
-                                    <ul>
-                                        <li><code>/Applications/…/mayapy</code>: a program hidden inside Maya that runs Python
-                                            scripts without opening Maya's window. The long path says exactly where it is.</li>
-                                        <li><code>maya_to_fbx.py</code>: the script for it to run, the one you just downloaded.</li>
-                                        <li><code>"My Scene.mb"</code>: your scene, the file the script works on. The quotes keep a
-                                            name with spaces in one piece.</li>
-                                    </ul>
-                                    <p>It takes a minute or two and prints a few lines as it goes. It's finished when the
-                                        prompt (<code>%</code>) comes back.</p>
-                                </div>
-                            </div>
+                            <p>You get <code>my-scene.fbx</code>: lowercase name, dashes instead of spaces,
+                                materials translated, animation baked. Your .mb isn't changed.</p>
+                            <p class="small">"No such file or directory"? Check your Maya version's folder name with:<br>
+                                <code>ls /Applications/Autodesk</code></p>
+                            <p class="small">Terminal not working for you? Backup plan:
+                                <a href="menus.html#maya">do this step in Maya's menus</a>.</p>
                         </div>
-                    </div>
-
-                    <!-- Shown when "Use the menus" is picked -->
-                    <div class="menus-way">
-                        <div class="columns">
-                            <div>
-                                <ol>
-                                    <li>Open <b>Windows › General Editors › Script Editor</b>.</li>
-                                    <li>Click a <b>Python</b> tab at the bottom (not MEL).</li>
-                                    <li>Click <b>Copy</b> on the <b>maya_to_fbx.py</b> box on the right and paste it into that tab.</li>
-                                    <li>Press <kbd>⌘ Cmd</kbd> + <kbd>Return</kbd>.</li>
-                                </ol>
-                                <p>It saves <code>your-scene-name.fbx</code> next to your .mb, then reopens your saved
-                                    scene, so nothing in your .mb changes. A window tells you when it's done, and lists
-                                    any texture pictures it couldn't find.</p>
-                                <p class="small">Why a script? By hand, you'd make a Lambert copy of every material and
-                                    choose a dozen export settings. The script does it all, the same way every time.</p>
-                            </div>
+                        <div>
                             <div class="code">
                                 <!-- NEW: data-copy is a made-up attribute. Names starting with data- are ours to use.
                                      script.js reads it to know which box to copy. -->
-                                <div class="code-label">maya_to_fbx.py <button class="copy-button" data-copy="maya-script">Copy</button></div>
-                                <!-- script.js fills this box with the file named in data-file -->
-                                <pre id="maya-script" class="long load-file" data-file="maya_to_fbx.py">Loading…</pre>
+                                <div class="code-label">Terminal: go to Downloads <button class="copy-button" data-copy="go-to-scene">Copy</button></div>
+                                <pre id="go-to-scene" class="wrap">cd ~/Downloads</pre>
+                            </div>
+                            <div class="code">
+                                <div class="code-label">Terminal: get the scripts <button class="copy-button" data-copy="get-scripts">Copy</button></div>
+                                <!-- NEW: curl downloads a file from the web; -O keeps its name -->
+                                <pre id="get-scripts" class="wrap">curl -O https://sinusas.github.io/3d-scene-to-web/maya_to_fbx.py
+curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
+                            </div>
+                            <div class="box">
+                                <h3>What's curl?</h3>
+                                <ul>
+                                    <li><code>curl</code> downloads a file from a web address, like Chrome's Download,
+                                        but into the folder Terminal is in.</li>
+                                    <li><code>-O</code> (a capital letter O) keeps the file's own name, so you get
+                                        <code>maya_to_fbx.py</code>. Without it, curl just prints the file on the screen.</li>
+                                    <li>The box has two lines, one for each script. Paste both at once: Terminal runs them one
+                                        after the other.</li>
+                                    <li>For each file you'll see a small table of numbers (how much came down, how fast).
+                                        Then <code>ls</code> should show both scripts next to your .mb.</li>
+                                </ul>
+                            </div>
+                            <div class="code">
+                                <div class="code-label">Terminal: export <button class="copy-button" data-copy="maya-command">Copy</button></div>
+                                <pre id="maya-command" class="wrap">/Applications/Autodesk/maya2027/Maya.app/Contents/bin/mayapy maya_to_fbx.py "My Scene.mb"</pre>
+                            </div>
+                            <div class="box">
+                                <h3>What's in this command?</h3>
+                                <p>Three parts, with a space between each:</p>
+                                <ul>
+                                    <li><code>/Applications/…/mayapy</code>: a program hidden inside Maya that runs Python
+                                        scripts without opening Maya's window. The long path says exactly where it is.</li>
+                                    <li><code>maya_to_fbx.py</code>: the script for it to run, the one you just downloaded.</li>
+                                    <li><code>"My Scene.mb"</code>: your scene, the file the script works on. The quotes keep a
+                                        name with spaces in one piece.</li>
+                                </ul>
+                                <p>It takes a minute or two and prints a few lines as it goes. It's finished when the
+                                    prompt (<code>%</code>) comes back.</p>
                             </div>
                         </div>
                     </div>
                 </div>
             </section>
-
 
             <!-- ===== Step 3 ===== -->
             <section class="step blender" id="step3">
@@ -217,68 +184,38 @@ curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
                 <div class="content">
                     <h2>Turn the FBX into model.glb in Blender</h2>
 
-                    <div class="terminal-way">
-                        <div class="columns">
-                            <div>
-                                <p>In the same Terminal folder, copy and paste the <b>make model.glb</b> box on the right and press
-                                    <kbd>Return</kbd>. It removes cameras and
-                                    lights, puts back your materials' shine, merges all the animation into one clip,
-                                    makes the file smaller and writes <code>model.glb</code>. It also tells you the file size, and
-                                    writes <code>model-merge.glb</code>, the same model unsqueezed, for <a href="ar.html">MERGE</a>.</p>
-                                <p class="small">Not found? See what Blender is called in Applications:<br>
-                                    <code>ls /Applications | grep -i blender</code></p>
-                            </div>
-                            <div>
-                                <div class="code">
-                                    <div class="code-label">Terminal: make model.glb <button class="copy-button" data-copy="blender-command">Copy</button></div>
-                                    <pre id="blender-command" class="wrap">/Applications/Blender.app/Contents/MacOS/Blender -b --python blender_to_glb.py -- my-scene.fbx model.glb</pre>
-                                </div>
-                                <div class="box">
-                                    <h3>What's in this command?</h3>
-                                    <ul>
-                                        <li><code>/Applications/Blender.app/…/Blender</code>: Blender itself.</li>
-                                        <li><code>-b</code>: "background": no window.</li>
-                                        <li><code>--python blender_to_glb.py</code>: run this script.</li>
-                                        <li><code>--</code>: everything after this is for the script, not for Blender.</li>
-                                        <li><code>my-scene.fbx model.glb</code>: the file to read, then the file to make. Use your FBX's
-                                            name: the end of the <code>Wrote …</code> line step 2 printed.</li>
-                                    </ul>
-                                </div>
-                            </div>
+                    <div class="columns">
+                        <div>
+                            <p>In the same Terminal folder, copy and paste the <b>make model.glb</b> box on the right and press
+                                <kbd>Return</kbd>. It removes cameras and
+                                lights, puts back your materials' shine, merges all the animation into one clip,
+                                makes the file smaller and writes <code>model.glb</code>. It also tells you the file size, and
+                                writes <code>model-merge.glb</code>, the same model unsqueezed, for <a href="ar.html">MERGE</a>.</p>
+                            <p class="small">Not found? See what Blender is called in Applications:<br>
+                                <code>ls /Applications | grep -i blender</code></p>
+                            <p class="small">Terminal not working for you? Backup plan:
+                                <a href="menus.html#blender">do this step in Blender's menus</a>.</p>
                         </div>
-                    </div>
-
-                    <div class="menus-way">
-                        <div class="columns">
-                            <div>
-                                <ol>
-                                    <li>Open Blender and choose <b>General</b>. Press <kbd>A</kbd> then <kbd>X</kbd> to delete
-                                        the starter cube, camera and light.</li>
-                                    <li><b>File › Import › FBX (.fbx)</b>, pick your FBX, click <b>Import FBX</b>.</li>
-                                    <li>Press the spacebar to check that it plays. Press it again to stop.</li>
-                                    <li>Click the <b>Scripting</b> tab at the top, then <b>New</b>.</li>
-                                    <li>Click <b>Copy</b> on the <b>blender_to_glb.py</b> box on the right, paste it, and click <b>Run Script</b> (▶).</li>
-                                    <li>The export window opens with the settings already chosen. Go to your
-                                        <code>media</code> folder, name it <code>model.glb</code> and click <b>Export glTF 2.0</b>.</li>
-                                    <li>The script also saved <code>model-merge.glb</code> in your Downloads, for
-                                        <a href="ar.html">MERGE</a>.</li>
-                                </ol>
-                                <div class="box">
-                                    <h3>Exporting without the script</h3>
-                                    <p>Use <b>File › Export › glTF 2.0</b> with: Format <b>glTF Binary (.glb)</b>,
-                                        Data › Mesh › Compression <b>on</b>, Animation › Mode <b>Active actions merged</b>.
-                                        It works, but your materials lose their shine.</p>
-                                </div>
-                            </div>
+                        <div>
                             <div class="code">
-                                <div class="code-label">blender_to_glb.py <button class="copy-button" data-copy="blender-script">Copy</button></div>
-                                <pre id="blender-script" class="long load-file" data-file="blender_to_glb.py">Loading…</pre>
+                                <div class="code-label">Terminal: make model.glb <button class="copy-button" data-copy="blender-command">Copy</button></div>
+                                <pre id="blender-command" class="wrap">/Applications/Blender.app/Contents/MacOS/Blender -b --python blender_to_glb.py -- my-scene.fbx model.glb</pre>
+                            </div>
+                            <div class="box">
+                                <h3>What's in this command?</h3>
+                                <ul>
+                                    <li><code>/Applications/Blender.app/…/Blender</code>: Blender itself.</li>
+                                    <li><code>-b</code>: "background": no window.</li>
+                                    <li><code>--python blender_to_glb.py</code>: run this script.</li>
+                                    <li><code>--</code>: everything after this is for the script, not for Blender.</li>
+                                    <li><code>my-scene.fbx model.glb</code>: the file to read, then the file to make. Use your FBX's
+                                        name: the end of the <code>Wrote …</code> line step 2 printed.</li>
+                                </ul>
                             </div>
                         </div>
                     </div>
                 </div>
             </section>
-
 
             <!-- ===== Step 4 ===== -->
             <section class="step web" id="step4">
@@ -328,7 +265,6 @@ curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
         MayaProject_wChar/  ← only if you used the character</pre>
                 </div>
             </section>
-
 
             <!-- ===== Step 5 ===== -->
             <section class="step web" id="step5">
@@ -394,7 +330,6 @@ model-viewer {
                 </div>
             </section>
 
-
             <!-- ===== The render video ===== -->
             <section class="step web" id="video">
                 <div class="number">▶</div>
@@ -449,7 +384,6 @@ video {
                 </div>
             </section>
 
-
             <!-- ===== The animated diagram ===== -->
             <section class="step web" id="diagram">
                 <div class="number">✎</div>
@@ -493,7 +427,6 @@ video {
                 </div>
             </section>
 
-
             <!-- ===== Shrinking the pictures ===== -->
             <section class="step web" id="shrink">
                 <div class="number">−</div>
@@ -535,13 +468,13 @@ bash shrink_images.sh media</pre>
                                 <code>shrunk  cat.jpg: 3653 KB -> 218 KB</code>.</p>
                             <div class="code">
                                 <div class="code-label">The script: shrink_images.sh</div>
+                                <!-- script.js fills this box with the file named in data-file -->
                                 <pre id="shrink-script" class="long load-file" data-file="shrink_images.sh">Loading…</pre>
                             </div>
                         </div>
                     </div>
                 </div>
             </section>
-
 
             <!-- ===== Fixing the Mr. Sinusas textures ===== -->
             <section class="step maya" id="textures">
@@ -605,7 +538,6 @@ cd ~/Downloads</pre>
                     </div>
                 </div>
             </section>
-
 
             <!-- ===== Troubleshooting ===== -->
             <section class="step help" id="help">

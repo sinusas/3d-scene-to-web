@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!--
+    The backup plan for steps 2 and 3 of the 3D guide: Maya's and Blender's menus instead of the Terminal.
+    Comments marked NEW explain things that aren't in our boilerplate or review cards yet.
+-->
+
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="author" content="Mr. Sinusas">
+        <title>3D Scene to Web: the menus way</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+
+        <header>
+            <h1>Backup plan: the menus way</h1>
+            <p class="intro">
+                Steps 2 and 3 of the 3D guide, done in Maya's and Blender's menus instead of the Terminal.
+                Same scripts, same result. Use this only if the Terminal way doesn't work for you.
+            </p>
+            <p class="more">
+                <a href="index.html">Back to the 3D guide</a>
+            </p>
+        </header>
+
+
+        <main>
+
+            <!-- ===== Step 2 in Maya's menus ===== -->
+            <section class="step maya" id="maya">
+                <div class="number">2</div>
+                <div class="content">
+                    <h2>Export an FBX from Maya's Script Editor</h2>
+                    <p>First do <a href="index.html#step1">step 1</a>: your scene open in Maya, and saved.</p>
+                    <div class="columns">
+                        <div>
+                            <ol>
+                                <li>Open <b>Windows › General Editors › Script Editor</b>.</li>
+                                <li>Click a <b>Python</b> tab at the bottom (not MEL).</li>
+                                <li>Click <b>Copy</b> on the <b>maya_to_fbx.py</b> box on the right and paste it into that tab.</li>
+                                <li>Press <kbd>⌘ Cmd</kbd> + <kbd>Return</kbd>.</li>
+                            </ol>
+                            <p>It saves <code>your-scene-name.fbx</code> next to your .mb, then reopens your saved
+                                scene, so nothing in your .mb changes. A window tells you when it's done, and lists
+                                any texture pictures it couldn't find.</p>
+                            <p class="small">Why a script? By hand, you'd make a Lambert copy of every material and
+                                choose a dozen export settings. The script does it all, the same way every time.</p>
+                        </div>
+                        <div class="code">
+                            <!-- NEW: data-copy is a made-up attribute. Names starting with data- are ours to use.
+                                 script.js reads it to know which box to copy. -->
+                            <div class="code-label">maya_to_fbx.py <button class="copy-button" data-copy="maya-script">Copy</button></div>
+                            <!-- script.js fills this box with the file named in data-file -->
+                            <pre id="maya-script" class="long load-file" data-file="maya_to_fbx.py">Loading…</pre>
+                        </div>
+                    </div>
+                
+                </div>
+            </section>
+
+
+            <!-- ===== Step 3 in Blender's menus ===== -->
+            <section class="step blender" id="blender">
+                <div class="number">3</div>
+                <div class="content">
+                    <h2>Turn the FBX into model.glb in Blender</h2>
+                    <div class="columns">
+                        <div>
+                            <ol>
+                                <li>Open Blender and choose <b>General</b>. Press <kbd>A</kbd> then <kbd>X</kbd> to delete
+                                    the starter cube, camera and light.</li>
+                                <li><b>File › Import › FBX (.fbx)</b>, pick your FBX, click <b>Import FBX</b>.</li>
+                                <li>Press the spacebar to check that it plays. Press it again to stop.</li>
+                                <li>Click the <b>Scripting</b> tab at the top, then <b>New</b>.</li>
+                                <li>Click <b>Copy</b> on the <b>blender_to_glb.py</b> box on the right, paste it, and click <b>Run Script</b> (▶).</li>
+                                <li>The export window opens with the settings already chosen. Go to your
+                                    <b>Downloads</b> folder, name it <code>model.glb</code> and click <b>Export glTF 2.0</b>.</li>
+                                <li>The script also saved <code>model-merge.glb</code> in your Downloads, for
+                                    <a href="ar.html">MERGE</a>.</li>
+                            </ol>
+                            <div class="box">
+                                <h3>Exporting without the script</h3>
+                                <p>Use <b>File › Export › glTF 2.0</b> with: Format <b>glTF Binary (.glb)</b>,
+                                    Data › Mesh › Compression <b>on</b>, Animation › Mode <b>Active actions merged</b>.
+                                    It works, but your materials lose their shine.</p>
+                            </div>
+                        </div>
+                        <div class="code">
+                            <div class="code-label">blender_to_glb.py <button class="copy-button" data-copy="blender-script">Copy</button></div>
+                            <pre id="blender-script" class="long load-file" data-file="blender_to_glb.py">Loading…</pre>
+                        </div>
+                    </div>
+                
+                    <p>Done? Back to the guide: <a href="index.html#step4">step 4, put model.glb in your media folder</a>.</p>
+                </div>
+            </section>
+
+        </main>
+
+        <script src="script.js"></script>
+
+    </body>
+</html>
