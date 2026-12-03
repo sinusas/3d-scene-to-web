@@ -38,27 +38,17 @@
                 <div class="number">1</div>
                 <div class="content columns">
                     <div>
-                        <h2>Find your MERGE file</h2>
-                        <p>Step 3 of the 3D guide made two files in your Downloads folder:</p>
-                        <ul>
-                            <li><code>model.glb</code>: squeezed small for your web page.</li>
-                            <li><code>model-merge.glb</code>: the same model, not squeezed. <b>This one goes to MERGE.</b></li>
-                        </ul>
-                        <p>Check that it's there: copy and paste the <b>find my MERGE file</b> box into Terminal and
+                        <h2>Find your model.glb</h2>
+                        <p>MERGE takes the same <code>model.glb</code> you made for your web page in step 3 of the
+                            3D guide. It's in your Downloads folder (and a copy is in your website's media folder).</p>
+                        <p>Check that it's there: copy and paste the <b>find my model</b> box into Terminal and
                             press <kbd>Return</kbd>.</p>
-                        <p class="small">Not there? Run step 3 of the 3D guide again: the newest scripts make it. Or upload
-                            your <code>my-scene.fbx</code> instead (it plays the animation too, but without the shine).</p>
+                        <p class="small">Not there? Do steps 1 to 3 of the <a href="index.html">3D guide</a> first.</p>
                     </div>
                     <div>
                         <div class="code">
-                            <div class="code-label">Terminal: find my MERGE file <button class="copy-button" data-copy="find-merge">Copy</button></div>
-                            <pre id="find-merge" class="wrap">ls -l ~/Downloads/model-merge.glb</pre>
-                        </div>
-                        <div class="box">
-                            <h3>Why two files?</h3>
-                            <p>Your web page's file is squeezed with a method called Draco, so it loads fast.
-                                We're not sure yet that MERGE can open squeezed files, so it gets the plain one.
-                                Still small: most are under 5 MB, and MERGE takes up to 100 MB.</p>
+                            <div class="code-label">Terminal: find my model <button class="copy-button" data-copy="find-model">Copy</button></div>
+                            <pre id="find-model" class="wrap">ls -l ~/Downloads/model.glb</pre>
                         </div>
                     </div>
                 </div>
@@ -101,7 +91,7 @@
                         <ol>
                             <li>Click <b>Apps</b> on the left (in a narrow window it's under the <b>☰</b> menu at the top
                                 left), then <b>Uploader</b>.</li>
-                            <li>Keep <b>Upload 3D Model</b> picked. Drag <code>model-merge.glb</code> from your Downloads folder
+                            <li>Keep <b>Upload 3D Model</b> picked. Drag <code>model.glb</code> from your Downloads folder
                                 onto <b>Drop your 3D model here</b>, or click there to browse for it.</li>
                             <li><b>Name:</b> our pattern, so you can find yours in the shared library:
                                 <b>Class - Initials - Black Box</b>, with the day letter first. For example: <code>B2 - KS - Black Box</code></li>

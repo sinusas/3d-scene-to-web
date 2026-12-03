@@ -10,7 +10,6 @@ IN BLENDER (menus): File > Import > FBX first. Then open the Scripting tab, clic
 
 It puts back each material's roughness and metalness (saved by maya_to_fbx.py), removes
 cameras and lights, merges all animation into one clip and compresses the meshes.
-It also writes model-merge.glb: the same model without compression, to upload to MERGE.
 """
 import json, os, sys
 import bpy
@@ -56,12 +55,6 @@ if bpy.app.background:                              # terminal
     bpy.ops.export_scene.gltf(filepath=out, **SETTINGS)
     mb = os.path.getsize(out) / 1e6
     print("Wrote %s (%.1f MB)%s" % (out, mb, "  <- big: see the guide" if mb > 20 else ""))
-    merge = os.path.join(os.path.dirname(out), "model-merge.glb")      # for MERGE: no compression
-    bpy.ops.export_scene.gltf(filepath=merge, **dict(SETTINGS, export_draco_mesh_compression_enable=False))
-    print("Wrote %s (%.1f MB) for MERGE" % (merge, os.path.getsize(merge) / 1e6))
 else:                                               # Blender window, Scripting tab
     tidy_scene()
-    merge = os.path.join(os.path.expanduser("~/Downloads"), "model-merge.glb")   # for MERGE
-    bpy.ops.export_scene.gltf(filepath=merge, **dict(SETTINGS, export_draco_mesh_compression_enable=False))
-    print("Wrote " + merge + " for MERGE")
     bpy.ops.export_scene.gltf("INVOKE_DEFAULT", **SETTINGS)
