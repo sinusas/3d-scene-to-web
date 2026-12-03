@@ -22,8 +22,10 @@
             <p class="intro">
                 Your Maya scene goes through Blender and becomes one <code>model.glb</code> file
                 that visitors can spin, zoom into and play. Your render video goes on the page too.
-                Then hold it in your hand in AR: <a href="ar.html">Your 3D scene in AR, with MERGE</a>.
             </p>
+
+            <!-- A link dressed up as a big button (see .next-button in style.css) -->
+            <a class="next-button" href="ar.html">Then: hold it in your hand in AR, with MERGE →</a>
 
             <!-- NEW: <nav> holds links that move around the site or page -->
             <!-- The five steps, drawn like a train line. Each stop links to its step below with #id. -->
@@ -43,9 +45,7 @@
                 <a href="#diagram">Add your animated diagram</a> ·
                 <a href="#shrink">Shrink your pictures</a> ·
                 <a href="#textures">Check the character's pictures</a> ·
-                <a href="#help">If something looks wrong</a> ·
-                <a href="menus.html">Backup: steps 2 and 3 in the menus</a> ·
-                <a href="ar.html"><b>Your 3D scene in AR (MERGE)</b></a>
+                <a href="#help">If something looks wrong</a>
             </p>
         </header>
 
@@ -127,8 +127,6 @@
                                 materials translated, animation baked. Your .mb isn't changed.</p>
                             <p class="small">"No such file or directory"? Check your Maya version's folder name with:<br>
                                 <code>ls /Applications/Autodesk</code></p>
-                            <p class="small">Terminal not working for you? Backup plan:
-                                <a href="menus.html#maya">do this step in Maya's menus</a>.</p>
                         </div>
                         <div>
                             <div class="code">
@@ -193,8 +191,6 @@ curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
                                 writes <code>model-merge.glb</code>, the same model unsqueezed, for <a href="ar.html">MERGE</a>.</p>
                             <p class="small">Not found? See what Blender is called in Applications:<br>
                                 <code>ls /Applications | grep -i blender</code></p>
-                            <p class="small">Terminal not working for you? Backup plan:
-                                <a href="menus.html#blender">do this step in Blender's menus</a>.</p>
                         </div>
                         <div>
                             <div class="code">

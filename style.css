@@ -200,6 +200,22 @@ kbd {
 }
 
 
+/* The big purple link to the AR page, under the title */
+.next-button {
+  display: inline-block;   /* lets it have padding like a box */
+  margin-top: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;    /* a huge number makes round "pill" ends */
+  background-color: var(--merge);
+  color: var(--background);
+  font-weight: 600;
+  text-decoration: none;   /* no underline */
+}
+
+.next-button:hover {
+  background-color: var(--text);
+}
+
 /* The "Also here" links under the title */
 .more {
   margin: 20px 0 8px;
