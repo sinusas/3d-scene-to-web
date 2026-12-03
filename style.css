@@ -500,38 +500,66 @@ mark.change[contenteditable]:focus {
 
 /* ---------- The big STOP box at the top of the AR page ---------- */
 
+/* Solid red, the whole width, first thing on the page: hard to miss */
 .stop-first {
-  border: 4px solid var(--warning);
-  border-radius: 14px;
-  background-color: #fdecea;
-  padding: 16px 20px;
-  margin: 18px 0;
-  color: var(--text);
+  background-color: var(--warning);
+  color: #ffffff;
+  border: 6px solid #8f120d;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(230, 38, 31, 0.35);
+  padding: 22px 26px;
+  margin: 0 0 28px;
+  text-align: center;
 }
 
 .stop-first p {
-  margin: 0 0 12px;
-  font-size: 18px;
+  margin: 0 auto 16px;
+  max-width: 46em;
+  font-size: 21px;
+  line-height: 1.4;
 }
 
 .stop-first .stop-title {
-  font-size: 28px;
+  font-size: clamp(44px, 9vw, 84px);   /* NEW: clamp(smallest, grows with the window, biggest) */
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 14px;
+}
+
+/* The second line of the title, on its own line */
+.stop-first .stop-title span {
+  display: block;
+  font-size: clamp(24px, 4vw, 38px);
   font-weight: 800;
+  margin-top: 8px;
+}
+
+.stop-first a {
+  color: #ffffff;
+}
+
+.stop-first code {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+/* A white button back to the 3D guide */
+.stop-button {
+  display: inline-block;
+  background-color: #ffffff;
+  color: var(--warning);
+  font-weight: 800;
+  font-size: 22px;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 12px;
+}
+
+.stop-first .stop-button {
   color: var(--warning);
 }
 
-/* A red button back to the 3D guide */
-.stop-button {
-  display: inline-block;
-  background-color: var(--warning);
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 18px;
-  text-decoration: none;
-  padding: 10px 18px;
-  border-radius: 10px;
-}
-
 .stop-button:hover {
-  background-color: #b81d17;
+  background-color: #ffe3e1;
 }
