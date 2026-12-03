@@ -45,6 +45,7 @@
             <p class="more">
                 Also here:
                 <a href="#video">Add your animation video</a> ·
+                <a href="#shrink">Shrink your pictures</a> ·
                 <a href="#textures">Fix the character's textures</a> ·
                 <a href="#help">If something looks wrong</a>
             </p>
@@ -98,17 +99,34 @@
                         <div class="columns">
                             <div>
                                 <ol>
-                                    <li>Open <b>Terminal</b>, type <code>cd</code> and a space, drag the folder with your .mb
-                                        file onto the Terminal window, and press <kbd>Return</kbd>.</li>
-                                    <li>Download the two scripts into that folder: run the first box on the right.</li>
-                                    <li>Run the second box, with your own file name in quotes.</li>
+                                    <li>Open <b>Terminal</b> and go to the folder your .mb file is in, with the first box
+                                        on the right. Change the path to match <b>your</b> folders (see below).</li>
+                                    <li>Type <code>ls</code> and press <kbd>Return</kbd>: you should see your .mb file listed.</li>
+                                    <li>Download the two scripts into that folder: the second box.</li>
+                                    <li>Export: the third box, with your own file name in quotes.</li>
                                 </ol>
+                                <div class="box">
+                                    <h3>How the path works</h3>
+                                    <ul>
+                                        <li><code>~</code> is your home folder. <code>~/Desktop</code> is the Desktop in it.</li>
+                                        <li>Each <code>/</code> goes one folder deeper: <code>~/Desktop/MayaProject_wChar/scenes</code>
+                                            is the <b>scenes</b> folder, inside <b>MayaProject_wChar</b>, on the Desktop.</li>
+                                        <li>Project somewhere else? Use that folder's name: <code>~/Documents/...</code></li>
+                                        <li>Press <kbd>Tab</kbd> after the first few letters of a folder name and Terminal finishes it.</li>
+                                        <li>A space in a name? Put quotes around just that name: <code>cd ~/Desktop/"My Project"</code></li>
+                                        <li>Lost? <code>pwd</code> shows where you are, <code>cd ~</code> takes you home.</li>
+                                    </ul>
+                                </div>
                                 <p>You get <code>my-scene.fbx</code>: lowercase name, dashes instead of spaces,
                                     materials translated, animation baked. Your .mb isn't changed.</p>
                                 <p class="small">"No such file or directory"? Check your Maya version's folder name with
                                     <code>ls /Applications/Autodesk</code></p>
                             </div>
                             <div>
+                                <div class="code">
+                                    <div class="code-label">Terminal: go to your scene's folder <button class="copy-button" data-copy="go-to-scene">Copy</button></div>
+                                    <pre id="go-to-scene" class="wrap">cd ~/Desktop/MayaProject_wChar/scenes</pre>
+                                </div>
                                 <div class="code">
                                     <div class="code-label">Terminal: get the scripts <button class="copy-button" data-copy="get-scripts">Copy</button></div>
                                     <!-- NEW: curl downloads a file from the web; -O keeps its name -->
@@ -351,6 +369,52 @@ video {
             </section>
 
 
+            <!-- ===== Shrinking the pictures ===== -->
+            <section class="step web" id="shrink">
+                <div class="number">−</div>
+                <div class="content">
+                    <div class="columns">
+                        <div>
+                            <h2>Shrink your pictures</h2>
+                            <p>A photo straight from a phone can be 4 MB: your page waits for every one of them.
+                                This script makes each picture in <code>media</code> smaller and <b>keeps its name and
+                                type</b>, so your HTML doesn't change. Your originals go into
+                                <code>media/originals</code>, so nothing is lost.</p>
+                            <ol>
+                                <li>Open <b>Terminal</b> and go to your website folder, the one with
+                                    <code>blackbox.html</code> in it, with the first box. Change
+                                    <code>blackbox_yourname</code> to your folder's real name, and <code>Desktop</code>
+                                    if it's somewhere else (<a href="#step2">how the path works</a>).</li>
+                                <li>Type <code>ls</code>: you should see <code>blackbox.html</code>, <code>style.css</code> and <code>media</code>.</li>
+                                <li>Run the second box. It downloads the script, then runs it on your <code>media</code> folder.</li>
+                                <li>Open your page in Chrome: everything should look the same, and load faster.</li>
+                            </ol>
+                            <p class="small">Each picture ends up at most 1600 pixels on its longest side, plenty for a web
+                                page. JPEGs are saved at quality 70: on screen they look the same. A picture the script can't
+                                make smaller is left as it was. Running it again skips pictures it already shrank.</p>
+                        </div>
+                        <div>
+                            <div class="code">
+                                <div class="code-label">Terminal: go to your website folder <button class="copy-button" data-copy="go-to-site">Copy</button></div>
+                                <pre id="go-to-site" class="wrap">cd ~/Desktop/blackbox_yourname</pre>
+                            </div>
+                            <div class="code">
+                                <div class="code-label">Terminal: shrink <button class="copy-button" data-copy="shrink-command">Copy</button></div>
+                                <pre id="shrink-command" class="wrap">curl -O https://sinusas.github.io/3d-scene-to-web/shrink_images.sh
+bash shrink_images.sh media</pre>
+                            </div>
+                            <p class="small">You'll see a line for each picture, like
+                                <code>shrunk  cat.jpg: 3653 KB -> 218 KB</code>.</p>
+                            <div class="code">
+                                <div class="code-label">The script: shrink_images.sh</div>
+                                <pre id="shrink-script" class="long load-file" data-file="shrink_images.sh">Loading…</pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
             <!-- ===== Fixing the Mr. Sinusas textures ===== -->
             <section class="step maya" id="textures">
                 <div class="number">✚</div>
@@ -402,6 +466,8 @@ video {
                             <tr><td>Empty box</td><td>Opened by double-clicking? That's normal until your page is on GitHub Pages (step 5). Online: check <code>src="media/model.glb"</code> letter for letter, including capitals, and that the file is uploaded.</td></tr>
                             <tr><td>Everything is white or gray</td><td>The materials weren't translated. Export again with the script in step 2.</td></tr>
                             <tr><td>The character is white or gray</td><td>Maya can't find his pictures: <a href="#textures">fix the textures</a>, then export again.</td></tr>
+                            <tr><td>A picture looks blurry after shrinking</td><td>Its original is in <code>media/originals</code>:
+                                copy it back into <code>media</code> (it'll be skipped next time, since its original is still there).</td></tr>
                             <tr><td>Everything looks matte</td><td>Run blender_to_glb.py in step 3 instead of exporting from the menu.</td></tr>
                             <tr><td>Only one thing moves</td><td>Export again from Blender with Animation › Mode set to <b>Active actions merged</b> (the script does this).</td></tr>
                             <tr><td>Nothing moves, or a character stands in a T-pose</td><td>Your timeline is too short, or the animation wasn't baked. Use the script in step 2.</td></tr>
