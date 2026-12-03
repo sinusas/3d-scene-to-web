@@ -108,7 +108,8 @@ kbd {
 .intro {
   font-size: 18px;
   color: var(--quiet-text);
-  max-width: 640px;
+  max-width: 760px;
+  text-wrap: balance;   /* NEW: makes the lines about the same length, so none is left nearly empty */
 }
 
 .small {
