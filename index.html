@@ -100,11 +100,15 @@
                         <div class="columns">
                             <div>
                                 <ol>
-                                    <li>Open <b>Terminal</b> and go to the folder your .mb file is in, with the first box
-                                        on the right. Change the path to match <b>your</b> folders (see below).</li>
+                                    <li>Open <b>Terminal</b> and go to the folder your .mb file is in: click <b>Copy</b> on the
+                                        <b>go to your scene's folder</b> box on the right, click in Terminal, paste
+                                        (<kbd>⌘ Cmd</kbd> + <kbd>V</kbd>), change the path to match <b>your</b> folders
+                                        (see "How the path works" below), and press <kbd>Return</kbd>.</li>
                                     <li>Type <code>ls</code> and press <kbd>Return</kbd>: you should see your .mb file listed.</li>
-                                    <li>Download the two scripts into that folder: the second box.</li>
-                                    <li>Export: the third box, with your own file name in quotes.</li>
+                                    <li>Download the two scripts into that folder: copy and paste the <b>get the scripts</b>
+                                        box, and press <kbd>Return</kbd>. See "What's curl?" on the right.</li>
+                                    <li>Export: copy and paste the <b>export</b> box, change <code>My Scene.mb</code> to your
+                                        file's name (keep the quotes), and press <kbd>Return</kbd>.</li>
                                 </ol>
                                 <div class="box">
                                     <h3>How the path works</h3>
@@ -134,6 +138,19 @@
                                     <pre id="get-scripts" class="wrap">curl -O https://sinusas.github.io/3d-scene-to-web/maya_to_fbx.py
 curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
                                 </div>
+                                <div class="box">
+                                    <h3>What's curl?</h3>
+                                    <ul>
+                                        <li><code>curl</code> downloads a file from a web address, like Chrome's Download,
+                                            but into the folder Terminal is in.</li>
+                                        <li><code>-O</code> (a capital letter O) keeps the file's own name, so you get
+                                            <code>maya_to_fbx.py</code>. Without it, curl just prints the file on the screen.</li>
+                                        <li>The box has two lines, one for each script. Paste both at once: Terminal runs them one
+                                            after the other.</li>
+                                        <li>For each file you'll see a small table of numbers (how much came down, how fast).
+                                            Then <code>ls</code> should show both scripts next to your .mb.</li>
+                                    </ul>
+                                </div>
                                 <div class="code">
                                     <div class="code-label">Terminal: export <button class="copy-button" data-copy="maya-command">Copy</button></div>
                                     <pre id="maya-command" class="wrap">/Applications/Autodesk/maya2027/Maya.app/Contents/bin/mayapy maya_to_fbx.py "My Scene.mb"</pre>
@@ -149,7 +166,7 @@ curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
                                 <ol>
                                     <li>Open <b>Windows › General Editors › Script Editor</b>.</li>
                                     <li>Click a <b>Python</b> tab at the bottom (not MEL).</li>
-                                    <li>Copy <b>maya_to_fbx.py</b> (button on the right) and paste it into that tab.</li>
+                                    <li>Click <b>Copy</b> on the <b>maya_to_fbx.py</b> box on the right and paste it into that tab.</li>
                                     <li>Press <kbd>⌘ Cmd</kbd> + <kbd>Return</kbd>.</li>
                                 </ol>
                                 <p>It saves <code>your-scene-name.fbx</code> next to your .mb, then reopens your saved
@@ -180,14 +197,15 @@ curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
                     <div class="terminal-way">
                         <div class="columns">
                             <div>
-                                <p>In the same Terminal folder, run the line on the right. It removes cameras and
+                                <p>In the same Terminal folder, copy and paste the <b>make model.glb</b> box on the right and press
+                                    <kbd>Return</kbd>. It removes cameras and
                                     lights, puts back your materials' shine, merges all the animation into one clip,
                                     makes the file smaller and writes <code>model.glb</code>. It also tells you the file size.</p>
                                 <p class="small">Not found? See what Blender is called in Applications:
                                     <code>ls /Applications | grep -i blender</code></p>
                             </div>
                             <div class="code">
-                                <div class="code-label">Terminal <button class="copy-button" data-copy="blender-command">Copy</button></div>
+                                <div class="code-label">Terminal: make model.glb <button class="copy-button" data-copy="blender-command">Copy</button></div>
                                 <pre id="blender-command" class="wrap">/Applications/Blender.app/Contents/MacOS/Blender -b --python blender_to_glb.py -- my-scene.fbx model.glb</pre>
                             </div>
                         </div>
@@ -202,7 +220,7 @@ curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
                                     <li><b>File › Import › FBX (.fbx)</b>, pick your FBX, click <b>Import FBX</b>.</li>
                                     <li>Press the spacebar to check that it plays. Press it again to stop.</li>
                                     <li>Click the <b>Scripting</b> tab at the top, then <b>New</b>.</li>
-                                    <li>Copy <b>blender_to_glb.py</b>, paste it, and click <b>Run Script</b> (▶).</li>
+                                    <li>Click <b>Copy</b> on the <b>blender_to_glb.py</b> box on the right, paste it, and click <b>Run Script</b> (▶).</li>
                                     <li>The export window opens with the settings already chosen. Go to your
                                         <code>media</code> folder, name it <code>model.glb</code> and click <b>Export glTF 2.0</b>.</li>
                                 </ol>
@@ -230,7 +248,9 @@ curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
                     <div>
                         <h2>Put model.glb in your media folder</h2>
                         <p>Your <code>media</code> folder is next to <code>blackbox.html</code>, with your images.
-                            Drag <code>model.glb</code> there in Finder, or in Terminal (still in your scene's folder):</p>
+                            Drag <code>model.glb</code> there in Finder, or in Terminal (still in your scene's folder) copy and
+                            paste the <b>copy it into media</b> box, with your folder's name instead of
+                            <code>blackbox_yourname</code>:</p>
                         <div class="code">
                             <div class="code-label">Terminal: copy it into media <button class="copy-button" data-copy="copy-model">Copy</button></div>
                             <pre id="copy-model" class="wrap">cp model.glb ~/Desktop/blackbox_yourname/media/</pre>
@@ -447,11 +467,14 @@ video {
                                 <code>media/originals</code>, so nothing is lost.</p>
                             <ol>
                                 <li>Open <b>Terminal</b> and go to your website folder, the one with
-                                    <code>blackbox.html</code> in it, with the first box. Change
+                                    <code>blackbox.html</code> in it: copy and paste the <b>go to your website folder</b>
+                                    box on the right. Change
                                     <code>blackbox_yourname</code> to your folder's real name, and <code>Desktop</code>
-                                    if it's somewhere else (<a href="#step2">how the path works</a>).</li>
+                                    if it's somewhere else (<a href="#step2">how the path works</a>), and press <kbd>Return</kbd>.</li>
                                 <li>Type <code>ls</code>: you should see <code>blackbox.html</code>, <code>style.css</code> and <code>media</code>.</li>
-                                <li>Run the second box. It downloads the script, then runs it on your <code>media</code> folder.</li>
+                                <li>Copy and paste the <b>shrink</b> box and press <kbd>Return</kbd>. Its first line downloads the
+                                    script with <code>curl</code> (<a href="#step2">like in step 2</a>), the second runs it on your
+                                    <code>media</code> folder.</li>
                                 <li>Open your page in Chrome: everything should look the same, and load faster.</li>
                             </ol>
                             <p class="small">Each picture ends up at most 1600 pixels on its longest side, plenty for a web
