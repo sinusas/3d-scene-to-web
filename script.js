@@ -36,3 +36,33 @@ async function loadFile(box) {
 for (const box of document.querySelectorAll(".load-file")) {
   loadFile(box);
 }
+
+
+// 3. The red parts of a command are yours to type in.
+//    Click one, type your own name, then press Copy: it copies what you typed.
+//    Boxes that ask for the same thing (your folder's name) fill in together,
+//    and Chrome remembers what you typed for next time.
+
+for (const part of document.querySelectorAll("mark.change")) {
+  const field = part.dataset.field;
+
+  try {
+    const saved = localStorage.getItem("change-" + field);
+    if (saved) part.textContent = saved;
+  } catch (error) {}
+
+  part.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {    // Return finishes typing instead of starting a new line
+      event.preventDefault();
+      part.blur();
+    }
+  });
+
+  part.addEventListener("input", function () {
+    const text = part.textContent;
+    for (const other of document.querySelectorAll('mark.change[data-field="' + field + '"]')) {
+      if (other !== part) other.textContent = text;
+    }
+    try { localStorage.setItem("change-" + field, text); } catch (error) {}
+  });
+}

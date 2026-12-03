@@ -483,3 +483,16 @@ mark.change {
   border-radius: 3px;
   padding: 0 2px;
 }
+
+/* You can click the red part and type in it */
+mark.change[contenteditable] {
+  cursor: text;
+  display: inline-block;   /* NEW: keeps a little box to click even if you delete everything */
+  min-width: 4ch;
+}
+
+mark.change[contenteditable]:hover,
+mark.change[contenteditable]:focus {
+  background-color: rgba(230, 38, 31, 0.55);
+  outline-style: solid;
+}
