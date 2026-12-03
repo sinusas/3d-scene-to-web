@@ -437,3 +437,49 @@ th {
     gap: 10px;
   }
 }
+
+
+/* ---------- Code with a part you must change ---------- */
+
+/* A red frame around the whole code box */
+.code.change {
+  border: 3px solid var(--warning);
+  border-radius: 13px;
+  overflow: hidden;          /* NEW: clips the corners of the strips inside to the frame's curve */
+}
+
+.code.change .code-label,
+.code.change pre {
+  border-radius: 0;          /* the frame does the rounding now */
+}
+
+/* The red strip on top: what to change */
+.change-note {
+  background-color: var(--warning);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 8px 14px;
+}
+
+.change-note code {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.change-note .change {
+  background-color: #ffffff;
+  color: var(--warning);
+}
+
+/* NEW: <mark> highlights text. Here: the words to change, red with a dashed outline.
+   Copy still copies just the words, not the highlight. */
+mark.change {
+  background-color: rgba(230, 38, 31, 0.3);
+  color: #ffffff;
+  outline: 2px dashed #ff6b63;
+  outline-offset: 1px;
+  border-radius: 3px;
+  padding: 0 2px;
+}

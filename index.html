@@ -154,9 +154,11 @@ curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
                                         Then <code>ls</code> should show both scripts next to your .mb.</li>
                                 </ul>
                             </div>
-                            <div class="code">
+                            <div class="code change">
+                                <!-- A red box: something in this code is yours to change before you run it -->
+                                <div class="change-note">✏️ Change the red part to <b>your</b> .mb file's name, then press Return. Keep the quotes.</div>
                                 <div class="code-label">Terminal: export <button class="copy-button" data-copy="maya-command">Copy</button></div>
-                                <pre id="maya-command" class="wrap">/Applications/Autodesk/maya2027/Maya.app/Contents/bin/mayapy maya_to_fbx.py "My Scene.mb"</pre>
+                                <pre id="maya-command" class="wrap">/Applications/Autodesk/maya2027/Maya.app/Contents/bin/mayapy maya_to_fbx.py <mark class="change">"My Scene.mb"</mark></pre>
                             </div>
                             <div class="box">
                                 <h3>What's in this command?</h3>
@@ -192,9 +194,10 @@ curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
                                 <code>ls /Applications | grep -i blender</code></p>
                         </div>
                         <div>
-                            <div class="code">
+                            <div class="code change">
+                                <div class="change-note">✏️ Change the red part to <b>your</b> FBX's name (the end of the <code>Wrote …</code> line from step 2), then press Return.</div>
                                 <div class="code-label">Terminal: make model.glb <button class="copy-button" data-copy="blender-command">Copy</button></div>
-                                <pre id="blender-command" class="wrap">/Applications/Blender.app/Contents/MacOS/Blender -b --python blender_to_glb.py -- my-scene.fbx model.glb</pre>
+                                <pre id="blender-command" class="wrap">/Applications/Blender.app/Contents/MacOS/Blender -b --python blender_to_glb.py -- <mark class="change">my-scene.fbx</mark> model.glb</pre>
                             </div>
                             <div class="box">
                                 <h3>What's in this command?</h3>
@@ -222,9 +225,10 @@ curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
                             Drag <code>model.glb</code> there in Finder, or in Terminal (still in Downloads) copy and
                             paste the <b>copy it into media</b> box, with your folder's name instead of
                             <code>blackbox_yourname</code>:</p>
-                        <div class="code">
+                        <div class="code change">
+                            <div class="change-note">✏️ Change the red part to <b>your</b> website folder's name, then press Return.</div>
                             <div class="code-label">Terminal: copy it into media <button class="copy-button" data-copy="copy-model">Copy</button></div>
-                            <pre id="copy-model" class="wrap">cp model.glb ~/Desktop/blackbox_yourname/media/</pre>
+                            <pre id="copy-model" class="wrap">cp model.glb ~/Desktop/<mark class="change">blackbox_yourname</mark>/media/</pre>
                         </div>
                         <ul>
                             <li>No spaces in file names. Use lowercase letters, numbers and dashes.</li>
@@ -454,9 +458,10 @@ video {
                                 make smaller is left as it was. Running it again skips pictures it already shrank.</p>
                         </div>
                         <div>
-                            <div class="code">
+                            <div class="code change">
+                                <div class="change-note">✏️ Change the red part to <b>your</b> website folder's name, then press Return.</div>
                                 <div class="code-label">Terminal: go to your website folder <button class="copy-button" data-copy="go-to-site">Copy</button></div>
-                                <pre id="go-to-site" class="wrap">cd ~/Desktop/blackbox_yourname</pre>
+                                <pre id="go-to-site" class="wrap">cd ~/Desktop/<mark class="change">blackbox_yourname</mark></pre>
                             </div>
                             <div class="code">
                                 <div class="code-label">Terminal: shrink <button class="copy-button" data-copy="shrink-command">Copy</button></div>
