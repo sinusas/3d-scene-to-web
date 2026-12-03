@@ -552,9 +552,9 @@ bash shrink_images.sh media</pre>
                         <ol>
                             <li>Check: copy and paste the <b>check his pictures</b> box into Terminal and press
                                 <kbd>Return</kbd>. You should see the six <code>Sinusas_…_Color.jpg</code> pictures.</li>
-                            <li>"No such file or directory"? Download <code>MayaProject_wChar</code> again from Google Classroom,
-                                where you first got the character, and double-click the .zip in Downloads to unzip it.
-                                Check again.</li>
+                            <li>"No such file or directory"? Then they're not on this Mac. Copy and paste the
+                                <b>get his pictures</b> box and press <kbd>Return</kbd>: it makes the folder and downloads
+                                the six pictures into it. Then run <b>check his pictures</b> again.</li>
                             <li>When you export (step 2), the script says if any of his pictures are still missing.</li>
                             <li>All six there? <a href="#step1">Back to step 1</a> to save, then on to step 2.</li>
                         </ol>
@@ -581,6 +581,22 @@ bash shrink_images.sh media</pre>
                             <div class="code-label">Terminal: check his pictures <button class="copy-button" data-copy="check-textures">Copy</button></div>
                             <pre id="check-textures" class="wrap">ls ~/Downloads/MayaProject_wChar/sourceimages</pre>
                         </div>
+                        <div class="code">
+                            <div class="code-label">Terminal: get his pictures <button class="copy-button" data-copy="get-textures">Copy</button></div>
+                            <!-- NEW: mkdir -p makes a folder, and any folders on the way to it, if they aren't there yet -->
+                            <pre id="get-textures" class="wrap">mkdir -p ~/Downloads/MayaProject_wChar/sourceimages
+cd ~/Downloads/MayaProject_wChar/sourceimages
+curl -O https://sinusas.github.io/3d-scene-to-web/textures/Sinusas_Body_Color.jpg
+curl -O https://sinusas.github.io/3d-scene-to-web/textures/Sinusas_Face_Color.jpg
+curl -O https://sinusas.github.io/3d-scene-to-web/textures/Sinusas_Eyeball_Color.jpg
+curl -O https://sinusas.github.io/3d-scene-to-web/textures/Sinusas_Hair_Color.jpg
+curl -O https://sinusas.github.io/3d-scene-to-web/textures/Sinusas_GlassesFrame_Color.jpg
+curl -O https://sinusas.github.io/3d-scene-to-web/textures/Sinusas_Watch_Color.jpg
+cd ~/Downloads</pre>
+                        </div>
+                        <p class="small"><code>mkdir -p</code> makes the folder (and the ones on the way to it) if it isn't
+                            there yet. <code>curl -O</code> downloads each picture into it (<a href="#step2">What's curl?</a>).
+                            The last line takes you back to Downloads, ready for step 2.</p>
                     </div>
                 </div>
             </section>
