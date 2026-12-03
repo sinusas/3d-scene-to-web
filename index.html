@@ -28,7 +28,7 @@
             <!-- The five steps, drawn like a train line. Each stop links to its step below with #id. -->
             <nav class="route">
                 <div class="track"></div>
-                <a class="stop maya" href="#step1"><span class="circle">1</span><b>Get ready in Maya</b><small>save, check the timeline</small></a>
+                <a class="stop maya" href="#step1"><span class="circle">1</span><b>Get your scene</b><small>from Classroom, into Downloads</small></a>
                 <a class="stop maya" href="#step2"><span class="circle">2</span><b>Export FBX</b><small>my-scene.fbx</small></a>
                 <a class="stop blender" href="#step3"><span class="circle">3</span><b>Blender to .glb</b><small>model.glb</small></a>
                 <a class="stop web" href="#step4"><span class="circle">4</span><b>Into media</b><small>next to blackbox.html</small></a>
@@ -47,7 +47,7 @@
                 <a href="#video">Add your animation video</a> ·
                 <a href="#diagram">Add your animated diagram</a> ·
                 <a href="#shrink">Shrink your pictures</a> ·
-                <a href="#textures">Fix the character's textures</a> ·
+                <a href="#textures">Check the character's pictures</a> ·
                 <a href="#help">If something looks wrong</a>
             </p>
         </header>
@@ -64,13 +64,22 @@
                     <div>
                         <h2>Get your scene ready in Maya</h2>
                         <ol>
-                            <li>Open your final scene and play it once. The web version plays from the
+                            <li>In Google Classroom, open last quarter's <b>Final Modeling, Animation &amp; Rendering for
+                                3D Scene</b>. Under <b>Your work</b>, download your <code>.mb</code> file. It goes into your
+                                <b>Downloads</b> folder. (Made it better since? Put that newer .mb in Downloads instead.)</li>
+                            <li>Double-click it to open it in Maya, and play it once. The web version plays from the
                                 <b>start to the end of your timeline</b>, so set those to the frames you want.</li>
                             <li>Delete or hide anything you don't want online: test cubes, a giant floor far away,
                                 extra copies. The viewer zooms out to fit <b>everything</b>, so one stray object
                                 makes your scene look tiny.</li>
-                            <li>Used the Mr. Sinusas character? Press <kbd>6</kbd> over the viewport. If he's gray
-                                or white instead of in color, do <a href="#textures">Fix the character's textures</a> first.</li>
+                            <li><b>Did you use the Mr. Sinusas character?</b>
+                                <ul>
+                                    <li><b>No:</b> skip to the next step.</li>
+                                    <li><b>Yes:</b> his skin, face and clothes are pictures in a folder called
+                                        <code>MayaProject_wChar</code>, and it has to be in your Downloads too.
+                                        <a href="#textures">Check the character's pictures</a> first.</li>
+                                </ul>
+                            </li>
                             <li>Save: <b>File › Save Scene</b>.</li>
                         </ol>
                     </div>
@@ -100,24 +109,23 @@
                         <div class="columns">
                             <div>
                                 <ol>
-                                    <li>Open <b>Terminal</b> and go to the folder your .mb file is in: click <b>Copy</b> on the
-                                        <b>go to your scene's folder</b> box on the right, click in Terminal, paste
-                                        (<kbd>⌘ Cmd</kbd> + <kbd>V</kbd>), change the path to match <b>your</b> folders
-                                        (see "How the path works" below), and press <kbd>Return</kbd>.</li>
+                                    <li>Open <b>Terminal</b> and go to your Downloads folder, where your .mb is: click
+                                        <b>Copy</b> on the <b>go to Downloads</b> box on the right, click in Terminal, paste
+                                        (<kbd>⌘ Cmd</kbd> + <kbd>V</kbd>) and press <kbd>Return</kbd>.</li>
                                     <li>Type <code>ls</code> and press <kbd>Return</kbd>: you should see your .mb file listed.</li>
                                     <li>Download the two scripts into that folder: copy and paste the <b>get the scripts</b>
                                         box, and press <kbd>Return</kbd>. See "What's curl?" on the right.</li>
                                     <li>Export: copy and paste the <b>export</b> box, change <code>My Scene.mb</code> to your
-                                        file's name (keep the quotes), and press <kbd>Return</kbd>.</li>
+                                        file's name (keep the quotes; type the first letters and press <kbd>Tab</kbd> to
+                                        finish it), and press <kbd>Return</kbd>.</li>
                                 </ol>
                                 <div class="box">
                                     <h3>How the path works</h3>
                                     <ul>
-                                        <li><code>~</code> is your home folder. <code>~/Desktop</code> is the Desktop in it.</li>
-                                        <li>Each <code>/</code> goes one folder deeper: <code>~/Desktop/MayaProject_wChar/scenes</code>
-                                            is the <b>scenes</b> folder, inside <b>MayaProject_wChar</b>, on the Desktop.</li>
-                                        <li>Project somewhere else? Use that folder's name: <code>~/Documents/...</code></li>
-                                        <li>Press <kbd>Tab</kbd> after the first few letters of a folder name and Terminal finishes it.</li>
+                                        <li><code>~</code> is your home folder. <code>~/Downloads</code> is the Downloads folder in it.</li>
+                                        <li>Each <code>/</code> goes one folder deeper: <code>~/Desktop/blackbox_yourname/media</code>
+                                            is the <b>media</b> folder, inside <b>blackbox_yourname</b>, on the Desktop.</li>
+                                        <li>Press <kbd>Tab</kbd> after the first few letters of a name and Terminal finishes it.</li>
                                         <li>A space in a name? Put quotes around just that name: <code>cd ~/Desktop/"My Project"</code></li>
                                         <li>Lost? <code>pwd</code> shows where you are, <code>cd ~</code> takes you home.</li>
                                     </ul>
@@ -129,8 +137,8 @@
                             </div>
                             <div>
                                 <div class="code">
-                                    <div class="code-label">Terminal: go to your scene's folder <button class="copy-button" data-copy="go-to-scene">Copy</button></div>
-                                    <pre id="go-to-scene" class="wrap">cd ~/Desktop/MayaProject_wChar/scenes</pre>
+                                    <div class="code-label">Terminal: go to Downloads <button class="copy-button" data-copy="go-to-scene">Copy</button></div>
+                                    <pre id="go-to-scene" class="wrap">cd ~/Downloads</pre>
                                 </div>
                                 <div class="code">
                                     <div class="code-label">Terminal: get the scripts <button class="copy-button" data-copy="get-scripts">Copy</button></div>
@@ -154,6 +162,19 @@ curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
                                 <div class="code">
                                     <div class="code-label">Terminal: export <button class="copy-button" data-copy="maya-command">Copy</button></div>
                                     <pre id="maya-command" class="wrap">/Applications/Autodesk/maya2027/Maya.app/Contents/bin/mayapy maya_to_fbx.py "My Scene.mb"</pre>
+                                </div>
+                                <div class="box">
+                                    <h3>What's in this command?</h3>
+                                    <p>Three parts, with a space between each:</p>
+                                    <ul>
+                                        <li><code>/Applications/…/mayapy</code>: a program hidden inside Maya that runs Python
+                                            scripts without opening Maya's window. The long path says exactly where it is.</li>
+                                        <li><code>maya_to_fbx.py</code>: the script for it to run, the one you just downloaded.</li>
+                                        <li><code>"My Scene.mb"</code>: your scene, the file the script works on. The quotes keep a
+                                            name with spaces in one piece.</li>
+                                    </ul>
+                                    <p>It takes a minute or two and prints a few lines as it goes. It's finished when the
+                                        prompt (<code>%</code>) comes back.</p>
                                 </div>
                             </div>
                         </div>
@@ -204,9 +225,22 @@ curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
                                 <p class="small">Not found? See what Blender is called in Applications:
                                     <code>ls /Applications | grep -i blender</code></p>
                             </div>
-                            <div class="code">
-                                <div class="code-label">Terminal: make model.glb <button class="copy-button" data-copy="blender-command">Copy</button></div>
-                                <pre id="blender-command" class="wrap">/Applications/Blender.app/Contents/MacOS/Blender -b --python blender_to_glb.py -- my-scene.fbx model.glb</pre>
+                            <div>
+                                <div class="code">
+                                    <div class="code-label">Terminal: make model.glb <button class="copy-button" data-copy="blender-command">Copy</button></div>
+                                    <pre id="blender-command" class="wrap">/Applications/Blender.app/Contents/MacOS/Blender -b --python blender_to_glb.py -- my-scene.fbx model.glb</pre>
+                                </div>
+                                <div class="box">
+                                    <h3>What's in this command?</h3>
+                                    <ul>
+                                        <li><code>/Applications/Blender.app/…/Blender</code>: Blender itself.</li>
+                                        <li><code>-b</code>: "background": no window.</li>
+                                        <li><code>--python blender_to_glb.py</code>: run this script.</li>
+                                        <li><code>--</code>: everything after this is for the script, not for Blender.</li>
+                                        <li><code>my-scene.fbx model.glb</code>: the file to read, then the file to make. Use your FBX's
+                                            name: the end of the <code>Wrote …</code> line step 2 printed.</li>
+                                    </ul>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -248,7 +282,7 @@ curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
                     <div>
                         <h2>Put model.glb in your media folder</h2>
                         <p>Your <code>media</code> folder is next to <code>blackbox.html</code>, with your images.
-                            Drag <code>model.glb</code> there in Finder, or in Terminal (still in your scene's folder) copy and
+                            Drag <code>model.glb</code> there in Finder, or in Terminal (still in Downloads) copy and
                             paste the <b>copy it into media</b> box, with your folder's name instead of
                             <code>blackbox_yourname</code>:</p>
                         <div class="code">
@@ -264,7 +298,7 @@ curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
                         <div class="box warning">
                             <h3>Only what your page shows goes in your website folder</h3>
                             <p>Everything in <code>blackbox_yourname</code> goes onto GitHub next class, where anyone
-                                can see it. Your Maya project, the .mb, the .fbx and the two .py scripts stay where they are,
+                                can see it. Your .mb, the .fbx, the two .py scripts and MayaProject_wChar stay in Downloads,
                                 <b>outside</b> it: they're big, and your page doesn't use them.</p>
                         </div>
                     </div>
@@ -280,12 +314,13 @@ curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
             <b>diagram.gif</b>
             photo.jpg
 
-    MayaProject_wChar/      ← stays on your Mac
-        scenes/
-            My Scene.mb
-            my-scene.fbx
-            maya_to_fbx.py
-            blender_to_glb.py</pre>
+    Downloads/              ← your work in progress: stays on your Mac
+        My Scene.mb
+        my-scene.fbx
+        model.glb           ← copy this one into media
+        maya_to_fbx.py
+        blender_to_glb.py
+        MayaProject_wChar/  ← only if you used the character</pre>
                 </div>
             </section>
 
@@ -508,19 +543,25 @@ bash shrink_images.sh media</pre>
                 <div class="number">✚</div>
                 <div class="content columns">
                     <div>
-                        <h2>Fix the character's textures</h2>
-                        <p>The Mr. Sinusas character gets his skin, face, eyes, hair, glasses and watch from six
-                            pictures in the <code>sourceimages</code> folder of the project you downloaded with him.
-                            Your scene remembers exactly where that folder was: in Downloads, on the Mac you used that day.
-                            On another Mac, or once Downloads is cleaned out, Maya can't find them and he turns gray or white.</p>
-                        <h3>Fix it once, for good</h3>
+                        <h2>Check the character's pictures</h2>
+                        <p>Only if you used the Mr. Sinusas character. His skin, face, eyes, hair, glasses and watch are six
+                            pictures in the <code>sourceimages</code> folder of <code>MayaProject_wChar</code>, the folder you
+                            downloaded with him. Your .mb doesn't contain them: it only remembers where they were.</p>
+                        <p>The export script in step 2 finds them by itself, as long as <code>MayaProject_wChar</code> is in
+                            your <b>Downloads</b> (or on your Desktop, or in Documents). So:</p>
                         <ol>
-                            <li>Get the project folder you downloaded with the character (<code>MayaProject_wChar</code>,
-                                or <code>MayaProject</code>). Keep it where you keep your work, not in Downloads.</li>
-                            <li>Save your scene inside it, in its <code>scenes</code> folder.</li>
-                            <li><b>File › Set Project…</b>, choose that project folder, click <b>Set</b>.</li>
+                            <li>Check: copy and paste the <b>check his pictures</b> box into Terminal and press
+                                <kbd>Return</kbd>. You should see the six <code>Sinusas_…_Color.jpg</code> pictures.</li>
+                            <li>"No such file or directory"? Download <code>MayaProject_wChar</code> again from Google Classroom,
+                                where you first got the character, and double-click the .zip in Downloads to unzip it.
+                                Check again.</li>
+                            <li>When you export (step 2), the script says if any of his pictures are still missing.</li>
+                            <li>All six there? <a href="#step1">Back to step 1</a> to save, then on to step 2.</li>
+                        </ol>
+                        <h3>Want him in color in Maya too? (not needed for the web)</h3>
+                        <ol>
                             <li><b>Windows › General Editors › File Path Editor</b>. Missing pictures are listed in red.</li>
-                            <li>Select them all, click <b>Repath</b> and choose the project's <code>sourceimages</code> folder.</li>
+                            <li>Select them all, click <b>Repath</b> and choose <code>Downloads/MayaProject_wChar/sourceimages</code>.</li>
                             <li>Press <kbd>6</kbd> over the viewport: he should be in color. Save.</li>
                         </ol>
                     </div>
@@ -536,8 +577,10 @@ bash shrink_images.sh media</pre>
                         </ul>
                         <p class="small">The two <code>_Spec</code> pictures only change the shine in Arnold
                             renders. The web doesn't need them.</p>
-                        <p class="small">The export script in step 2 also looks for these pictures in nearby
-                            <code>sourceimages</code> folders, and tells you if any are still missing.</p>
+                        <div class="code">
+                            <div class="code-label">Terminal: check his pictures <button class="copy-button" data-copy="check-textures">Copy</button></div>
+                            <pre id="check-textures" class="wrap">ls ~/Downloads/MayaProject_wChar/sourceimages</pre>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -553,7 +596,7 @@ bash shrink_images.sh media</pre>
                             <tr><th>You see</th><th>Fix</th></tr>
                             <tr><td>Empty box</td><td>Opened by double-clicking? That's normal until your page is on GitHub Pages (step 5). Online: check <code>src="media/model.glb"</code> letter for letter, including capitals, and that the file is uploaded.</td></tr>
                             <tr><td>Everything is white or gray</td><td>The materials weren't translated. Export again with the script in step 2.</td></tr>
-                            <tr><td>The character is white or gray</td><td>Maya can't find his pictures: <a href="#textures">fix the textures</a>, then export again.</td></tr>
+                            <tr><td>The character is white or gray</td><td>The script couldn't find his pictures: <a href="#textures">check the character's pictures</a>, then export again.</td></tr>
                             <tr><td>A picture looks blurry after shrinking</td><td>Its original is in <code>media/originals</code>:
                                 copy it back into <code>media</code> (it'll be skipped next time, since its original is still there).</td></tr>
                             <tr><td>Everything looks matte</td><td>Run blender_to_glb.py in step 3 instead of exporting from the menu.</td></tr>
