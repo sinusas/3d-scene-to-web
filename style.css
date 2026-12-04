@@ -200,13 +200,13 @@ kbd {
 }
 
 
-/* The big purple link to the AR page, under the title */
+/* The big green buttons, like "See your 3D scene now" */
 .next-button {
   display: inline-block;   /* lets it have padding like a box */
   margin-top: 8px;
   padding: 12px 24px;
   border-radius: 999px;    /* a huge number makes round "pill" ends */
-  background-color: var(--merge);
+  background-color: var(--web);
   color: var(--background);
   font-weight: 600;
   text-decoration: none;   /* no underline */
@@ -562,4 +562,77 @@ mark.change[contenteditable]:focus {
 
 .stop-button:hover {
   background-color: #ffe3e1;
+}
+
+
+/* ---------- See your 3D scene (view.html) ---------- */
+
+/* The big dashed box to drop your file on */
+.drop-zone {
+  display: flex;
+  flex-direction: column;   /* the lines inside go top to bottom */
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 320px;
+  margin: 24px 0;
+  border: 4px dashed var(--web);
+  border-radius: 16px;
+  background-color: var(--panel);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* view.js adds "dragging" while a file is held over the page */
+.dragging {
+  background-color: var(--line);
+}
+
+/* NEW: display: flex above would beat the hidden attribute, so say it again here */
+.drop-zone[hidden] {
+  display: none;
+}
+
+#viewer model-viewer {
+  width: 100%;
+  height: 60vh;             /* NEW: vh is a percent of the window's height */
+  margin-top: 24px;
+  border-radius: 16px;
+  background-color: var(--panel);
+}
+
+.viewer-buttons button {
+  border: none;
+  font-family: var(--body-font);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.plain-button {
+  padding: 12px 24px;
+  border-radius: 999px;
+  background-color: var(--panel);
+  color: var(--text);
+}
+
+.warning-text {
+  color: var(--warning);
+}
+
+
+/* ---------- Click to open: the extra explanations ---------- */
+
+/* NEW: <details> hides what's inside until you click its <summary> line */
+details {
+  margin-bottom: 14px;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--maya);
+}
+
+details[open] summary {
+  margin-bottom: 8px;
 }

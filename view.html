@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!--
+    See your model.glb right now: drag it onto this page and it plays here.
+    The file never leaves your Mac: the page reads it straight from your disk.
+-->
+
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="author" content="Mr. Sinusas">
+        <title>See your 3D scene</title>
+        <link rel="stylesheet" href="style.css">
+        <!-- The same 3D viewer your page uses -->
+        <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+    </head>
+
+    <body>
+
+        <header>
+            <p class="small"><a href="index.html">← Back to the guide</a></p>
+            <h1>See your 3D scene</h1>
+            <p class="intro">
+                Drag your <code>model.glb</code> from your <b>Downloads</b> folder onto the box below.
+                It plays right here, the way it will on your page.
+            </p>
+        </header>
+
+        <main>
+
+            <!-- Before: the box to drop your file on. After: the viewer takes its place. -->
+            <!-- NEW: <label> around a file <input> makes the whole box open the file picker when clicked -->
+            <label id="drop-zone" class="drop-zone">
+                <b>Drop model.glb here</b>
+                <span class="small">or click to choose it</span>
+                <span id="drop-message" class="small warning-text"></span>
+                <input id="file-input" type="file" accept=".glb" hidden>
+            </label>
+
+            <div id="viewer" hidden>
+                <model-viewer id="scene" alt="My 3D scene" camera-controls autoplay shadow-intensity="0.6"></model-viewer>
+                <p class="viewer-buttons">
+                    <button id="play-button" class="next-button">Play / Pause</button>
+                    <button id="picture-button" class="next-button">Save a picture</button>
+                    <button id="again-button" class="plain-button">Try another file</button>
+                </p>
+                <p id="file-info" class="small"></p>
+            </div>
+
+            <div class="box">
+                <h3>What to try</h3>
+                <ul>
+                    <li>Drag to spin it, scroll to zoom, right-drag (or two fingers) to slide it around.</li>
+                    <li><b>Save a picture</b> puts a picture of what you see, <code>my-scene.png</code>,
+                        in your Downloads.</li>
+                    <li>Something looks wrong? See <a href="index.html#help">If something looks wrong</a>.</li>
+                </ul>
+            </div>
+
+        </main>
+
+        <script src="view.js"></script>
+
+    </body>
+</html>

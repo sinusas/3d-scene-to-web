@@ -20,32 +20,26 @@
         <header>
             <h1>Put your 3D scene on your web page</h1>
             <p class="intro">
-                Your Maya scene goes through Blender and becomes one <code>model.glb</code> file
-                that visitors can spin, zoom into and play. Your render video goes on the page too.
+                Turn your Maya scene into one <code>model.glb</code> file, see it play in Chrome,
+                then put it on your page.
             </p>
-
-            <!-- A link dressed up as a big button (see .next-button in style.css) -->
-            <a class="next-button" href="ar.html">Then: Hold it in your hand with Augmented Reality →</a>
-            <p class="small">Only <b>after</b> steps 1 to 3 below: the AR page needs your <code>model.glb</code>.</p>
 
             <!-- NEW: <nav> holds links that move around the site or page -->
             <!-- The five steps, drawn like a train line. Each stop links to its step below with #id. -->
             <nav class="route">
                 <div class="track"></div>
-                <a class="stop maya" href="#step1"><span class="circle">1</span><b>Get your scene</b><small>from Classroom, into Downloads</small></a>
-                <a class="stop maya" href="#step2"><span class="circle">2</span><b>Export FBX</b><small>my-scene.fbx</small></a>
-                <a class="stop blender" href="#step3"><span class="circle">3</span><b>Blender to .glb</b><small>model.glb</small></a>
+                <a class="stop maya" href="#step1"><span class="circle">1</span><b>Get your scene</b><small>into Downloads</small></a>
+                <a class="stop maya" href="#step2"><span class="circle">2</span><b>Export FBX</b><small>in Terminal</small></a>
+                <a class="stop blender" href="#step3"><span class="circle">3</span><b>Make model.glb</b><small>and see it play!</small></a>
                 <a class="stop web" href="#step4"><span class="circle">4</span><b>Into media</b><small>next to blackbox.html</small></a>
-                <a class="stop web" href="#step5"><span class="circle">5</span><b>Paste the code</b><small>viewer + play button</small></a>
+                <a class="stop web" href="#step5"><span class="circle">5</span><b>Paste the code</b><small>into your page</small></a>
             </nav>
-
 
             <p class="more">
                 Also here:
-                <a href="#video">Add your animation video</a> ·
-                <a href="#diagram">Add your animated diagram</a> ·
+                <a href="#video">Animation video</a> ·
+                <a href="#diagram">Animated diagram</a> ·
                 <a href="#shrink">Shrink your pictures</a> ·
-                <a href="#textures">Check the character's pictures</a> ·
                 <a href="#help">If something looks wrong</a>
             </p>
         </header>
@@ -59,37 +53,21 @@
                 <div class="number">1</div>
                 <div class="content columns">
                     <div>
-                        <h2>Get your scene ready in Maya</h2>
+                        <h2>Get your scene ready</h2>
                         <ol>
                             <li>In Google Classroom, open last quarter's <b>Final Modeling, Animation &amp; Rendering for
-                                3D Scene</b>. Under <b>Your work</b>, download your <code>.mb</code> file. It goes into your
-                                <b>Downloads</b> folder. (Made it better since? Put that newer .mb in Downloads instead.)</li>
-                            <li>Double-click it to open it in Maya, and play it once. The web version plays from the
-                                <b>start to the end of your timeline</b>, so set those to the frames you want.</li>
-                            <li>Delete or hide anything you don't want online: test cubes, a giant floor far away,
-                                extra copies. The viewer zooms out to fit <b>everything</b>, so one stray object
-                                makes your scene look tiny.</li>
-                            <li><b>Did you use the Mr. Sinusas character?</b>
-                                <ul>
-                                    <li><b>No:</b> skip to the next step.</li>
-                                    <li><b>Yes:</b> his skin, face and clothes are pictures in a folder called
-                                        <code>MayaProject_wChar</code>, and it has to be in your Downloads too.
-                                        <a href="#textures">Check the character's pictures</a> first.</li>
-                                </ul>
-                            </li>
+                                3D Scene</b>. Under <b>Your work</b>, download your <code>.mb</code> file into
+                                <b>Downloads</b>.</li>
+                            <li>Open it in Maya. Delete or hide anything you don't want online, like test cubes
+                                or a giant floor.</li>
+                            <li>The web plays from the <b>start to the end of your timeline</b>: set those to the
+                                frames you want.</li>
                             <li>Save: <b>File › Save Scene</b>.</li>
                         </ol>
                     </div>
                     <div class="box">
-                        <h3>What comes across, and what doesn't</h3>
-                        <ul>
-                            <li>Comes across: models, colors, shine, glass, the hand and character rigs and
-                                their textures, and all your keyframed animation.</li>
-                            <li>Doesn't: cameras, lights, Arnold render settings. Visitors move their own camera
-                                and the scene gets soft studio light.</li>
-                            <li>Keep your standardSurface materials. Blender can't read them straight from an FBX,
-                                so the scripts translate them for you.</li>
-                        </ul>
+                        <h3>Used the Mr. Sinusas character?</h3>
+                        <p>Then <a href="#textures">check his pictures</a> first, or he comes out gray.</p>
                     </div>
                 </div>
             </section>
@@ -97,83 +75,48 @@
             <!-- ===== Step 2 ===== -->
             <section class="step maya" id="step2">
                 <div class="number">2</div>
-                <div class="content">
-                    <h2>Export an FBX from Maya</h2>
+                <div class="content columns">
+                    <div>
+                        <h2>Export an FBX</h2>
+                        <ol>
+                            <li>Open <b>Terminal</b>. Click <b>Copy</b> on the <b>get ready</b> box, click in
+                                Terminal, paste (<kbd>⌘ Cmd</kbd> + <kbd>V</kbd>) and press <kbd>Return</kbd>.</li>
+                            <li>In the <b>export</b> box, click the red part and type your .mb file's name. Then
+                                Copy, paste it into Terminal and press <kbd>Return</kbd>.</li>
+                            <li>Wait a minute or two. It's done when the <code>%</code> comes back. The last
+                                line, <code>Wrote …</code>, names your FBX, like <code>my-scene.fbx</code>.</li>
+                        </ol>
 
-                    <div class="columns">
-                        <div>
-                            <ol>
-                                <li>Open <b>Terminal</b> and go to your Downloads folder, where your .mb is: click
-                                    <b>Copy</b> on the <b>go to Downloads</b> box on the right, click in Terminal, paste
-                                    (<kbd>⌘ Cmd</kbd> + <kbd>V</kbd>) and press <kbd>Return</kbd>.</li>
-                                <li>Type <code>ls</code> and press <kbd>Return</kbd>: you should see your .mb file listed.</li>
-                                <li>Download the two scripts into that folder: copy and paste the <b>get the scripts</b>
-                                    box, and press <kbd>Return</kbd>. See "What's curl?" on the right.</li>
-                                <li>Export: copy and paste the <b>export</b> box, change <code>My Scene.mb</code> to your
-                                    file's name (keep the quotes; type the first letters and press <kbd>Tab</kbd> to
-                                    finish it), and press <kbd>Return</kbd>.</li>
-                            </ol>
-                            <div class="box">
-                                <h3>How the path works</h3>
-                                <ul>
-                                    <li><code>~</code> is your home folder. <code>~/Downloads</code> is the Downloads folder in it.</li>
-                                    <li>Each <code>/</code> goes one folder deeper: <code>~/Desktop/blackbox_yourname/media</code>
-                                        is the <b>media</b> folder, inside <b>blackbox_yourname</b>, on the Desktop.</li>
-                                    <li>Press <kbd>Tab</kbd> after the first few letters of a name and Terminal finishes it.</li>
-                                    <li>A space in a name? Put quotes around just that name: <code>cd ~/Desktop/"My Project"</code></li>
-                                    <li>Lost? <code>pwd</code> shows where you are, <code>cd ~</code> takes you home.</li>
-                                </ul>
-                            </div>
-                            <p>You get <code>my-scene.fbx</code>: lowercase name, dashes instead of spaces,
-                                materials translated, animation baked. Your .mb isn't changed.</p>
-                            <p class="small">"No such file or directory"? Check your Maya version's folder name with:<br>
-                                <code>ls /Applications/Autodesk</code></p>
-                        </div>
-                        <div>
-                            <div class="code">
-                                <!-- NEW: data-copy is a made-up attribute. Names starting with data- are ours to use.
-                                     script.js reads it to know which box to copy. -->
-                                <div class="code-label">Terminal: go to Downloads <button class="copy-button" data-copy="go-to-scene">Copy</button></div>
-                                <pre id="go-to-scene" class="wrap">cd ~/Downloads</pre>
-                            </div>
-                            <div class="code">
-                                <div class="code-label">Terminal: get the scripts <button class="copy-button" data-copy="get-scripts">Copy</button></div>
-                                <!-- NEW: curl downloads a file from the web; -O keeps its name -->
-                                <pre id="get-scripts" class="wrap">curl -O https://sinusas.github.io/3d-scene-to-web/maya_to_fbx.py
+                        <!-- NEW: <details> hides what's inside until you click the <summary> line -->
+                        <details>
+                            <summary>What do these commands mean?</summary>
+                            <ul>
+                                <li><code>cd ~/Downloads</code> goes to your Downloads folder. <code>~</code> is your home folder.</li>
+                                <li><code>curl -O</code> downloads a file from the web into that folder, keeping its name.
+                                    The two lines get the two scripts.</li>
+                                <li><code>…/mayapy</code> is a program inside Maya that runs a Python script without
+                                    opening Maya's window. <code>maya_to_fbx.py</code> is the script, and
+                                    <code>"My Scene.mb"</code> is the file it works on.</li>
+                                <li>Tip: type the first letters of a name and press <kbd>Tab</kbd>: Terminal finishes it.</li>
+                            </ul>
+                        </details>
+                        <p class="small">"No such file or directory"? Type <code>ls</code> to see your files' names,
+                            or <code>ls /Applications/Autodesk</code> to see Maya's folder name.</p>
+                    </div>
+                    <div>
+                        <div class="code">
+                            <!-- NEW: data-copy is a made-up attribute. Names starting with data- are ours to use.
+                                 script.js reads it to know which box to copy. -->
+                            <div class="code-label">Terminal: get ready <button class="copy-button" data-copy="get-ready">Copy</button></div>
+                            <pre id="get-ready" class="wrap">cd ~/Downloads
+curl -O https://sinusas.github.io/3d-scene-to-web/maya_to_fbx.py
 curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
-                            </div>
-                            <div class="box">
-                                <h3>What's curl?</h3>
-                                <ul>
-                                    <li><code>curl</code> downloads a file from a web address, like Chrome's Download,
-                                        but into the folder Terminal is in.</li>
-                                    <li><code>-O</code> (a capital letter O) keeps the file's own name, so you get
-                                        <code>maya_to_fbx.py</code>. Without it, curl just prints the file on the screen.</li>
-                                    <li>The box has two lines, one for each script. Paste both at once: Terminal runs them one
-                                        after the other.</li>
-                                    <li>For each file you'll see a small table of numbers (how much came down, how fast).
-                                        Then <code>ls</code> should show both scripts next to your .mb.</li>
-                                </ul>
-                            </div>
-                            <div class="code change">
-                                <!-- A red box: something in this code is yours to change before you run it -->
-                                <div class="change-note">✏️ Click the red part and type <b>your</b> .mb file's name, then Copy. The quotes stay.</div>
-                                <div class="code-label">Terminal: export <button class="copy-button" data-copy="maya-command">Copy</button></div>
-                                <pre id="maya-command" class="wrap">/Applications/Autodesk/maya2027/Maya.app/Contents/bin/mayapy maya_to_fbx.py "<mark class="change" data-field="scene" contenteditable="plaintext-only" spellcheck="false">My Scene.mb</mark>"</pre>
-                            </div>
-                            <div class="box">
-                                <h3>What's in this command?</h3>
-                                <p>Three parts, with a space between each:</p>
-                                <ul>
-                                    <li><code>/Applications/…/mayapy</code>: a program hidden inside Maya that runs Python
-                                        scripts without opening Maya's window. The long path says exactly where it is.</li>
-                                    <li><code>maya_to_fbx.py</code>: the script for it to run, the one you just downloaded.</li>
-                                    <li><code>"My Scene.mb"</code>: your scene, the file the script works on. The quotes keep a
-                                        name with spaces in one piece.</li>
-                                </ul>
-                                <p>It takes a minute or two and prints a few lines as it goes. It's finished when the
-                                    prompt (<code>%</code>) comes back.</p>
-                            </div>
+                        </div>
+                        <div class="code change">
+                            <!-- A red box: something in this code is yours to change before you run it -->
+                            <div class="change-note">✏️ Click the red part and type <b>your</b> .mb file's name, then Copy. The quotes stay.</div>
+                            <div class="code-label">Terminal: export <button class="copy-button" data-copy="maya-command">Copy</button></div>
+                            <pre id="maya-command" class="wrap">/Applications/Autodesk/maya2027/Maya.app/Contents/bin/mayapy maya_to_fbx.py "<mark class="change" data-field="scene" contenteditable="plaintext-only" spellcheck="false">My Scene.mb</mark>"</pre>
                         </div>
                     </div>
                 </div>
@@ -182,36 +125,33 @@ curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
             <!-- ===== Step 3 ===== -->
             <section class="step blender" id="step3">
                 <div class="number">3</div>
-                <div class="content">
-                    <h2>Turn the FBX into model.glb in Blender</h2>
-
-                    <div class="columns">
-                        <div>
-                            <p>In the same Terminal folder, copy and paste the <b>make model.glb</b> box on the right and press
-                                <kbd>Return</kbd>. It removes cameras and
-                                lights, puts back your materials' shine, merges all the animation into one clip,
-                                makes the file smaller and writes <code>model.glb</code>. It also tells you the file size.</p>
-                            <p class="small">Not found? See what Blender is called in Applications:<br>
-                                <code>ls /Applications | grep -i blender</code></p>
+                <div class="content columns">
+                    <div>
+                        <h2>Make model.glb, and see it play</h2>
+                        <ol>
+                            <li>In the <b>make model.glb</b> box, click the red part and type your FBX's name from
+                                step 2. Copy, paste into Terminal and press <kbd>Return</kbd>. Blender works without
+                                opening, and writes <code>model.glb</code> into Downloads.</li>
+                            <li>Open the viewer, and drag <code>model.glb</code> from Downloads onto it:</li>
+                        </ol>
+                        <!-- A link dressed up as a big button (see .next-button in style.css) -->
+                        <a class="next-button" href="view.html" target="_blank">See your 3D scene now →</a>
+                    </div>
+                    <div>
+                        <div class="code change">
+                            <div class="change-note">✏️ Click the red part and type <b>your</b> FBX's name (the end of the <code>Wrote …</code> line from step 2), then Copy. The quotes stay.</div>
+                            <div class="code-label">Terminal: make model.glb <button class="copy-button" data-copy="blender-command">Copy</button></div>
+                            <pre id="blender-command" class="wrap">/Applications/Blender.app/Contents/MacOS/Blender -b --python blender_to_glb.py -- "<mark class="change" data-field="fbx" contenteditable="plaintext-only" spellcheck="false">my-scene.fbx</mark>" model.glb</pre>
                         </div>
-                        <div>
-                            <div class="code change">
-                                <div class="change-note">✏️ Click the red part and type <b>your</b> FBX's name (the end of the <code>Wrote …</code> line from step 2), then Copy. The quotes stay.</div>
-                                <div class="code-label">Terminal: make model.glb <button class="copy-button" data-copy="blender-command">Copy</button></div>
-                                <pre id="blender-command" class="wrap">/Applications/Blender.app/Contents/MacOS/Blender -b --python blender_to_glb.py -- "<mark class="change" data-field="fbx" contenteditable="plaintext-only" spellcheck="false">my-scene.fbx</mark>" model.glb</pre>
-                            </div>
-                            <div class="box">
-                                <h3>What's in this command?</h3>
-                                <ul>
-                                    <li><code>/Applications/Blender.app/…/Blender</code>: Blender itself.</li>
-                                    <li><code>-b</code>: "background": no window.</li>
-                                    <li><code>--python blender_to_glb.py</code>: run this script.</li>
-                                    <li><code>--</code>: everything after this is for the script, not for Blender.</li>
-                                    <li><code>"my-scene.fbx" model.glb</code>: the file to read, then the file to make. The quotes keep a name with spaces in one piece. Use your FBX's
-                                        name: the end of the <code>Wrote …</code> line step 2 printed.</li>
-                                </ul>
-                            </div>
-                        </div>
+                        <details>
+                            <summary>What does this command mean?</summary>
+                            <ul>
+                                <li><code>-b</code>: "background", no window.</li>
+                                <li><code>--python blender_to_glb.py</code>: run this script. It removes cameras and lights,
+                                    fixes the shine, joins the animation into one clip and makes the file smaller.</li>
+                                <li><code>"my-scene.fbx" model.glb</code>: the file to read, then the file to make.</li>
+                            </ul>
+                        </details>
                     </div>
                 </div>
             </section>
@@ -222,47 +162,29 @@ curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
                 <div class="content columns">
                     <div>
                         <h2>Put model.glb in your media folder</h2>
-                        <p>Your <code>media</code> folder is next to <code>blackbox.html</code>, with your images.
-                            Drag <code>model.glb</code> there in Finder, or in Terminal (still in Downloads) copy and
-                            paste the <b>copy it into media</b> box, with your folder's name instead of
-                            <code>blackbox_yourname</code>:</p>
-                        <div class="code change">
-                            <div class="change-note">✏️ Click the red part and type <b>your</b> website folder's name, then Copy. The quotes stay.</div>
-                            <div class="code-label">Terminal: copy it into media <button class="copy-button" data-copy="copy-model">Copy</button></div>
-                            <pre id="copy-model" class="wrap">cp model.glb ~/Desktop/"<mark class="change" data-field="folder" contenteditable="plaintext-only" spellcheck="false">blackbox_yourname</mark>"/media/</pre>
-                        </div>
-                        <ul>
-                            <li>No spaces in file names. Use lowercase letters, numbers and dashes.</li>
-                            <li>Capitals must match exactly. On the web, <code>Model.glb</code> and
-                                <code>model.glb</code> are different files.</li>
-                            <li>Most scenes come out under 1 MB. GitHub's website takes files up to 25 MB.</li>
-                        </ul>
+                        <p>In Finder, drag <code>model.glb</code> from Downloads into the <code>media</code> folder
+                            of your website, next to your pictures.</p>
                         <div class="box warning">
-                            <h3>Only what your page shows goes in your website folder</h3>
-                            <p>Everything in <code>blackbox_yourname</code> goes onto GitHub next class, where anyone
-                                can see it. Your .mb, the .fbx, the two .py scripts and MayaProject_wChar stay in Downloads,
-                                <b>outside</b> it: they're big, and your page doesn't use them.</p>
+                            <h3>Only model.glb goes in your website folder</h3>
+                            <p>Your .mb, the .fbx and the two .py scripts stay in Downloads. Everything in your
+                                website folder goes on GitHub, where anyone can see it.</p>
                         </div>
                     </div>
                     <!-- A picture of the folders, typed as text -->
                     <pre class="folders">Desktop/
-    <b>blackbox_yourname/</b>      ← your website: goes on GitHub
+    <b>blackbox_yourname/</b>      ← your website
         blackbox.html
         style.css
-        favicon.png
         media/
-            <b>model.glb</b>
-            <b>animation.mp4</b>
-            <b>diagram.gif</b>
+            <b>model.glb</b>       ← here
             photo.jpg
 
-    Downloads/              ← your work in progress: stays on your Mac
+    Downloads/              ← stays on your Mac
         My Scene.mb
         my-scene.fbx
-        model.glb           ← copy this one into media
+        model.glb
         maya_to_fbx.py
-        blender_to_glb.py
-        MayaProject_wChar/  ← only if you used the character</pre>
+        blender_to_glb.py</pre>
                 </div>
             </section>
 
@@ -273,15 +195,28 @@ curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
                     <div class="columns">
                         <div>
                             <h2>Paste the code into blackbox.html</h2>
-                            <p>Paste the HTML in your 3D section, inside <code>&lt;body&gt;</code>.
-                                Paste the CSS at the end of your <code>style.css</code>.</p>
-                            <p>Visitors drag to spin, scroll or pinch to zoom, and use the button to pause and play.</p>
-                            <div class="box warning">
-                                <h3>Double-clicking blackbox.html shows an empty box</h3>
-                                <p>That's normal for now. Chrome won't load a 3D file into a page opened straight
-                                    from your disk. Once your page is on GitHub Pages (next class), it shows up and turns.
-                                    Until then, check your model by playing it in Blender.</p>
+                            <ol>
+                                <li>Paste the <b>HTML</b> box in your 3D section, inside <code>&lt;body&gt;</code>.</li>
+                                <li>Paste the <b>CSS</b> box at the end of your <code>style.css</code>.</li>
+                            </ol>
+                            <div class="box">
+                                <h3>An empty box when you open blackbox.html?</h3>
+                                <p>That's normal for now: Chrome won't load a 3D file from your disk. Your scene shows up
+                                    once your page is on GitHub. Until then, the <a href="view.html">viewer</a> shows you
+                                    exactly what visitors will see.</p>
                             </div>
+                            <details>
+                                <summary>Make it yours</summary>
+                                <p>Add these inside the <code>&lt;model-viewer …&gt;</code> tag.</p>
+                                <div class="table-scroll">
+                                    <table>
+                                        <tr><th>Add</th><th>What it does</th></tr>
+                                        <tr><td><code>auto-rotate</code></td><td>Slowly turns the scene until someone touches it.</td></tr>
+                                        <tr><td><code>exposure="1.3"</code></td><td>Brighter (above 1) or darker (below 1).</td></tr>
+                                        <tr><td><code>camera-orbit="30deg 70deg 90%"</code></td><td>Starting view: turn, angle from above, distance.</td></tr>
+                                    </table>
+                                </div>
+                            </details>
                         </div>
                         <div>
                             <!-- In HTML, &lt; and &gt; show the < and > signs as text instead of making tags -->
@@ -312,78 +247,46 @@ model-viewer {
                             </div>
                         </div>
                     </div>
-
-                    <h3>Make it yours</h3>
-                    <p>Add these inside the <code>&lt;model-viewer …&gt;</code> tag, or change the ones already there.</p>
-                    <div class="table-scroll">
-                        <table>
-                            <tr><th>Add or change</th><th>What it does</th></tr>
-                            <tr><td><code>autoplay</code></td><td>Starts the animation when the page loads. Remove it to start paused, so the button starts it.</td></tr>
-                            <tr><td><code>auto-rotate</code></td><td>Slowly turns the scene until someone touches it.</td></tr>
-                            <tr><td><code>camera-orbit="30deg 70deg 90%"</code></td><td>Starting view: turn left or right, angle from above, distance (a smaller % is closer).</td></tr>
-                            <tr><td><code>exposure="1.3"</code></td><td>Brighter (above 1) or darker (below 1).</td></tr>
-                            <tr><td><code>shadow-intensity="1"</code></td><td>Shadow under the scene, from 0 (none) to 1 (strong).</td></tr>
-                            <tr><td><code>poster="media/render.jpg"</code></td><td>Shows a picture while the 3D file loads.</td></tr>
-                            <tr><td>CSS <code>height</code>, <code>background-color</code></td><td>How tall the viewer is, and the color behind your scene. Use a variable from your palette.</td></tr>
-                        </table>
-                    </div>
                 </div>
             </section>
 
             <!-- ===== The render video ===== -->
             <section class="step web" id="video">
                 <div class="number">▶</div>
-                <div class="content">
-                    <div class="columns">
-                        <div>
-                            <h2>Add your animation video</h2>
-                            <p>Mr. Sinusas turned the renders you turned in into a video for you, back in November.</p>
-                            <ol>
-                                <li>In Google Classroom, open last quarter's <b>Final Modeling, Animation &amp; Rendering
-                                    for 3D Scene</b> assignment. Under <b>Your work</b> is a video named with your class
-                                    and name, like <code>2B - YOUR NAME.mp4</code>.</li>
-                                <li>Open it, then download it (<b>⋮ › Download</b>).</li>
-                                <li>Rename it <code>animation.mp4</code> and put it in your <code>media</code> folder.</li>
-                                <li>Paste the HTML where the video should go, and the CSS at the end of <code>style.css</code>.</li>
-                            </ol>
-                            <p class="small">The videos are 1 to 3 MB, so GitHub takes them easily. Videos play
-                                when you double-click blackbox.html too: no server needed.</p>
-                        </div>
-                        <div>
-                            <div class="code">
-                                <div class="code-label">HTML <button class="copy-button" data-copy="video-html">Copy</button></div>
-                                <pre id="video-html">&lt;video controls autoplay muted loop playsinline&gt;
+                <div class="content columns">
+                    <div>
+                        <h2>Add your animation video</h2>
+                        <ol>
+                            <li>In Classroom, open <b>Final Modeling, Animation &amp; Rendering for 3D Scene</b>.
+                                Under <b>Your work</b> is a video Mr. Sinusas made from your renders. Download it.</li>
+                            <li>Rename it <code>animation.mp4</code> and put it in your <code>media</code> folder.</li>
+                            <li>Paste the HTML where the video should go, and the CSS at the end of <code>style.css</code>.</li>
+                        </ol>
+                        <p class="small">Videos play when you open blackbox.html straight from your disk.</p>
+                        <details>
+                            <summary>No video in Classroom?</summary>
+                            <p>Make one in Maya: <b>Windows › Playblast ☐</b>. Format <b>avfoundation</b>, Encoding
+                                <b>H.264</b>, size <b>1280 × 720</b>, tick <b>Save to file</b>, name it
+                                <code>animation</code>. You get a <code>.mov</code>: in the <code>&lt;source&gt;</code> tag use
+                                <code>src="media/animation.mov" type="video/quicktime"</code>.</p>
+                        </details>
+                    </div>
+                    <div>
+                        <div class="code">
+                            <div class="code-label">HTML <button class="copy-button" data-copy="video-html">Copy</button></div>
+                            <pre id="video-html">&lt;video controls autoplay muted loop playsinline&gt;
     &lt;source src="media/animation.mp4" type="video/mp4"&gt;
     Your browser does not support the video tag.
 &lt;/video&gt;</pre>
-                            </div>
-                            <div class="code">
-                                <div class="code-label">CSS <button class="copy-button" data-copy="video-css">Copy</button></div>
-                                <pre id="video-css">/* Videos fit the page, like your images */
+                        </div>
+                        <div class="code">
+                            <div class="code-label">CSS <button class="copy-button" data-copy="video-css">Copy</button></div>
+                            <pre id="video-css">/* Videos fit the page, like your images */
 video {
     max-width: 100%;
     border-radius: 8px;
 }</pre>
-                            </div>
-                            <div class="table-scroll">
-                                <table>
-                                    <tr><th>Word</th><th>What it does</th></tr>
-                                    <tr><td><code>&lt;source&gt;</code></td><td>Inside <code>&lt;video&gt;</code>: the file (<code>src</code>) and its type. The text after it shows only if a browser can't play video.</td></tr>
-                                    <tr><td><code>controls</code></td><td>Play button, timeline and full screen.</td></tr>
-                                    <tr><td><code>autoplay muted</code></td><td>Plays by itself. Browsers only allow that for muted video.</td></tr>
-                                    <tr><td><code>loop</code></td><td>Starts again at the end.</td></tr>
-                                    <tr><td><code>playsinline</code></td><td>Plays inside the page on phones instead of going full screen.</td></tr>
-                                </table>
-                            </div>
                         </div>
-                    </div>
-                    <div class="box">
-                        <h3>No video in Classroom?</h3>
-                        <p>Then no renders were turned in. Make a quick one in Maya with a Playblast:
-                            <b>Windows › Playblast ☐</b> (the box opens the options). Set Format to
-                            <b>avfoundation</b> (or <b>qt</b>), Encoding <b>H.264</b>, Display size <b>Custom 1280 × 720</b>,
-                            tick <b>Save to file</b>, name it <code>animation</code>, and click <b>Playblast</b>. You get a
-                            <code>.mov</code>: in the <code>&lt;source&gt;</code> tag use <code>src="media/animation.mov" type="video/quicktime"</code>.</p>
                     </div>
                 </div>
             </section>
@@ -391,41 +294,23 @@ video {
             <!-- ===== The animated diagram ===== -->
             <section class="step web" id="diagram">
                 <div class="number">✎</div>
-                <div class="content">
-                    <div class="columns">
-                        <div>
-                            <h2>Add your animated diagram</h2>
-                            <p>Your Animated 2D Diagram of the black box from last quarter can go on your page too,
-                                as a GIF: it plays by itself, like a tiny video, and it's just an <code>&lt;img&gt;</code>.</p>
-                            <ol>
-                                <li>In Google Classroom, open <b>Animated 2D Diagram of Black Box Model</b>. Under
-                                    <b>Your work</b>, download your <code>.psd</code>.</li>
-                                <li>Open it in Photoshop and press <kbd>Space</kbd> to check it plays
-                                    (<b>Window › Timeline</b> if you can't see the timeline).</li>
-                                <li><b>File › Export › Save for Web (Legacy)…</b> Pick <b>GIF</b> at the top right,
-                                    set <b>Width</b> to <b>800</b> under Image Size, and <b>Looping Options</b> to
-                                    <b>Forever</b>. Click <b>Save…</b></li>
-                                <li>Name it <code>diagram.gif</code> and save it in your <code>media</code> folder.</li>
-                                <li>Paste the HTML where the diagram should go.</li>
-                            </ol>
-                            <p class="small">Turned in a GIF instead of a .psd? Download that, rename it
-                                <code>diagram.gif</code>, and skip to step 4. The Shrink script leaves GIFs alone.</p>
-                        </div>
-                        <div>
-                            <div class="code">
-                                <div class="code-label">HTML <button class="copy-button" data-copy="diagram-html">Copy</button></div>
-                                <pre id="diagram-html" class="wrap">&lt;img src="media/diagram.gif" alt="Animated diagram of what happens inside my black box"&gt;</pre>
-                            </div>
-                            <div class="box">
-                                <h3>Too big?</h3>
-                                <p>Check its size in Finder (or <code>ls -l media</code>). Over about 5 MB, your page gets
-                                    slow: save it again with a smaller Width (600), or fewer <b>Colors</b> (64).</p>
-                            </div>
-                            <div class="box">
-                                <h3>Doesn't move?</h3>
-                                <p>Then the timeline has only one frame, or Looping was set to Once. Check it plays in
-                                    Photoshop first, then export again.</p>
-                            </div>
+                <div class="content columns">
+                    <div>
+                        <h2>Add your animated diagram</h2>
+                        <ol>
+                            <li>In Classroom, open <b>Animated 2D Diagram of Black Box Model</b> and download your
+                                <code>.psd</code>. Open it in Photoshop.</li>
+                            <li><b>File › Export › Save for Web (Legacy)…</b> Pick <b>GIF</b>, set <b>Width</b> to
+                                <b>800</b> and <b>Looping</b> to <b>Forever</b>. Click <b>Save…</b></li>
+                            <li>Name it <code>diagram.gif</code>, save it in your <code>media</code> folder, and paste the HTML.</li>
+                        </ol>
+                        <p class="small">Turned in a GIF? Just download it and rename it <code>diagram.gif</code>.
+                            Doesn't move? Check it plays in Photoshop (<b>Window › Timeline</b>) first.</p>
+                    </div>
+                    <div>
+                        <div class="code">
+                            <div class="code-label">HTML <button class="copy-button" data-copy="diagram-html">Copy</button></div>
+                            <pre id="diagram-html" class="wrap">&lt;img src="media/diagram.gif" alt="Animated diagram of what happens inside my black box"&gt;</pre>
                         </div>
                     </div>
                 </div>
@@ -434,48 +319,37 @@ video {
             <!-- ===== Shrinking the pictures ===== -->
             <section class="step web" id="shrink">
                 <div class="number">−</div>
-                <div class="content">
-                    <div class="columns">
-                        <div>
-                            <h2>Shrink your pictures</h2>
-                            <p>A photo straight from a phone can be 4 MB: your page waits for every one of them.
-                                This script makes each picture in <code>media</code> smaller and <b>keeps its name and
-                                type</b>, so your HTML doesn't change. Your originals go into
-                                <code>media/originals</code>, so nothing is lost.</p>
-                            <ol>
-                                <li>Open <b>Terminal</b> and go to your website folder, the one with
-                                    <code>blackbox.html</code> in it: copy and paste the <b>go to your website folder</b>
-                                    box on the right. Change
-                                    <code>blackbox_yourname</code> to your folder's real name, and <code>Desktop</code>
-                                    if it's somewhere else (<a href="#step2">how the path works</a>), and press <kbd>Return</kbd>.</li>
-                                <li>Type <code>ls</code>: you should see <code>blackbox.html</code>, <code>style.css</code> and <code>media</code>.</li>
-                                <li>Copy and paste the <b>shrink</b> box and press <kbd>Return</kbd>. Its first line downloads the
-                                    script with <code>curl</code> (<a href="#step2">like in step 2</a>), the second runs it on your
-                                    <code>media</code> folder.</li>
-                                <li>Open your page in Chrome: everything should look the same, and load faster.</li>
-                            </ol>
-                            <p class="small">Each picture ends up at most 1600 pixels on its longest side, plenty for a web
-                                page. JPEGs are saved at quality 70: on screen they look the same. A picture the script can't
-                                make smaller is left as it was. Running it again skips pictures it already shrank.</p>
-                        </div>
-                        <div>
-                            <div class="code change">
-                                <div class="change-note">✏️ Click the red part and type <b>your</b> website folder's name, then Copy. The quotes stay.</div>
-                                <div class="code-label">Terminal: go to your website folder <button class="copy-button" data-copy="go-to-site">Copy</button></div>
-                                <pre id="go-to-site" class="wrap">cd ~/Desktop/"<mark class="change" data-field="folder" contenteditable="plaintext-only" spellcheck="false">blackbox_yourname</mark>"</pre>
-                            </div>
+                <div class="content columns">
+                    <div>
+                        <h2>Shrink your pictures</h2>
+                        <p>Big photos make your page slow. This script shrinks every picture in <code>media</code>
+                            and <b>keeps its name</b>, so your HTML doesn't change. The originals go into
+                            <code>media/originals</code>.</p>
+                        <ol>
+                            <li>In the <b>go to your website folder</b> box, click the red part and type your folder's
+                                name. Copy, paste into Terminal and press <kbd>Return</kbd>.</li>
+                            <li>Paste the <b>shrink</b> box and press <kbd>Return</kbd>. You'll see a line for each picture.</li>
+                            <li>Open your page in Chrome: it should look the same.</li>
+                        </ol>
+                        <details>
+                            <summary>See the script</summary>
                             <div class="code">
-                                <div class="code-label">Terminal: shrink <button class="copy-button" data-copy="shrink-command">Copy</button></div>
-                                <pre id="shrink-command" class="wrap">curl -O https://sinusas.github.io/3d-scene-to-web/shrink_images.sh
-bash shrink_images.sh media</pre>
-                            </div>
-                            <p class="small">You'll see a line for each picture, like
-                                <code>shrunk  cat.jpg: 3653 KB -> 218 KB</code>.</p>
-                            <div class="code">
-                                <div class="code-label">The script: shrink_images.sh</div>
+                                <div class="code-label">shrink_images.sh</div>
                                 <!-- script.js fills this box with the file named in data-file -->
                                 <pre id="shrink-script" class="long load-file" data-file="shrink_images.sh">Loading…</pre>
                             </div>
+                        </details>
+                    </div>
+                    <div>
+                        <div class="code change">
+                            <div class="change-note">✏️ Click the red part and type <b>your</b> website folder's name, then Copy. The quotes stay.</div>
+                            <div class="code-label">Terminal: go to your website folder <button class="copy-button" data-copy="go-to-site">Copy</button></div>
+                            <pre id="go-to-site" class="wrap">cd ~/Desktop/"<mark class="change" data-field="folder" contenteditable="plaintext-only" spellcheck="false">blackbox_yourname</mark>"</pre>
+                        </div>
+                        <div class="code">
+                            <div class="code-label">Terminal: shrink <button class="copy-button" data-copy="shrink-command">Copy</button></div>
+                            <pre id="shrink-command" class="wrap">curl -O https://sinusas.github.io/3d-scene-to-web/shrink_images.sh
+bash shrink_images.sh media</pre>
                         </div>
                     </div>
                 </div>
@@ -487,39 +361,17 @@ bash shrink_images.sh media</pre>
                 <div class="content columns">
                     <div>
                         <h2>Check the character's pictures</h2>
-                        <p>Only if you used the Mr. Sinusas character. His skin, face, eyes, hair, glasses and watch are six
-                            pictures in the <code>sourceimages</code> folder of <code>MayaProject_wChar</code>, the folder you
-                            downloaded with him. Your .mb doesn't contain them: it only remembers where they were.</p>
-                        <p>The export script in step 2 finds them by itself, as long as <code>MayaProject_wChar</code> is in
-                            your <b>Downloads</b> (or on your Desktop, or in Documents). So:</p>
+                        <p>Only if you used the Mr. Sinusas character. His skin, face and clothes are pictures in the
+                            folder <code>MayaProject_wChar</code>, and it has to be in your <b>Downloads</b>.</p>
                         <ol>
-                            <li>Check: copy and paste the <b>check his pictures</b> box into Terminal and press
-                                <kbd>Return</kbd>. You should see the six <code>Sinusas_…_Color.jpg</code> pictures.</li>
-                            <li>"No such file or directory"? Then they're not on this Mac. Copy and paste the
-                                <b>get his pictures</b> box and press <kbd>Return</kbd>: it makes the folder and downloads
-                                the six pictures into it. Then run <b>check his pictures</b> again.</li>
-                            <li>When you export (step 2), the script says if any of his pictures are still missing.</li>
-                            <li>All six there? <a href="#step1">Back to step 1</a> to save, then on to step 2.</li>
-                        </ol>
-                        <h3>Want him in color in Maya too? (not needed for the web)</h3>
-                        <ol>
-                            <li><b>Windows › General Editors › File Path Editor</b>. Missing pictures are listed in red.</li>
-                            <li>Select them all, click <b>Repath</b> and choose <code>Downloads/MayaProject_wChar/sourceimages</code>.</li>
-                            <li>Press <kbd>6</kbd> over the viewport: he should be in color. Save.</li>
+                            <li>Paste the <b>check his pictures</b> box into Terminal and press <kbd>Return</kbd>.
+                                You should see six <code>Sinusas_…_Color.jpg</code> pictures.</li>
+                            <li>"No such file or directory"? Paste the <b>get his pictures</b> box and press
+                                <kbd>Return</kbd>. It downloads them.</li>
+                            <li>Then go on with <a href="#step2">step 2</a>.</li>
                         </ol>
                     </div>
-                    <div class="box">
-                        <h3>The six pictures</h3>
-                        <ul>
-                            <li><code>Sinusas_Body_Color.jpg</code></li>
-                            <li><code>Sinusas_Face_Color.jpg</code></li>
-                            <li><code>Sinusas_Eyeball_Color.jpg</code></li>
-                            <li><code>Sinusas_Hair_Color.jpg</code></li>
-                            <li><code>Sinusas_GlassesFrame_Color.jpg</code></li>
-                            <li><code>Sinusas_Watch_Color.jpg</code></li>
-                        </ul>
-                        <p class="small">The two <code>_Spec</code> pictures only change the shine in Arnold
-                            renders. The web doesn't need them.</p>
+                    <div>
                         <div class="code">
                             <div class="code-label">Terminal: check his pictures <button class="copy-button" data-copy="check-textures">Copy</button></div>
                             <pre id="check-textures" class="wrap">ls ~/Downloads/MayaProject_wChar/sourceimages</pre>
@@ -537,9 +389,6 @@ curl -O https://sinusas.github.io/3d-scene-to-web/textures/Sinusas_GlassesFrame_
 curl -O https://sinusas.github.io/3d-scene-to-web/textures/Sinusas_Watch_Color.jpg
 cd ~/Downloads</pre>
                         </div>
-                        <p class="small"><code>mkdir -p</code> makes the folder (and the ones on the way to it) if it isn't
-                            there yet. <code>curl -O</code> downloads each picture into it (<a href="#step2">What's curl?</a>).
-                            The last line takes you back to Downloads, ready for step 2.</p>
                     </div>
                 </div>
             </section>
@@ -552,16 +401,14 @@ cd ~/Downloads</pre>
                     <div class="table-scroll">
                         <table>
                             <tr><th>You see</th><th>Fix</th></tr>
-                            <tr><td>Empty box</td><td>Opened by double-clicking? That's normal until your page is on GitHub Pages (step 5). Online: check <code>src="media/model.glb"</code> letter for letter, including capitals, and that the file is uploaded.</td></tr>
-                            <tr><td>Everything is white or gray</td><td>The materials weren't translated. Export again with the script in step 2.</td></tr>
-                            <tr><td>The character is white or gray</td><td>The script couldn't find his pictures: <a href="#textures">check the character's pictures</a>, then export again.</td></tr>
-                            <tr><td>A picture looks blurry after shrinking</td><td>Its original is in <code>media/originals</code>:
-                                copy it back into <code>media</code> (it'll be skipped next time, since its original is still there).</td></tr>
-                            <tr><td>Everything looks matte</td><td>Run blender_to_glb.py in step 3 instead of exporting from the menu.</td></tr>
-                            <tr><td>Only one thing moves</td><td>Export again from Blender with Animation › Mode set to <b>Active actions merged</b> (the script does this).</td></tr>
-                            <tr><td>Nothing moves, or a character stands in a T-pose</td><td>Your timeline is too short, or the animation wasn't baked. Use the script in step 2.</td></tr>
-                            <tr><td>Scene is tiny</td><td>Something is far from the rest, maybe a huge plane or a forgotten object. Hide or delete it, then export again.</td></tr>
-                            <tr><td>Video won't play</td><td>Check its name in the <code>&lt;source&gt;</code> tag's <code>src</code>. A <code>.mov</code> may not play in every browser; the <code>.mp4</code> from Classroom does.</td></tr>
+                            <tr><td>"No such file or directory"</td><td>A name is spelled differently. Type <code>ls</code> to see the real names, and use <kbd>Tab</kbd> to finish them.</td></tr>
+                            <tr><td>Empty box on your page</td><td>Normal until your page is on GitHub. Use the <a href="view.html">viewer</a> to see it now.</td></tr>
+                            <tr><td>Everything is white or gray</td><td>Export again with the script in step 2.</td></tr>
+                            <tr><td>The character is white or gray</td><td><a href="#textures">Check his pictures</a>, then do steps 2 and 3 again.</td></tr>
+                            <tr><td>Scene is tiny</td><td>Something is far from the rest, like a huge floor. Hide or delete it in Maya, save, then steps 2 and 3 again.</td></tr>
+                            <tr><td>Nothing moves</td><td>Check your timeline's start and end in Maya, save, then steps 2 and 3 again.</td></tr>
+                            <tr><td>A picture looks blurry after shrinking</td><td>Copy its original from <code>media/originals</code> back into <code>media</code>.</td></tr>
+                            <tr><td>Video won't play</td><td>Check its name in the <code>&lt;source&gt;</code> tag's <code>src</code>, letter for letter.</td></tr>
                         </table>
                     </div>
                 </div>
