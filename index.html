@@ -68,7 +68,7 @@
                     <div class="box">
                         <h3>Used the Mr. Sinusas character?</h3>
                         <p>Before step 2, paste one more box into Terminal:
-                            <a href="#textures">get his skin and clothes</a>. Without it, he comes out gray.</p>
+                            <a href="#textures">get his textures</a>. Without it, he comes out gray.</p>
                     </div>
                 </div>
             </section>
@@ -356,17 +356,17 @@ bash shrink_images.sh media</pre>
                 </div>
             </section>
 
-            <!-- ===== The Mr. Sinusas character's skin and clothes ===== -->
+            <!-- ===== The Mr. Sinusas character's textures ===== -->
             <section class="step maya" id="textures">
                 <div class="number">✚</div>
                 <div class="content columns">
                     <div>
-                        <h2>Used the Mr. Sinusas character? Get his skin and clothes</h2>
-                        <p>His skin, face and clothes are pictures that aren't inside your .mb file.
-                            Without them, he comes out gray.</p>
+                        <h2>Used the Mr. Sinusas character? Get his textures</h2>
+                        <p>His textures, the pictures that color his face, hair and clothes, aren't inside your
+                            .mb file. Without them, he comes out gray.</p>
                         <ol>
-                            <li><b>Before step 2</b>, copy and paste the <b>get his skin and clothes</b> box into
-                                Terminal and press <kbd>Return</kbd>. It downloads six pictures into your Downloads,
+                            <li><b>Before step 2</b>, copy and paste the <b>get his textures</b> box into
+                                Terminal and press <kbd>Return</kbd>. It downloads his six textures into your Downloads,
                                 where the export finds them.</li>
                             <li>Then go on with <a href="#step2">step 2</a>.</li>
                         </ol>
@@ -374,7 +374,7 @@ bash shrink_images.sh media</pre>
                     </div>
                     <div>
                         <div class="code">
-                            <div class="code-label">Terminal: get his skin and clothes <button class="copy-button" data-copy="get-textures">Copy</button></div>
+                            <div class="code-label">Terminal: get his textures <button class="copy-button" data-copy="get-textures">Copy</button></div>
                             <!-- NEW: mkdir -p makes a folder, and any folders on the way to it, if they aren't there yet -->
                             <pre id="get-textures" class="wrap">mkdir -p ~/Downloads/MayaProject_wChar/sourceimages
 cd ~/Downloads/MayaProject_wChar/sourceimages
@@ -401,7 +401,7 @@ cd ~/Downloads</pre>
                             <tr><td>"No such file or directory"</td><td>A name is spelled differently. Type <code>ls</code> to see the real names, and use <kbd>Tab</kbd> to finish them.</td></tr>
                             <tr><td>Empty box on your page</td><td>Normal until your page is on GitHub. Use the <a href="view.html">viewer</a> to see it now.</td></tr>
                             <tr><td>Everything is white or gray</td><td>Export again with the script in step 2.</td></tr>
-                            <tr><td>The character is white or gray</td><td>Paste the <a href="#textures">get his skin and clothes</a> box, then do steps 2 and 3 again.</td></tr>
+                            <tr><td>The character is white or gray</td><td>Paste the <a href="#textures">get his textures</a> box, then do steps 2 and 3 again.</td></tr>
                             <tr><td>Scene is tiny</td><td>Something is far from the rest, like a huge floor. Hide or delete it in Maya, save, then steps 2 and 3 again.</td></tr>
                             <tr><td>Nothing moves</td><td>Check your timeline's start and end in Maya, save, then steps 2 and 3 again.</td></tr>
                             <tr><td>A picture looks blurry after shrinking</td><td>Copy its original from <code>media/originals</code> back into <code>media</code>.</td></tr>
