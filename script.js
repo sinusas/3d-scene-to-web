@@ -27,9 +27,16 @@ for (const button of document.querySelectorAll(".copy-button")) {
 async function loadFile(box) {
   try {
     const response = await fetch(box.dataset.file);   // ask for the file, and wait for it
+    if (!response.ok) throw new Error(response.status);
     box.textContent = await response.text();
   } catch (error) {
-    box.textContent = "Couldn't load " + box.dataset.file + ". Get it from Classroom.";
+    // Couldn't show it here (for example, a page opened from your disk): link to the file instead
+    const link = document.createElement("a");
+    link.href = box.dataset.file;
+    link.textContent = "open " + box.dataset.file;
+    link.style.color = "inherit";
+    box.textContent = "Couldn't show the script here: ";
+    box.append(link);
   }
 }
 
