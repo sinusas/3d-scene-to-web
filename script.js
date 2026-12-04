@@ -30,6 +30,7 @@ async function loadFile(box) {
     if (!response.ok) throw new Error(response.status);
     box.textContent = await response.text();
   } catch (error) {
+    if (box.textContent.trim() !== "Loading…") return;   // the script is already typed out in the page: keep it
     // Couldn't show it here (for example, a page opened from your disk): link to the file instead
     const link = document.createElement("a");
     link.href = box.dataset.file;
