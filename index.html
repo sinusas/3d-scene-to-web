@@ -67,7 +67,8 @@
                     </div>
                     <div class="box">
                         <h3>Used the Mr. Sinusas character?</h3>
-                        <p>Then <a href="#textures">check his pictures</a> first, or he comes out gray.</p>
+                        <p>Before step 2, paste one more box into Terminal:
+                            <a href="#textures">get his skin and clothes</a>. Without it, he comes out gray.</p>
                     </div>
                 </div>
             </section>
@@ -355,29 +356,25 @@ bash shrink_images.sh media</pre>
                 </div>
             </section>
 
-            <!-- ===== Fixing the Mr. Sinusas textures ===== -->
+            <!-- ===== The Mr. Sinusas character's skin and clothes ===== -->
             <section class="step maya" id="textures">
                 <div class="number">✚</div>
                 <div class="content columns">
                     <div>
-                        <h2>Check the character's pictures</h2>
-                        <p>Only if you used the Mr. Sinusas character. His skin, face and clothes are pictures in the
-                            folder <code>MayaProject_wChar</code>, and it has to be in your <b>Downloads</b>.</p>
+                        <h2>Used the Mr. Sinusas character? Get his skin and clothes</h2>
+                        <p>His skin, face and clothes are pictures that aren't inside your .mb file.
+                            Without them, he comes out gray.</p>
                         <ol>
-                            <li>Paste the <b>check his pictures</b> box into Terminal and press <kbd>Return</kbd>.
-                                You should see six <code>Sinusas_…_Color.jpg</code> pictures.</li>
-                            <li>"No such file or directory"? Paste the <b>get his pictures</b> box and press
-                                <kbd>Return</kbd>. It downloads them.</li>
+                            <li><b>Before step 2</b>, copy and paste the <b>get his skin and clothes</b> box into
+                                Terminal and press <kbd>Return</kbd>. It downloads six pictures into your Downloads,
+                                where the export finds them.</li>
                             <li>Then go on with <a href="#step2">step 2</a>.</li>
                         </ol>
+                        <p class="small">Not sure if you already did it? Do it again: it does no harm.</p>
                     </div>
                     <div>
                         <div class="code">
-                            <div class="code-label">Terminal: check his pictures <button class="copy-button" data-copy="check-textures">Copy</button></div>
-                            <pre id="check-textures" class="wrap">ls ~/Downloads/MayaProject_wChar/sourceimages</pre>
-                        </div>
-                        <div class="code">
-                            <div class="code-label">Terminal: get his pictures <button class="copy-button" data-copy="get-textures">Copy</button></div>
+                            <div class="code-label">Terminal: get his skin and clothes <button class="copy-button" data-copy="get-textures">Copy</button></div>
                             <!-- NEW: mkdir -p makes a folder, and any folders on the way to it, if they aren't there yet -->
                             <pre id="get-textures" class="wrap">mkdir -p ~/Downloads/MayaProject_wChar/sourceimages
 cd ~/Downloads/MayaProject_wChar/sourceimages
@@ -404,7 +401,7 @@ cd ~/Downloads</pre>
                             <tr><td>"No such file or directory"</td><td>A name is spelled differently. Type <code>ls</code> to see the real names, and use <kbd>Tab</kbd> to finish them.</td></tr>
                             <tr><td>Empty box on your page</td><td>Normal until your page is on GitHub. Use the <a href="view.html">viewer</a> to see it now.</td></tr>
                             <tr><td>Everything is white or gray</td><td>Export again with the script in step 2.</td></tr>
-                            <tr><td>The character is white or gray</td><td><a href="#textures">Check his pictures</a>, then do steps 2 and 3 again.</td></tr>
+                            <tr><td>The character is white or gray</td><td>Paste the <a href="#textures">get his skin and clothes</a> box, then do steps 2 and 3 again.</td></tr>
                             <tr><td>Scene is tiny</td><td>Something is far from the rest, like a huge floor. Hide or delete it in Maya, save, then steps 2 and 3 again.</td></tr>
                             <tr><td>Nothing moves</td><td>Check your timeline's start and end in Maya, save, then steps 2 and 3 again.</td></tr>
                             <tr><td>A picture looks blurry after shrinking</td><td>Copy its original from <code>media/originals</code> back into <code>media</code>.</td></tr>
