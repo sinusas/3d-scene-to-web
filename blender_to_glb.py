@@ -28,7 +28,7 @@ def rig_leftover(o):
     return False
 
 def tidy_scene():
-    restored = 0
+    restored, gone = 0, []
     for o in list(bpy.data.objects):
         note = o.get("webmat")
         if note:
@@ -40,7 +40,11 @@ def tidy_scene():
                     node.inputs["Metallic"].default_value = v.get("metal", 0.0)
                     restored += 1
         if note or o.type in ("CAMERA", "LIGHT") or rig_leftover(o):
-            bpy.data.objects.remove(o, do_unlink=True)
+            gone.append(o)
+    # Decide first, then remove: removing a group first would set its contents loose,
+    # and they'd no longer look like rig leftovers (the character's spare heads)
+    for o in gone:
+        bpy.data.objects.remove(o, do_unlink=True)
     print("Restored roughness and metalness on %d material(s)" % restored)
 
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []

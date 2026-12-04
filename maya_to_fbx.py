@@ -8,9 +8,10 @@ IN THE TERMINAL:
   mayapy maya_to_fbx.py "My Scene.mb"            -> my-scene.fbx in the same folder
   mayapy maya_to_fbx.py "My Scene.mb" out.fbx
 
-What it does: finds the character's texture images if they moved. Blender can't read standardSurface / openPBR / Arnold materials from an
-FBX, so it copies each one's color onto a plain Lambert and saves its roughness and
-metalness in a note that blender_to_glb.py puts back. It also bakes the timeline's
+What it does: finds the character's texture images if they moved. Blender can't read most Maya
+materials from an FBX (standardSurface, openPBR, Arnold, ramps, procedural textures), so it copies
+each one's color onto a plain Lambert and saves its roughness and metalness in a note that
+blender_to_glb.py puts back. It also bakes the timeline's
 animation and leaves out cameras, lights and anything you hid (unless its hiding is keyframed).
 """
 import json, os, re, sys
@@ -59,48 +60,113 @@ def find_textures(scene_path):
     print("Textures: %d found in another folder, %d missing %s" % (fixed, len(missing), sorted(set(missing))))
     return sorted(set(missing))
 
+def num3(plug):
+    """A color attribute's value as (r, g, b), or None if it isn't one."""
+    try:
+        v = mc.getAttr(plug)
+        v = v[0] if isinstance(v, list) else v
+        if isinstance(v, tuple) and len(v) == 3 and all(isinstance(c, (int, float)) for c in v):
+            return v
+    except Exception:
+        pass
+    return None
+
+def num1(plug, default):
+    try:
+        v = mc.getAttr(plug)
+        return float(v[0] if isinstance(v, list) else v)
+    except Exception:
+        return default
+
+def average(colors):
+    return tuple(sum(c[i] for c in colors) / len(colors) for i in range(3)) if colors else None
+
+def sample(node):
+    """The average color of a procedural texture (ramp, checker, noise...), which FBX can't carry."""
+    try:
+        pts = [(u / 4.0 + 0.125, v / 4.0 + 0.125) for u in range(4) for v in range(4)]
+        got = [tuple(mc.colorAtPoint(node, o="RGB", u=u, v=v)) for u, v in pts]
+        return average(got)
+    except Exception:
+        return None
+
+def ramp_colors(sh):
+    """A rampShader's color is a list of color stops: use their average."""
+    got = []
+    try:
+        for i in mc.getAttr(sh + ".color", multiIndices=True) or []:
+            c = num3("%s.color[%d].color_Color" % (sh, i))
+            if c:
+                got.append(c)
+    except Exception:
+        pass
+    return average(got)
+
+def web_color(sh):
+    """(color, texture plug or None) for any kind of material."""
+    if mc.nodeType(sh) == "rampShader":
+        return ramp_colors(sh) or (0.6, 0.6, 0.6), None
+    for a in ("baseColor", "color", "outColor"):
+        if not mc.objExists(sh + "." + a):
+            continue
+        src = mc.listConnections(sh + "." + a, source=True, destination=False, plugs=True) or []
+        if src:
+            node = src[0].split(".")[0]
+            if mc.nodeType(node) == "file" and src[0].endswith(".outColor"):
+                return (1, 1, 1), src[0]            # an image: keep it
+            return sample(node) or num3(sh + "." + a) or (0.6, 0.6, 0.6), None
+        c = num3(sh + "." + a)
+        if c:
+            return c, None
+    return (0.6, 0.6, 0.6), None
+
 def lambert_everything():
-    """Give FBX a color it understands (Lambert) and keep the standardSurface / openPBR
-    roughness and metalness in a note that blender_to_glb.py puts back."""
+    """Give FBX a material it understands (Lambert) for every kind of Maya material, and keep
+    the roughness and metalness in a note that blender_to_glb.py puts back."""
     extra = {}
     for se in mc.ls(type="shadingEngine"):
         sh = (mc.listConnections(se + ".surfaceShader") or [None])[0]
-        if not sh or mc.nodeType(sh) in ("lambert", "blinn", "phong", "phongE"):
+        if not sh:
             continue
-        def get(*attrs, default=None):
-            for attr in attrs:
-                if mc.objExists(sh + "." + attr):
-                    v = mc.getAttr(sh + "." + attr)
-                    return v[0] if isinstance(v, list) else v
-            return default
-        col = get("baseColor", "color", default=(0.6, 0.6, 0.6))
-        tex = None                                  # an image texture plugged into the color
-        for a in ("baseColor", "color"):
-            if mc.objExists(sh + "." + a):
-                src = mc.listConnections(sh + "." + a, source=True, destination=False, plugs=True)
-                if src:
-                    tex, col = src[0], (1, 1, 1)
-                    break
-        weight = get("baseWeight", "base", default=1.0)
-        glass = get("transmissionWeight", "transmission", default=0.0)
-        glow = get("emissionWeight", "emission", default=0.0)
-        if not glow and (get("emissionLuminance", default=0.0) or 0) > 0:
-            glow = 1.0
-        glow_col = get("emissionColor", default=(1, 1, 1))
+        kind = mc.nodeType(sh)
+        try:
+            col, tex = web_color(sh)
+            weight = num1(sh + ".baseWeight", num1(sh + ".base", 1.0))
+            glass = num1(sh + ".transmissionWeight", num1(sh + ".transmission", 0.0))
+            see = num3(sh + ".transparency")        # Lambert, Blinn, Phong, ramp...
+            if see and not glass:
+                glass = sum(see) / 3.0
+            glow = num1(sh + ".emissionWeight", num1(sh + ".emission", 0.0))
+            if not glow and num1(sh + ".emissionLuminance", 0.0) > 0:
+                glow = 1.0
+            glow_col = num3(sh + ".emissionColor") or (1, 1, 1)
+            if not glow and num3(sh + ".incandescence") and max(num3(sh + ".incandescence")) > 0:
+                glow, glow_col = 1.0, num3(sh + ".incandescence")
+            if kind == "blinn":
+                rough = num1(sh + ".eccentricity", 0.3)
+            elif kind in ("phong", "phongE"):
+                rough = min(1.0, (2.0 / (num1(sh + ".cosinePower", 20.0) + 2.0)) ** 0.5)
+            elif kind in ("lambert", "surfaceShader", "aiFlat", "rampShader", "shadingMap"):
+                rough = 0.9
+            else:
+                rough = num1(sh + ".specularRoughness", 0.5)
+            metal = num1(sh + ".baseMetalness", num1(sh + ".metalness", 0.0))
+        except Exception as e:                      # anything odd: plain gray, never stop the export
+            print("Material %s (%s): used gray (%s)" % (sh, kind, e))
+            col, tex, weight, glass, glow, glow_col, rough, metal = (0.6, 0.6, 0.6), None, 1.0, 0, 0, (1, 1, 1), 0.5, 0.0
         lam = mc.shadingNode("lambert", asShader=True, name=sh + "_web")
         mc.setAttr(lam + ".color", *[max(0, min(1, c * weight)) for c in col], type="double3")
         if tex:
             try:
                 mc.connectAttr(tex, lam + ".color", force=True)
-            except Exception:                       # not a color output: neutral gray instead
-                mc.setAttr(lam + ".color", 0.62, 0.6, 0.57, type="double3")
+            except Exception:
+                pass
         if glass:
             mc.setAttr(lam + ".transparency", *[min(0.85, glass)] * 3, type="double3")
         if glow:
-            mc.setAttr(lam + ".incandescence", *[min(1, c * glow) for c in glow_col], type="double3")
+            mc.setAttr(lam + ".incandescence", *[max(0, min(1, c * glow)) for c in glow_col], type="double3")
         mc.connectAttr(lam + ".outColor", se + ".surfaceShader", force=True)
-        extra[lam] = {"roughness": round(get("specularRoughness", default=0.5), 3),
-                      "metal": round(get("baseMetalness", "metalness", default=0.0), 3)}
+        extra[lam] = {"roughness": round(rough, 3), "metal": round(metal, 3)}
     if extra:                                       # rides along in the FBX as an empty
         note = mc.createNode("transform", name="web_material_info")
         mc.addAttr(note, longName="webmat", dataType="string")

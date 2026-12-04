@@ -25,14 +25,13 @@
             </p>
 
             <!-- NEW: <nav> holds links that move around the site or page -->
-            <!-- The five steps, drawn like a train line. Each stop links to its step below with #id. -->
+            <!-- The four steps, drawn like a train line. Each stop links to its step below with #id. -->
             <nav class="route">
                 <div class="track"></div>
                 <a class="stop maya" href="#step1"><span class="circle">1</span><b>Get your scene</b><small>into Downloads</small></a>
-                <a class="stop maya" href="#step2"><span class="circle">2</span><b>Export FBX file</b><small>in Terminal</small></a>
-                <a class="stop blender" href="#step3"><span class="circle">3</span><b>Make model.glb</b><small>and see it play!</small></a>
-                <a class="stop web" href="#step4"><span class="circle">4</span><b>Put it in media</b><small>next to blackbox.html</small></a>
-                <a class="stop web" href="#step5"><span class="circle">5</span><b>Paste the code</b><small>into your page</small></a>
+                <a class="stop blender" href="#step2"><span class="circle">2</span><b>Make model.glb</b><small>and see it play!</small></a>
+                <a class="stop web" href="#step3"><span class="circle">3</span><b>Put it in media</b><small>next to blackbox.html</small></a>
+                <a class="stop web" href="#step4"><span class="circle">4</span><b>Paste the code</b><small>into your page</small></a>
             </nav>
 
             <p class="more">
@@ -75,37 +74,39 @@
             </section>
 
             <!-- ===== Step 2 ===== -->
-            <section class="step maya" id="step2">
+            <section class="step blender" id="step2">
                 <div class="number">2</div>
                 <div class="content columns">
                     <div>
-                        <h2>Export an FBX file</h2>
+                        <h2>Make model.glb, and see it play</h2>
                         <ol>
                             <li>Open <b>Terminal</b>. Click <b>Copy</b> on the black <b>get ready</b> box, click in
                                 Terminal, paste (<kbd>⌘ Cmd</kbd> + <kbd>V</kbd>) and press <kbd>Return</kbd>.
-                                It downloads two <b>scripts</b> (files of instructions the computer follows, one
-                                step after another) that do the hard part for you.</li>
-                            <li>In the <b>export</b> box, click the red part and type your .mb file's name. Then
-                                Copy, paste it into Terminal and press <kbd>Return</kbd>.</li>
-                            <li>Wait a minute or two. It's done when Terminal is ready for typing again (the line ends in <code>%</code> or <code>$</code>). Just
-                                above it, the <code>Wrote …</code> line names your FBX, like <code>my-scene.fbx</code>.</li>
+                                It downloads a <b>script</b> (a file of instructions the computer follows, one
+                                step after another) that does the hard part for you.</li>
+                            <li>In the black <b>make model.glb</b> box, click the red part and type your .mb file's
+                                name. Then Copy, paste it into Terminal and press <kbd>Return</kbd>.</li>
+                            <li>Wait a few minutes: Maya exports your scene, then Blender makes <code>model.glb</code>.
+                                When it says <b>Done!</b>, a Finder window shows <code>model.glb</code> and the viewer
+                                opens. Drag <code>model.glb</code> onto the viewer and watch it play!</li>
                         </ol>
+                        <!-- A link dressed up as a big button (see .next-button in style.css) -->
+                        <a class="next-button" href="view.html" target="_blank">See your 3D scene now →</a>
 
                         <!-- NEW: <details> hides what's inside until you click the <summary> line -->
                         <details>
                             <summary>What do these commands mean?</summary>
                             <ul>
                                 <li><code>cd ~/Downloads</code> goes to your Downloads folder. <code>~</code> is your home folder.</li>
-                                <li><code>curl -O</code> downloads a file from the web into that folder, keeping its name.
-                                    The two lines get the two scripts.</li>
-                                <li><code>…/mayapy</code> is a program inside Maya that runs a Python script without
-                                    opening Maya's window. <code>maya_to_fbx.py</code> is the script, and
-                                    <code>"My Scene.mb"</code> is the file it works on.</li>
+                                <li><code>curl -O</code> downloads a file from the web into that folder, keeping its name.</li>
+                                <li><code>bash make_glb.sh</code> runs the script, and <code>"My Scene.mb"</code> tells it
+                                    which scene. It runs Maya and then Blender without opening their windows, each with a
+                                    Python script of its own (it downloads those two as well).</li>
                                 <li>Tip: type the first letters of a name and press <kbd>Tab</kbd>: Terminal finishes it.</li>
                             </ul>
                         </details>
-                        <p class="small">"No such file or directory"? Type <code>ls</code> to see your files' names,
-                            or <code>ls /Applications/Autodesk</code> to see Maya's folder name.</p>
+                        <p class="small">Something went wrong? It says what. Maya and Blender's own messages are in
+                            <code>make_glb.log</code>, in Downloads: show it to Mr. Sinusas.</p>
                     </div>
                     <div>
                         <div class="code">
@@ -113,56 +114,21 @@
                                  script.js reads it to know which box to copy. -->
                             <div class="code-label">Terminal: get ready <button class="copy-button" data-copy="get-ready">Copy</button></div>
                             <pre id="get-ready" class="wrap">cd ~/Downloads
-curl -O https://sinusas.github.io/3d-scene-to-web/maya_to_fbx.py
-curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
+curl -O https://sinusas.github.io/3d-scene-to-web/make_glb.sh</pre>
                         </div>
                         <div class="code change">
                             <!-- A red box: something in this code is yours to change before you run it -->
                             <div class="change-note">✏️ Click the red part and type <b>your</b> .mb file's name, then Copy. The quotes stay.</div>
-                            <div class="code-label">Terminal: export <button class="copy-button" data-copy="maya-command">Copy</button></div>
-                            <pre id="maya-command" class="wrap">/Applications/Autodesk/maya2027/Maya.app/Contents/bin/mayapy maya_to_fbx.py "<mark class="change" data-field="scene" contenteditable="plaintext-only" spellcheck="false">My Scene.mb</mark>"</pre>
+                            <div class="code-label">Terminal: make model.glb <button class="copy-button" data-copy="make-command">Copy</button></div>
+                            <pre id="make-command" class="wrap">bash make_glb.sh "<mark class="change" data-field="scene" contenteditable="plaintext-only" spellcheck="false">My Scene.mb</mark>"</pre>
                         </div>
                     </div>
                 </div>
             </section>
 
             <!-- ===== Step 3 ===== -->
-            <section class="step blender" id="step3">
+            <section class="step web" id="step3">
                 <div class="number">3</div>
-                <div class="content columns">
-                    <div>
-                        <h2>Make model.glb, and see it play</h2>
-                        <ol>
-                            <li>In the black <b>make model.glb</b> box, click the red part and type your FBX's name from
-                                step 2. Copy, paste into Terminal and press <kbd>Return</kbd>. Blender works without
-                                opening, and writes <code>model.glb</code> into Downloads.</li>
-                            <li>Open the viewer, and drag <code>model.glb</code> from Downloads onto it:</li>
-                        </ol>
-                        <!-- A link dressed up as a big button (see .next-button in style.css) -->
-                        <a class="next-button" href="view.html" target="_blank">See your 3D scene now →</a>
-                    </div>
-                    <div>
-                        <div class="code change">
-                            <div class="change-note">✏️ Click the red part and type <b>your</b> FBX's name (the end of the <code>Wrote …</code> line from step 2), then Copy. The quotes stay.</div>
-                            <div class="code-label">Terminal: make model.glb <button class="copy-button" data-copy="blender-command">Copy</button></div>
-                            <pre id="blender-command" class="wrap">/Applications/Blender.app/Contents/MacOS/Blender -b --python blender_to_glb.py -- "<mark class="change" data-field="fbx" contenteditable="plaintext-only" spellcheck="false">my-scene.fbx</mark>" model.glb</pre>
-                        </div>
-                        <details>
-                            <summary>What does this command mean?</summary>
-                            <ul>
-                                <li><code>-b</code>: "background", no window.</li>
-                                <li><code>--python blender_to_glb.py</code>: run this script. It removes cameras and lights,
-                                    fixes the shine, joins the animation into one clip and makes the file smaller.</li>
-                                <li><code>"my-scene.fbx" model.glb</code>: the file to read, then the file to make.</li>
-                            </ul>
-                        </details>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ===== Step 4 ===== -->
-            <section class="step web" id="step4">
-                <div class="number">4</div>
                 <div class="content columns">
                     <div>
                         <h2>Put model.glb in your media folder</h2>
@@ -170,7 +136,7 @@ curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
                             of your website, next to your pictures.</p>
                         <div class="box warning">
                             <h3>Only model.glb goes in your website folder</h3>
-                            <p>Your .mb, the .fbx and the two .py scripts stay in Downloads. Everything in your
+                            <p>Your .mb, the .fbx and the scripts stay in Downloads. Everything in your
                                 website folder goes on GitHub, where anyone can see it.</p>
                         </div>
                     </div>
@@ -187,14 +153,15 @@ curl -O https://sinusas.github.io/3d-scene-to-web/blender_to_glb.py</pre>
         My Scene.mb
         my-scene.fbx
         model.glb
+        make_glb.sh
         maya_to_fbx.py
         blender_to_glb.py</pre>
                 </div>
             </section>
 
-            <!-- ===== Step 5 ===== -->
-            <section class="step web" id="step5">
-                <div class="number">5</div>
+            <!-- ===== Step 4 ===== -->
+            <section class="step web" id="step4">
+                <div class="number">4</div>
                 <div class="content">
                     <div class="columns">
                         <div>
@@ -457,10 +424,10 @@ cd ~/Downloads</pre>
                             <tr><th>You see</th><th>Fix</th></tr>
                             <tr><td>"No such file or directory"</td><td>A name is spelled differently. Type <code>ls</code> to see the real names, and use <kbd>Tab</kbd> to finish them.</td></tr>
                             <tr><td>Empty box on your page</td><td>Normal until your page is on GitHub. Use the <a href="view.html">viewer</a> to see it now.</td></tr>
-                            <tr><td>Everything is white or gray</td><td>Export again with the script in step 2.</td></tr>
-                            <tr><td>The character is white or gray</td><td>Paste the <a href="#textures">get his textures</a> box, then do steps 2 and 3 again.</td></tr>
-                            <tr><td>Scene is tiny</td><td>Something is far from the rest, like a huge floor. Hide or delete it in Maya, save, then steps 2 and 3 again.</td></tr>
-                            <tr><td>Nothing moves</td><td>Check your timeline's start and end in Maya, save, then steps 2 and 3 again.</td></tr>
+                            <tr><td>Everything is white or gray</td><td>Do step 2 again: the script translates the materials.</td></tr>
+                            <tr><td>The character is white or gray</td><td>Paste the <a href="#textures">get his textures</a> box, then do step 2 again.</td></tr>
+                            <tr><td>Scene is tiny</td><td>Something is far from the rest, like a huge floor. Hide or delete it in Maya, save, then step 2 again.</td></tr>
+                            <tr><td>Nothing moves</td><td>Check your timeline's start and end in Maya, save, then step 2 again.</td></tr>
                             <tr><td>A picture looks blurry after shrinking</td><td>Copy its original from <code>media/originals</code> back into <code>media</code>.</td></tr>
                             <tr><td>Video won't play</td><td>Check its name in the <code>&lt;source&gt;</code> tag's <code>src</code>, letter for letter.</td></tr>
                         </table>

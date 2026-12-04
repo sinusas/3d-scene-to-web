@@ -133,12 +133,12 @@ kbd {
    NEW: linear-gradient paints blue, then orange, then green, with hard edges between them. */
 .track {
   position: absolute;
-  left: 10%;
-  right: 10%;
+  left: 12.5%;    /* from the middle of the first stop to the middle of the last (4 stops: 1/8 each side) */
+  right: 12.5%;
   top: 27px;
   height: 12px;
   border-radius: 6px;
-  background: linear-gradient(to right, var(--maya) 25%, var(--blender) 25%, var(--blender) 62%, var(--web) 62%);
+  background: linear-gradient(to right, var(--maya) 17%, var(--blender) 17%, var(--blender) 50%, var(--web) 50%);
 }
 
 .stop {
@@ -440,7 +440,7 @@ th {
     bottom: 20px;
     width: 12px;
     height: auto;
-    background: linear-gradient(to bottom, var(--maya) 30%, var(--blender) 30%, var(--blender) 62%, var(--web) 62%);
+    background: linear-gradient(to bottom, var(--maya) 17%, var(--blender) 17%, var(--blender) 50%, var(--web) 50%);
   }
 
   .stop {
