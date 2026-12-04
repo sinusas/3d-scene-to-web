@@ -280,6 +280,23 @@ kbd {
   border-left: 6px solid var(--warning);
 }
 
+/* Solid red with white writing: something you must not miss */
+.alert {
+  background-color: var(--warning);
+  border-color: var(--warning);
+  color: #ffffff;
+  font-size: 17px;
+}
+
+.alert h3 {
+  font-size: 20px;
+}
+
+.alert a {
+  color: #ffffff;
+  font-weight: 700;
+}
+
 
 /* ---------- Code boxes with a Copy button ---------- */
 
