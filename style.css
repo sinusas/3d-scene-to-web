@@ -405,8 +405,20 @@ th {
 }
 
 
+/* ---------- Half-screen windows ----------
+   NEW: @media: the rules inside only count when the window is 900px wide or less,
+   like Chrome on half of a laptop screen. */
+@media (max-width: 900px) {
+
+  /* One column: the second (the black code boxes) goes under the first */
+  .columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+
 /* ---------- Phones and narrow windows ----------
-   NEW: @media: the rules inside only count when the window is 700px wide or less. */
+   The rules inside only count when the window is 700px wide or less. */
 @media (max-width: 700px) {
 
   h1 {
@@ -414,10 +426,6 @@ th {
     margin-top: 28px;
   }
 
-  /* One column: the second goes under the first */
-  .columns {
-    grid-template-columns: 1fr;
-  }
 
   /* The route turns from a row into a column, with the track running down the left */
   .route {
