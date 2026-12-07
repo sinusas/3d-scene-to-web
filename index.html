@@ -75,19 +75,20 @@
                                 code: <a href="#step4">model.glb</a>, <a href="#video">animation.mp4</a>,
                                 <a href="#diagram">diagram.gif</a>.</p>
                         </div>
-                        <!-- A solid red box, so nobody misses it (see .alert in style.css) -->
-                        <div class="box alert">
-                            <h3>Used the Mr. Sinusas character?</h3>
-                            <p>His textures (the pictures that color his face, hair and clothes) aren't inside your
-                                .mb file. Without them, he comes out gray.</p>
-                            <details id="textures">
-                                <summary>Get his textures</summary>
-                                <p>Before step 2, paste this box into Terminal and press <kbd>Return</kbd>. It downloads
-                                    his six textures into Downloads, where step 2 finds them.</p>
-                                <div class="code">
-                                    <div class="code-label">Terminal: get his textures <button class="copy-button" data-copy="get-textures">Copy</button></div>
-                                    <!-- NEW: mkdir -p makes a folder, and any folders on the way to it, if they aren't there yet -->
-                                    <pre id="get-textures" class="wrap">mkdir -p ~/Downloads/MayaProject_wChar/sourceimages
+                    </div>
+                    <!-- A solid red box, so nobody misses it (see .alert in style.css), across both columns -->
+                    <div class="box alert full">
+                        <h3>Used the Mr. Sinusas character?</h3>
+                        <p>His textures (the pictures that color his face, hair and clothes) aren't inside your
+                            .mb file. Without them, he comes out gray.</p>
+                        <details id="textures">
+                            <summary>Get his textures</summary>
+                            <p>Before step 2, paste this box into Terminal and press <kbd>Return</kbd>. It downloads
+                                his six textures into Downloads, where step 2 finds them.</p>
+                            <div class="code">
+                                <div class="code-label">Terminal: get his textures <button class="copy-button" data-copy="get-textures">Copy</button></div>
+                                <!-- NEW: mkdir -p makes a folder, and any folders on the way to it, if they aren't there yet -->
+                                <pre id="get-textures" class="wrap">mkdir -p ~/Downloads/MayaProject_wChar/sourceimages
 cd ~/Downloads/MayaProject_wChar/sourceimages
 curl -O https://sinusas.github.io/3d-scene-to-web/textures/Sinusas_Body_Color.jpg
 curl -O https://sinusas.github.io/3d-scene-to-web/textures/Sinusas_Face_Color.jpg
@@ -96,10 +97,9 @@ curl -O https://sinusas.github.io/3d-scene-to-web/textures/Sinusas_Hair_Color.jp
 curl -O https://sinusas.github.io/3d-scene-to-web/textures/Sinusas_GlassesFrame_Color.jpg
 curl -O https://sinusas.github.io/3d-scene-to-web/textures/Sinusas_Watch_Color.jpg
 cd ~/Downloads</pre>
-                                </div>
-                                <p class="small">Not sure if you already did it? Do it again: it does no harm.</p>
-                            </details>
-                        </div>
+                            </div>
+                            <p class="small">Not sure if you already did it? Do it again: it does no harm.</p>
+                        </details>
                     </div>
                 </div>
             </section>
