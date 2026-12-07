@@ -204,6 +204,7 @@ kbd {
 .next-button {
   display: inline-block;   /* lets it have padding like a box */
   margin-top: 8px;
+  margin-bottom: 20px;     /* room before what comes next */
   padding: 12px 24px;
   border-radius: 999px;    /* a huge number makes round "pill" ends */
   background-color: var(--web);
