@@ -1,86 +1,62 @@
 #!/bin/bash
-# make_glb.sh: turn your Maya scene into model.glb for your web page, in one go.
+# make_glb.sh: turn your Maya scene into model.glb for your web page.
 #
 #   bash make_glb.sh "My Scene.mb"
 #
-# What it does:
-#   1. Maya (without opening its window) saves your scene as an FBX file, using maya_to_fbx.py.
-#   2. Blender (also without a window) turns the FBX into model.glb, using blender_to_glb.py.
-# model.glb ends up in the same folder as your .mb. The FBX stays there too.
+# 1. Maya saves your scene as an FBX file (using maya_to_fbx.py).
+# 2. Blender turns the FBX into model.glb (using blender_to_glb.py).
+# Both run without opening their windows. Everything happens in this folder.
 #
 # A line starting with # is a comment: a note for people. The computer skips it.
 
-# Where the guide lives on the web. ${SITE:-...} means "use SITE if it's already set, otherwise this".
-SITE="${SITE:-https://sinusas.github.io/3d-scene-to-web}"
+SITE="https://sinusas.github.io/3d-scene-to-web"
 
-# $1 is the first thing you typed after the script's name: your .mb file's name
+# $1 is the first thing you typed after "bash make_glb.sh": your .mb file's name
 scene="$1"
+fbx="${scene%.mb}.fbx"        # the same name, with .fbx instead of .mb
 
-# -z means "is empty": you didn't type a name
+# Did you type a name? (-z means "is empty")
 if [ -z "$scene" ]; then
   echo 'Type your .mb file name after the command, in quotes:  bash make_glb.sh "My Scene.mb"'
-  exit 1         # stop here. 1 means "something went wrong"
+  exit 1                      # stop here
 fi
 
-# ! -f means "is not a file": there's no file with that name here
+# Is there a file with that name here? (! -f means "is not a file")
 if [ ! -f "$scene" ]; then
-  echo "Can't find \"$scene\" in this folder. These are the .mb files here:"
-  ls *.mb 2>/dev/null || echo "  (none: are you in Downloads? Type  cd ~/Downloads  first)"
+  echo "Can't find \"$scene\" here. Check the spelling. The .mb files in this folder are:"
+  ls *.mb 2>/dev/null         # 2>/dev/null hides the error if there are none
+  echo "(None listed? Type  cd ~/Downloads  first.)"
   exit 1
 fi
 
-# The names of the files it will make. $( ... ) runs a command and uses what it prints.
-folder=$(cd "$(dirname "$scene")" && pwd)       # the folder your .mb is in
-fbx="$folder/$(basename "${scene%.*}").fbx"     # ${scene%.*} is the name without ".mb": My Scene.fbx
-glb="$folder/model.glb"
-log="$folder/make_glb.log"
-here=$(cd "$(dirname "$0")" && pwd)             # the folder this script is in
+# Get the newest copies of the two scripts this one runs (curl downloads a file)
+curl -s -O "$SITE/maya_to_fbx.py"
+curl -s -O "$SITE/blender_to_glb.py"
 
-# Download the two scripts this one runs, every time, so you always have the newest
-# (an old copy may have a bug that's fixed). If you're offline, use the copies already here.
-for f in maya_to_fbx.py blender_to_glb.py; do
-  if ! curl -sf -o "$here/$f.new" "$SITE/$f"; then
-    rm -f "$here/$f.new"
-    [ -f "$here/$f" ] || { echo "Couldn't download $f. Are you online?"; exit 1; }
-  else
-    mv "$here/$f.new" "$here/$f"
-  fi
-done
+# Where Maya and Blender are. ls lists every Maya installed; tail -1 keeps the newest.
+MAYAPY=$(ls /Applications/Autodesk/maya20*/Maya.app/Contents/bin/mayapy | tail -1)
+BLENDER=/Applications/Blender.app/Contents/MacOS/Blender
 
-# Where Maya and Blender are installed (the newest Maya, if there are several)
-MAYAPY="${MAYAPY:-$(ls -d /Applications/Autodesk/maya20*/Maya.app/Contents/bin/mayapy 2>/dev/null | tail -1)}"
-BLENDER="${BLENDER:-/Applications/Blender.app/Contents/MacOS/Blender}"
-if [ -z "$MAYAPY" ]; then echo "Can't find Maya in /Applications/Autodesk. Ask Mr. Sinusas."; exit 1; fi
-if [ ! -x "$BLENDER" ]; then echo "Can't find Blender in /Applications. Ask Mr. Sinusas."; exit 1; fi
-
-# Maya and Blender print a lot. >> "$log" 2>&1 sends all of it to make_glb.log instead of
-# the screen, and only the important lines show here. ": >" starts the log empty.
-: > "$log"
+# Maya and Blender print a lot. > make_glb.log 2>&1 puts all of it in the file make_glb.log
+# instead of on your screen (>> adds to the end of the file instead of starting it over).
 
 echo "1 of 2: Maya is exporting your scene (a minute or two)..."
-rm -f "$fbx"                                    # remove an old FBX, so we know a new one was made
-"$MAYAPY" "$here/maya_to_fbx.py" "$scene" "$fbx" >> "$log" 2>&1
-grep -E "^(Textures|Left out|Material)" "$log" | sed 's/^/   /'   # show what it found
-if [ ! -s "$fbx" ]; then                        # -s means "exists and isn't empty"
-  echo "Maya couldn't export it. Show Mr. Sinusas the end of make_glb.log (in the same folder)."
+rm -f "$fbx"                  # remove an old FBX first, so we can tell if a new one was made
+"$MAYAPY" maya_to_fbx.py "$scene" "$fbx" > make_glb.log 2>&1
+grep -E "^(Textures|Left out)" make_glb.log     # show the lines about textures and hidden things
+if [ ! -f "$fbx" ]; then
+  echo "Maya couldn't export it. Show Mr. Sinusas the end of make_glb.log."
   exit 1
 fi
 
 echo "2 of 2: Blender is making model.glb..."
-rm -f "$glb"
-"$BLENDER" -b --python "$here/blender_to_glb.py" -- "$fbx" "$glb" >> "$log" 2>&1
-if [ ! -s "$glb" ]; then
-  echo "Blender couldn't make model.glb. Show Mr. Sinusas the end of make_glb.log (in the same folder)."
+rm -f model.glb
+"$BLENDER" -b --python blender_to_glb.py -- "$fbx" model.glb >> make_glb.log 2>&1
+if [ ! -f model.glb ]; then
+  echo "Blender couldn't make model.glb. Show Mr. Sinusas the end of make_glb.log."
   exit 1
 fi
 
-# du -k gives the size in KB; the math turns it into MB with one decimal
-size=$(du -k "$glb" | cut -f1)
-echo "Done! model.glb ($((size / 1024)).$((size % 1024 * 10 / 1024)) MB) is in $(basename "$folder")."
-echo "Now drag it onto the viewer: $SITE/view.html"
-
-# On a Mac (uname says "Darwin"): show the file and open the viewer
-if [ "$(uname)" = "Darwin" ] && [ -z "$NO_OPEN" ]; then
-  open -R "$glb"               # a Finder window with model.glb selected, ready to drag
-  open "$SITE/view.html"       # and the viewer, in your browser
-fi
+echo "Done! Drag model.glb onto the viewer: $SITE/view.html"
+open -R model.glb             # a Finder window with model.glb selected, ready to drag
+open "$SITE/view.html"        # and the viewer, in your browser
