@@ -183,6 +183,8 @@ def drop_hidden():
     mesh another node reads (like the character rig's)."""
     gone = []
     for m in mc.ls(type="mesh", long=True) or []:
+        if not mc.objExists(m):                     # went with a boolean's history, below
+            continue
         if mc.getAttr(m + ".intermediateObject") or mc.ls(m, visible=True):
             continue
         path = [m] + (mc.listRelatives(m, allParents=True, fullPath=True) or [])
@@ -195,7 +197,23 @@ def drop_hidden():
             continue                                # keyframed: it appears at some point
         if mc.listConnections(m + ".worldMesh", s=False, d=True) or \
            mc.listConnections(m + ".outMesh", s=False, d=True):
-            continue
+            # Another mesh is made from this one. A boolean's hidden starting shapes: freeze the
+            # result (delete its history) so this one can go. The character rig's hidden heads
+            # feed a deformer instead (blendShape, skin): those stay, Blender removes them.
+            try:
+                made = [r for r in mc.ls(mc.listHistory(m, future=True) or [], type="mesh", long=True) if r != m]
+                if not made or any(mc.ls(mc.listHistory(r) or [], type="geometryFilter") for r in made):
+                    continue
+            except Exception:
+                continue
+            for r in made:
+                try:
+                    mc.delete(mc.listRelatives(r, parent=True, fullPath=True) or r, constructionHistory=True)
+                except Exception:
+                    pass
+            if not mc.objExists(m):
+                gone.append(path[1].split("|")[-1] if len(path) > 1 else m)
+                continue
         try:
             mc.delete(m)
             gone.append(path[1].split("|")[-1] if len(path) > 1 else m)
