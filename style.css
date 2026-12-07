@@ -723,3 +723,18 @@ summary {
 details[open] summary {
   margin-bottom: 8px;
 }
+
+
+/* ---------- The two parts of the AR page ---------- */
+
+/* A part's title: big, with a thick line above it, so you see where a part starts */
+.part {
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 4px solid var(--text);
+}
+
+.part h2 {
+  font-size: 28px;
+  margin-bottom: 4px;
+}

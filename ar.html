@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
-    The guide students use to put their 3D scene in augmented reality with MERGE,
-    and link to it from their web page.
+    The guide students use to put their 3D scene in augmented reality (AR):
+    first on their own web page (on a visitor's phone), then on a MERGE Cube.
     Comments marked NEW explain things that aren't in our boilerplate or review cards yet.
 -->
 
@@ -18,21 +18,27 @@
     <body>
 
         <header>
-            <!-- A big red stop sign: this page needs the model.glb you make on the other page -->
+            <!-- A big red stop sign: this page needs the model on your page from the other guide -->
             <div class="stop-first">
-                <p class="stop-title">⛔ STOP!<span>Make your model.glb first</span></p>
-                <p>This page needs the <code>model.glb</code> you make in <b>steps 1 and 2</b> of
-                    <a href="index.html">Put your 3D scene on your web page</a>. No model.glb yet?
-                    Go there first, then come back.</p>
-                <a class="stop-button" href="index.html#step1">← Go do steps 1 and 2 first</a>
+                <p class="stop-title">⛔ STOP!<span>Put your 3D model on your page first</span></p>
+                <p>This page adds AR to the <code>model.glb</code> and <code>&lt;model-viewer&gt;</code> code
+                    from <b>steps 1 to 4</b> of <a href="index.html">Put your 3D scene on your web page</a>.
+                    Not done yet? Go there first, then come back.</p>
+                <a class="stop-button" href="index.html#step1">← Go do steps 1 to 4 first</a>
             </div>
 
-            <h1>Hold your 3D scene in your hand</h1>
+            <h1>Your 3D scene in AR</h1>
             <p class="intro">
-                MERGE puts your model on a MERGE Cube: hold the cube in front of a camera and your black box
-                sits on it, in augmented reality (AR). Then a button on your page lets visitors open it too.
+                AR (augmented reality) puts your 3D scene into the real world, seen through a camera.
+                There are two ways here: a button on <b>your page</b> that drops your scene into a
+                visitor's room through their phone (everyone does this), and a <b>MERGE Cube</b> you hold
+                in your hand (only when Mr. Sinusas says so).
             </p>
+
             <p class="more">
+                On this page:
+                <a href="#ar1">AR on your page</a> ·
+                <a href="#merge">On a MERGE Cube</a> ·
                 <a href="#help">If something goes wrong</a>
             </p>
         </header>
@@ -40,15 +46,197 @@
 
         <main>
 
+            <!-- ================= Part 1: AR on your page ================= -->
+
+            <div class="part" id="on-your-page">
+                <h2>AR on your page</h2>
+                <p>Everyone. No account, no app: your page does it.</p>
+            </div>
+
             <!-- ===== Step 1 ===== -->
-            <section class="step merge" id="ar1">
+            <section class="step web" id="ar1">
                 <div class="number">1</div>
                 <div class="content columns">
                     <div>
+                        <h2>Turn on AR in your model's code</h2>
+                        <ol>
+                            <li>Open <code>blackbox.html</code> in TextEdit and find your
+                                <code>&lt;model-viewer</code> … <code>&lt;/model-viewer&gt;</code> from step 4 of the 3D guide.</li>
+                            <li>Select from <code>&lt;model-viewer</code> down to <code>&lt;/model-viewer&gt;</code>, and
+                                paste the <b>HTML</b> box over it. Keep the <code>&lt;script&gt;</code> line above it
+                                and your Play / Pause button below it.</li>
+                            <li>Paste the <b>CSS</b> box at the end of your <code>style.css</code>.</li>
+                            <li>Save both.</li>
+                        </ol>
+                        <div class="box">
+                            <h3>No button on your Mac? Good!</h3>
+                            <p>Macs can't do AR, so the button stays hidden there. It shows on phones and tablets
+                                that can, once your page is on the web with
+                                <a href="https://sinusas.github.io/publish/" target="_blank">GitHub Pages</a>.</p>
+                        </div>
+                        <details>
+                            <summary>What's new in this code?</summary>
+                            <div class="table-scroll">
+                                <table>
+                                    <tr><th>Code</th><th>What it does</th></tr>
+                                    <tr><td><code>ar</code></td><td>NEW: lets phones and tablets that can do AR open your scene in AR.</td></tr>
+                                    <tr><td><code>ar-modes="webxr scene-viewer quick-look"</code></td><td>NEW: the AR viewers to try, in order: Chrome's own on Android
+                                        (<b>webxr</b>), Google's app on Android (<b>scene-viewer</b>), and Apple's on iPhone and iPad (<b>quick-look</b>).</td></tr>
+                                    <tr><td><code>slot="ar-button"</code></td><td>NEW: puts <b>your</b> button where model-viewer's small AR icon would go.</td></tr>
+                                    <tr><td><code>position: absolute</code></td><td>NEW: places the button on top of the viewer, measured from its edges.</td></tr>
+                                    <tr><td><code>bottom: 16px; left: 50%</code></td><td>16px up from the viewer's bottom edge, and its left edge in the middle.</td></tr>
+                                    <tr><td><code>transform: translateX(-50%)</code></td><td>NEW: slides it back by half its own width, so it's centered.</td></tr>
+                                    <tr><td><code>qrcode(0, "M")</code></td><td>Step 2's QR code. <code>0</code>: it picks the size. <code>"M"</code>: it still scans with a smudge on it.
+                                        <code>createSvgTag(4, 8)</code>: 4px squares and an 8px white edge.</td></tr>
+                                </table>
+                            </div>
+                        </details>
+                    </div>
+                    <div>
+                        <div class="code change">
+                            <div class="change-note">✏️ Optional: click the red part to change the button's words, then Copy.</div>
+                            <div class="code-label">HTML <button class="copy-button" data-copy="ar-html">Copy</button></div>
+                            <pre id="ar-html" class="wrap">&lt;!-- Your scene: drag to spin, scroll to zoom, and AR on phones and tablets --&gt;
+&lt;model-viewer id="scene" src="media/model.glb"
+    alt="My 3D scene of the black box"
+    camera-controls autoplay shadow-intensity="0.6"
+    ar ar-modes="webxr scene-viewer quick-look"&gt;
+    &lt;button slot="ar-button" class="ar-button"&gt;<mark class="change" data-field="ar-words" contenteditable="plaintext-only" spellcheck="false">See it in your room</mark>&lt;/button&gt;
+&lt;/model-viewer&gt;</pre>
+                        </div>
+                        <div class="code">
+                            <div class="code-label">CSS <button class="copy-button" data-copy="ar-css">Copy</button></div>
+                            <pre id="ar-css">/* The AR button, at the bottom middle of the 3D viewer.
+   Only phones and tablets that can do AR show it. */
+.ar-button {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 24px;
+    border: none;
+    border-radius: 999px;   /* round ends */
+    background-color: var(--accent);
+    color: var(--background);
+    font-family: var(--heading-font);
+    font-size: 18px;
+}</pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ===== Step 2 ===== -->
+            <section class="step web" id="ar2">
+                <div class="number">2</div>
+                <div class="content columns">
+                    <div>
+                        <h2>Add a QR code</h2>
+                        <p>Most visitors open your page on a computer. A QR code lets them point their phone at the
+                            screen and open your page there, where the AR button works.</p>
+                        <ol>
+                            <li>Paste the <b>HTML</b> box in <code>blackbox.html</code>, under your Play / Pause button.</li>
+                            <li>Paste the <b>CSS</b> box at the end of your <code>style.css</code>.</li>
+                            <li>Save both, and reload your page in Chrome: a QR code appears.</li>
+                        </ol>
+                        <div class="box warning">
+                            <h3>The QR code only works online</h3>
+                            <p>It's a picture of the page's <b>address</b>. On your Mac that's a file on your Mac
+                                (<code>file:///Users/…</code>), which no phone can open. On GitHub Pages it's your real
+                                web address, so it works there. Nothing to change: it updates itself.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="code">
+                            <div class="code-label">HTML <button class="copy-button" data-copy="qr-html">Copy</button></div>
+                            <pre id="qr-html" class="wrap">&lt;!-- A QR code of this page: a phone that scans it opens your page --&gt;
+&lt;div class="qr-box"&gt;
+    &lt;div id="qr"&gt;&lt;/div&gt;
+    &lt;p&gt;Scan me with a phone to see my scene in AR.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- NEW: a JavaScript library that draws QR codes, then the code that uses it --&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+    // location.href is this page's address
+    const qr = qrcode(0, "M");
+    qr.addData(location.href);
+    qr.make();
+    document.getElementById("qr").innerHTML = qr.createSvgTag(4, 8);
+&lt;/script&gt;</pre>
+                        </div>
+                        <div class="code">
+                            <div class="code-label">CSS <button class="copy-button" data-copy="qr-css">Copy</button></div>
+                            <pre id="qr-css">/* The QR code: big enough for a phone to scan */
+.qr-box svg {
+    width: 160px;
+    height: 160px;
+}</pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ===== Step 3 ===== -->
+            <section class="step web" id="ar3">
+                <div class="number">3</div>
+                <div class="content">
+                    <div class="columns">
+                        <div>
+                            <h2>Try it on a phone</h2>
+                            <ol>
+                                <li>Put your page on the web with the
+                                    <a href="https://sinusas.github.io/publish/" target="_blank">GitHub Pages guide</a>
+                                    (or update it, if it's already there).</li>
+                                <li>Open your page on a computer and scan your QR code with a phone (when Mr. Sinusas
+                                    says phones are OK), or type your page's address into the phone.</li>
+                                <li>Tap your button, point the phone at the floor or a table, and move it slowly
+                                    until your scene appears. Walk around it!</li>
+                            </ol>
+                        </div>
+                        <div class="box">
+                            <h3>Too big or too small?</h3>
+                            <p>AR shows your scene at its real size, as Maya measured it, so it might be the size of
+                                a house or a bug. Pinch with two fingers to resize it.</p>
+                        </div>
+                    </div>
+                    <div class="table-scroll">
+                        <table>
+                            <tr><th>On a…</th><th>What happens</th></tr>
+                            <tr><td>Android phone or tablet (Chrome)</td><td>The scene sits in your room and its
+                                animation plays. Most newer Android phones can do it.</td></tr>
+                            <tr><td>iPhone or iPad</td><td>Apple's AR viewer opens with your scene in your room,
+                                but it <b>doesn't move</b>: Apple's viewer gets a still copy of your model.</td></tr>
+                            <tr><td>Mac, Chromebook or other computer</td><td>No AR button: spin and zoom it with the
+                                mouse, or scan the QR code with a phone.</td></tr>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ================= Part 2: MERGE Cube ================= -->
+
+            <div class="part" id="merge">
+                <h2>On a MERGE Cube</h2>
+                <div class="box alert">
+                    <h3>Only when Mr. Sinusas says so</h3>
+                    <p>MERGE is on hold for now. When it's on, Mr. Sinusas gives you our Lab Code in class:
+                        it's never on this page.</p>
+                </div>
+            </div>
+
+            <!-- ===== M1 ===== -->
+            <section class="step merge" id="m1">
+                <div class="number">M1</div>
+                <div class="content columns">
+                    <div>
                         <h2>Find your model.glb</h2>
-                        <p>MERGE takes the same <code>model.glb</code> you made for your web page in step 3 of the
-                            3D guide. It's in your Downloads folder (and a copy is in your website's media folder).</p>
-                        <p>Check that it's there: copy and paste the <b>find my model</b> box into Terminal and
+                        <p>MERGE takes the same <code>model.glb</code> as your page. It's in your Downloads folder,
+                            and a copy is in your website's <code>media</code> folder.</p>
+                        <p>Check that it's there: copy the <b>find my model</b> box, paste it into Terminal and
                             press <kbd>Return</kbd>.</p>
                         <p class="small">"No such file or directory"? Do steps 1 and 2 of the <a href="index.html">3D guide</a> first.</p>
                     </div>
@@ -62,9 +250,9 @@
             </section>
 
 
-            <!-- ===== Step 2 ===== -->
-            <section class="step merge" id="ar2">
-                <div class="number">2</div>
+            <!-- ===== M2 ===== -->
+            <section class="step merge" id="m2">
+                <div class="number">M2</div>
                 <div class="content columns">
                     <div>
                         <h2>Join our MERGE Lab</h2>
@@ -77,17 +265,17 @@
                     </div>
                     <div class="box warning">
                         <h3>30 people at a time</h3>
-                        <p>Our Lab fits 30 people at once, across every class. When you're done, <b>End Session</b> (see the end of this page), so the
-                            next class can get in.</p>
+                        <p>Our Lab fits 30 people at once, across every class. When you're done, <b>End Session</b>
+                            (see the end of this part), so the next class can get in.</p>
                         <p>Everyone shares one library, so everyone sees everyone's uploads. Only touch your own.</p>
                     </div>
                 </div>
             </section>
 
 
-            <!-- ===== Step 3 ===== -->
-            <section class="step merge" id="ar3">
-                <div class="number">3</div>
+            <!-- ===== M3 ===== -->
+            <section class="step merge" id="m3">
+                <div class="number">M3</div>
                 <div class="content columns">
                     <div>
                         <h2>Upload your model</h2>
@@ -108,17 +296,16 @@
                         <ul>
                             <li>Is it all there, with its colors?</li>
                             <li>Does the animation play?</li>
-                            <li>Something wrong? Write down what you see and tell Mr. Sinusas: this is new for Mr. S. too,
-                                and your report helps everyone.</li>
+                            <li>Something wrong? Write down what you see and tell Mr. Sinusas: your report helps everyone.</li>
                         </ul>
                     </div>
                 </div>
             </section>
 
 
-            <!-- ===== Step 4 ===== -->
-            <section class="step merge" id="ar4">
-                <div class="number">4</div>
+            <!-- ===== M4 ===== -->
+            <section class="step merge" id="m4">
+                <div class="number">M4</div>
                 <div class="content columns">
                     <div>
                         <h2>Hold it on a MERGE Cube</h2>
@@ -128,15 +315,14 @@
                             <li>Hold a MERGE Cube in front of your MacBook's camera, about an arm's length away. Your black
                                 box appears on it. Turn the cube to look all around it.</li>
                         </ol>
-                        <p class="small">Cubes are shared: pass it on when you're done. No cube? Try the other ways
-                            MERGE offers, like moving your head or hands in front of the camera.</p>
+                        <p class="small">Cubes are shared: pass it on when you're done.</p>
                     </div>
                     <div class="box">
                         <h3>Make it yours in MERGE</h3>
                         <ul>
-                            <li><b>Too big or too small on the cube?</b> Fix it in MERGE: pinch to resize (on a phone or
-                                tablet), or look under <b>Edit</b> for a size setting. Still wrong? Tell Mr. S.</li>
-                            <li><b>Labels:</b> if MERGE lets you add labels to your object, label what goes <b>in</b> to your
+                            <li><b>Too big or too small on the cube?</b> Look under <b>Edit</b> for a size setting.
+                                Still wrong? Tell Mr. S.</li>
+                            <li><b>Labels:</b> if MERGE lets you add labels, label what goes <b>in</b> to your
                                 black box and what comes <b>out</b>, like your diagram does.</li>
                         </ul>
                     </div>
@@ -144,15 +330,15 @@
             </section>
 
 
-            <!-- ===== Step 5 ===== -->
-            <section class="step merge" id="ar5">
-                <div class="number">5</div>
+            <!-- ===== M5 ===== -->
+            <section class="step merge" id="m5">
+                <div class="number">M5</div>
                 <div class="content columns">
                     <div>
-                        <h2>Get your link and QR code</h2>
+                        <h2>Get your MERGE link and QR code</h2>
                         <ol>
                             <li>On your model, click <b>Share</b>. A link and a QR code pop up.</li>
-                            <li>Click <b>Copy Link</b>, and paste it into a new <b>TextEdit</b> window or a <b>Stickies</b> note for now.</li>
+                            <li>Click <b>Copy Link</b>, and paste it into a <b>Stickies</b> note for now.</li>
                             <li>Save the QR code: right-click it, choose <b>Save Image As…</b>, go to your website's
                                 <code>media</code> folder and name it <code>merge-qr.png</code>.</li>
                             <li>No <b>Save Image As…</b>? Take a picture of it instead: press <kbd>⌘ Cmd</kbd> + <kbd>Shift</kbd> +
@@ -172,36 +358,36 @@
             </section>
 
 
-            <!-- ===== Step 6 ===== -->
-            <section class="step web" id="ar6">
-                <div class="number">6</div>
+            <!-- ===== M6 ===== -->
+            <section class="step merge" id="m6">
+                <div class="number">M6</div>
                 <div class="content">
                     <div class="columns">
                         <div>
-                            <h2>Put it on your page</h2>
+                            <h2>Put the MERGE button on your page</h2>
                             <ol>
-                                <li>Paste the HTML in <code>blackbox.html</code>, right under your 3D model.</li>
-                                <li>Replace <code>PASTE-YOUR-MERGE-LINK-HERE</code> with your link. Keep the quotes.</li>
-                                <li>Paste the CSS at the end of your <code>style.css</code>.</li>
+                                <li>Paste the <b>HTML</b> box in <code>blackbox.html</code>, under your QR code from step 2.</li>
+                                <li>Click the red part and paste your MERGE link over it, then Copy. Keep the quotes.</li>
+                                <li>Paste the <b>CSS</b> box at the end of your <code>style.css</code>.</li>
                                 <li>Save both, reload your page in Chrome, and click your new button.</li>
                             </ol>
-                            <p>The button is just a link, <code>&lt;a href&gt;</code>, dressed up by CSS to look like a button.
+                            <p>This button is just a link, <code>&lt;a href&gt;</code>, dressed up by CSS to look like a button.
                                 It uses <b>your</b> palette's variables, so it matches your page.</p>
                         </div>
                         <div>
                             <div class="code change">
                                 <div class="change-note">✏️ Click the red part and paste <b>your</b> MERGE link, then Copy. Keep the quotes.</div>
-                                <div class="code-label">HTML <button class="copy-button" data-copy="ar-html">Copy</button></div>
-                                <pre id="ar-html" class="wrap">&lt;!-- My scene in AR, on MERGE --&gt;
+                                <div class="code-label">HTML <button class="copy-button" data-copy="merge-html">Copy</button></div>
+                                <pre id="merge-html" class="wrap">&lt;!-- My scene on a MERGE Cube --&gt;
 &lt;p&gt;
-    &lt;a class="ar-button" href="<mark class="change" data-field="merge-link" contenteditable="plaintext-only" spellcheck="false">PASTE-YOUR-MERGE-LINK-HERE</mark>" target="_blank"&gt;See it in AR&lt;/a&gt;
+    &lt;a class="merge-button" href="<mark class="change" data-field="merge-link" contenteditable="plaintext-only" spellcheck="false">PASTE-YOUR-MERGE-LINK-HERE</mark>" target="_blank"&gt;Open it in MERGE&lt;/a&gt;
 &lt;/p&gt;
-&lt;img class="qr" src="media/merge-qr.png" alt="QR code: scan it with a phone to open my 3D scene in AR"&gt;</pre>
+&lt;img class="merge-qr" src="media/merge-qr.png" alt="QR code: scan it with a phone to open my 3D scene in MERGE"&gt;</pre>
                             </div>
                             <div class="code">
-                                <div class="code-label">CSS <button class="copy-button" data-copy="ar-css">Copy</button></div>
-                                <pre id="ar-css">/* A link that looks like a button */
-.ar-button {
+                                <div class="code-label">CSS <button class="copy-button" data-copy="merge-css">Copy</button></div>
+                                <pre id="merge-css">/* A link that looks like a button */
+.merge-button {
     display: inline-block;     /* padding works on it */
     padding: 12px 24px;
     border-radius: 999px;      /* round "pill" ends */
@@ -211,12 +397,12 @@
     text-decoration: none;     /* no underline */
 }
 
-.ar-button:hover {
+.merge-button:hover {
     background-color: var(--text);
 }
 
-/* The QR code: small enough to sit beside your text */
-.qr {
+/* MERGE's QR code: big enough for a phone to scan */
+.merge-qr {
     width: 160px;
 }</pre>
                             </div>
@@ -225,12 +411,10 @@
                     <div class="table-scroll">
                         <table>
                             <tr><th>Make it yours</th><th>How</th></tr>
-                            <tr><td>The words on the button</td><td>Change <code>See it in AR</code>: "Hold my black box", "Open in MERGE"…</td></tr>
+                            <tr><td>The words on the button</td><td>Change <code>Open it in MERGE</code>: "Hold my black box"…</td></tr>
                             <tr><td>Its colors</td><td>Swap the variables: <code>var(--text)</code> behind it, <code>var(--accent)</code> on hover.</td></tr>
                             <tr><td>Its shape</td><td><code>border-radius: 8px</code> for soft corners, <code>0</code> for square.</td></tr>
-                            <tr><td>Bigger or smaller</td><td>Change the <code>padding</code>, or add <code>font-size: 24px;</code></td></tr>
                             <tr><td><code>target="_blank"</code></td><td>NEW: opens the link in a new tab, so your page stays open in the first one.</td></tr>
-                            <tr><td>The QR code's size</td><td>Change <code>width</code> in <code>.qr</code>. Big enough to scan from a phone: at least 120px.</td></tr>
                         </table>
                     </div>
                 </div>
@@ -257,16 +441,26 @@
                     <div class="table-scroll">
                         <table>
                             <tr><th>What you see</th><th>What to do</th></tr>
-                            <tr><td>The Lab is full</td><td>30 people are in. Wait a minute, or ask Mr. Sinusas to end the old sessions.</td></tr>
-                            <tr><td>Mine is called "model"</td><td>Open it, click <b>Edit</b> and type our name pattern (step 3).</td></tr>
-                            <tr><td>No Uploader in Apps</td><td>Check <b>Lab Session</b> shows at the top right (step 2). If it does, tell Mr. Sinusas.</td></tr>
-                            <tr><td>MERGE won't take my file</td><td>Try <code>my-scene.fbx</code> from your Downloads instead, and tell Mr. Sinusas what it said.</td></tr>
-                            <tr><td>My model is white or gray</td><td>Used the character? <a href="index.html#textures">Check his pictures</a>, then make your files again (3D guide, steps 2 and 3).</td></tr>
-                            <tr><td>It doesn't move</td><td>Check it plays in Blender. If it does there but not in MERGE, tell Mr. Sinusas.</td></tr>
+                            <tr><td>No AR button on my Mac</td><td>That's right: Macs can't do AR. Try it on a phone (step 3).</td></tr>
+                            <tr><td>No AR button on a phone either</td><td>Is it your page on GitHub Pages, not a file? Is the button inside
+                                <code>&lt;model-viewer&gt;</code> … <code>&lt;/model-viewer&gt;</code>, with <code>slot="ar-button"</code>?
+                                Some older phones can't do AR at all: try another.</td></tr>
+                            <tr><td>The button is in the top left corner, or under the viewer</td><td>The CSS isn't in <code>style.css</code>,
+                                or the class name is spelled differently in the HTML.</td></tr>
+                            <tr><td>My 3D viewer is gone</td><td>Something got cut when you pasted. Compare your code with the HTML box
+                                in step 1, from <code>&lt;model-viewer</code> to <code>&lt;/model-viewer&gt;</code>.</td></tr>
+                            <tr><td>It doesn't move on an iPhone</td><td>That's Apple's AR viewer: it only gets a still copy. It moves on Android.</td></tr>
+                            <tr><td>The QR code opens nothing</td><td>On your Mac it points to a file on your Mac. It works once your page is on GitHub Pages.</td></tr>
+                            <tr><td>No QR code at all</td><td>Check both <code>&lt;script&gt;</code> lines are there, and that
+                                <code>id="qr"</code> is spelled the same in the <code>&lt;div&gt;</code>.</td></tr>
+                            <tr><td>MERGE: the Lab is full</td><td>30 people are in. Wait a minute, or ask Mr. Sinusas to end the old sessions.</td></tr>
+                            <tr><td>MERGE: mine is called "model"</td><td>Open it, click <b>Edit</b> and type our name pattern (M3).</td></tr>
+                            <tr><td>MERGE: no Uploader in Apps</td><td>Check <b>Lab Session</b> shows at the top right (M2). If it does, tell Mr. Sinusas.</td></tr>
+                            <tr><td>MERGE won't take my file</td><td>Tell Mr. Sinusas what it said.</td></tr>
+                            <tr><td>My model is white or gray</td><td>Used the character? <a href="index.html#textures">Get his textures</a>, then make model.glb again (3D guide, step 2).</td></tr>
                             <tr><td>The cube shows nothing</td><td>More light, less glare, and hold it a bit farther away. Keep your fingers off the pictures on its sides.</td></tr>
-                            <tr><td>The link asks visitors to sign in</td><td>Look on your object for a <b>Public</b> or sharing setting, or ask Mr. Sinusas.</td></tr>
-                            <tr><td>The button is plain blue text</td><td>The CSS isn't in <code>style.css</code>, or the class name is spelled differently in the HTML.</td></tr>
-                            <tr><td>The QR picture is broken</td><td>Check its name and that it's in <code>media</code>: <code>ls media</code></td></tr>
+                            <tr><td>The MERGE link asks visitors to sign in</td><td>Look on your object for a <b>Public</b> or sharing setting, or ask Mr. Sinusas.</td></tr>
+                            <tr><td>The MERGE QR picture is broken</td><td>Check its name and that it's in <code>media</code>: <code>ls media</code></td></tr>
                         </table>
                     </div>
                 </div>
