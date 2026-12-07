@@ -121,6 +121,24 @@ cd ~/Downloads</pre>
                                 When it says <b>Done!</b>, a Finder window shows <code>model.glb</code> and the viewer
                                 opens. Drag <code>model.glb</code> onto the viewer and watch it play!</li>
                         </ol>
+                    </div>
+                    <div>
+                        <div class="code">
+                            <!-- NEW: data-copy is a made-up attribute. Names starting with data- are ours to use.
+                                 script.js reads it to know which box to copy. -->
+                            <div class="code-label">Terminal: get ready <button class="copy-button" data-copy="get-ready">Copy</button></div>
+                            <pre id="get-ready" class="wrap">cd ~/Downloads
+curl -O https://sinusas.github.io/3d-scene-to-web/make_glb.sh</pre>
+                        </div>
+                        <div class="code change">
+                            <!-- A red box: something in this code is yours to change before you run it -->
+                            <div class="change-note">✏️ Click the red part and type <b>your</b> .mb file's name, then Copy. The quotes stay.</div>
+                            <div class="code-label">Terminal: make model.glb <button class="copy-button" data-copy="make-command">Copy</button></div>
+                            <pre id="make-command" class="wrap">bash make_glb.sh "<mark class="change" data-field="scene" contenteditable="plaintext-only" spellcheck="false">My Scene.mb</mark>"</pre>
+                        </div>
+                    </div>
+                    <!-- After both columns, so on a narrow screen the button comes after the commands, not before -->
+                    <div class="full">
                         <!-- A link dressed up as a big button (see .next-button in style.css) -->
                         <a class="next-button" href="view.html" target="_blank">See your 3D scene now →</a>
 
@@ -138,21 +156,6 @@ cd ~/Downloads</pre>
                         </details>
                         <p class="small">Something went wrong? It says what. Maya and Blender's own messages are in
                             <code>make_glb.log</code>, in Downloads: show it to Mr. Sinusas.</p>
-                    </div>
-                    <div>
-                        <div class="code">
-                            <!-- NEW: data-copy is a made-up attribute. Names starting with data- are ours to use.
-                                 script.js reads it to know which box to copy. -->
-                            <div class="code-label">Terminal: get ready <button class="copy-button" data-copy="get-ready">Copy</button></div>
-                            <pre id="get-ready" class="wrap">cd ~/Downloads
-curl -O https://sinusas.github.io/3d-scene-to-web/make_glb.sh</pre>
-                        </div>
-                        <div class="code change">
-                            <!-- A red box: something in this code is yours to change before you run it -->
-                            <div class="change-note">✏️ Click the red part and type <b>your</b> .mb file's name, then Copy. The quotes stay.</div>
-                            <div class="code-label">Terminal: make model.glb <button class="copy-button" data-copy="make-command">Copy</button></div>
-                            <pre id="make-command" class="wrap">bash make_glb.sh "<mark class="change" data-field="scene" contenteditable="plaintext-only" spellcheck="false">My Scene.mb</mark>"</pre>
-                        </div>
                     </div>
                     <!-- Spans both columns (see .full in style.css): the script is easier to read wide -->
                     <details class="full">
@@ -417,12 +420,26 @@ video {
                             <li>Paste the <b>shrink</b> box and press <kbd>Return</kbd>. You'll see a line for each picture.</li>
                             <li>Open your page in Chrome: it should look the same.</li>
                         </ol>
-                        <details>
-                            <summary>See the script</summary>
-                            <div class="code">
-                                <div class="code-label">shrink_images.sh</div>
-                                <!-- The script is typed out here, and script.js swaps in the newest copy of the file named in data-file -->
-                                <pre id="shrink-script" class="long load-file" data-file="shrink_images.sh">#!/bin/bash
+                    </div>
+                    <div>
+                        <div class="code change">
+                            <div class="change-note">✏️ Click the red part and type <b>your</b> website folder's name, then Copy. The quotes stay.</div>
+                            <div class="code-label">Terminal: go to your website folder <button class="copy-button" data-copy="go-to-site">Copy</button></div>
+                            <pre id="go-to-site" class="wrap">cd ~/Desktop/"<mark class="change" data-field="folder" contenteditable="plaintext-only" spellcheck="false">blackbox_yourname</mark>"</pre>
+                        </div>
+                        <div class="code">
+                            <div class="code-label">Terminal: shrink <button class="copy-button" data-copy="shrink-command">Copy</button></div>
+                            <pre id="shrink-command" class="wrap">curl -O https://sinusas.github.io/3d-scene-to-web/shrink_images.sh
+bash shrink_images.sh media</pre>
+                        </div>
+                    </div>
+                    <!-- Spans both columns (see .full in style.css), after the commands -->
+                    <details class="full">
+                        <summary>See the script</summary>
+                        <div class="code">
+                            <div class="code-label">shrink_images.sh</div>
+                            <!-- The script is typed out here, and script.js swaps in the newest copy of the file named in data-file -->
+                            <pre id="shrink-script" class="long load-file" data-file="shrink_images.sh">#!/bin/bash
 # shrink_images.sh: make the pictures in a folder smaller, keeping their names and types,
 # so your HTML doesn't change. Each original is moved into an "originals" folder first.
 #
@@ -477,21 +494,8 @@ for f in *.jpg *.jpeg *.png; do
 done
 
 echo "Done. The originals are in $FOLDER/originals"</pre>
-                            </div>
-                        </details>
-                    </div>
-                    <div>
-                        <div class="code change">
-                            <div class="change-note">✏️ Click the red part and type <b>your</b> website folder's name, then Copy. The quotes stay.</div>
-                            <div class="code-label">Terminal: go to your website folder <button class="copy-button" data-copy="go-to-site">Copy</button></div>
-                            <pre id="go-to-site" class="wrap">cd ~/Desktop/"<mark class="change" data-field="folder" contenteditable="plaintext-only" spellcheck="false">blackbox_yourname</mark>"</pre>
                         </div>
-                        <div class="code">
-                            <div class="code-label">Terminal: shrink <button class="copy-button" data-copy="shrink-command">Copy</button></div>
-                            <pre id="shrink-command" class="wrap">curl -O https://sinusas.github.io/3d-scene-to-web/shrink_images.sh
-bash shrink_images.sh media</pre>
-                        </div>
-                    </div>
+                    </details>
                 </div>
             </section>
 
