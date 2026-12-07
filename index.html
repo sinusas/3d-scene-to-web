@@ -70,15 +70,35 @@
                             <h3>Look in Classroom first</h3>
                             <p>Open <b>ePortfolio Webpage: Final</b> and look under <b>Your work</b>. Mr. Sinusas may have
                                 attached your <code>model.glb</code>, <code>animation.mp4</code> or <code>diagram.gif</code>.
-                                Download each one into your <code>media</code> folder, keeping its name. Then paste its
+                                Download each one (it lands in Downloads), then drag it into your <code>media</code> folder,
+                                keeping its name. Then paste its
                                 code: <a href="#step4">model.glb</a>, <a href="#video">animation.mp4</a>,
                                 <a href="#diagram">diagram.gif</a>.</p>
                         </div>
                         <!-- A solid red box, so nobody misses it (see .alert in style.css) -->
                         <div class="box alert">
                             <h3>Used the Mr. Sinusas character?</h3>
-                            <p>Before step 2, paste one more box into Terminal:
-                                <a href="#textures">get his textures</a>. Without it, he comes out gray.</p>
+                            <p>His textures (the pictures that color his face, hair and clothes) aren't inside your
+                                .mb file. Without them, he comes out gray.</p>
+                            <details id="textures">
+                                <summary>Get his textures</summary>
+                                <p>Before step 2, paste this box into Terminal and press <kbd>Return</kbd>. It downloads
+                                    his six textures into Downloads, where step 2 finds them.</p>
+                                <div class="code">
+                                    <div class="code-label">Terminal: get his textures <button class="copy-button" data-copy="get-textures">Copy</button></div>
+                                    <!-- NEW: mkdir -p makes a folder, and any folders on the way to it, if they aren't there yet -->
+                                    <pre id="get-textures" class="wrap">mkdir -p ~/Downloads/MayaProject_wChar/sourceimages
+cd ~/Downloads/MayaProject_wChar/sourceimages
+curl -O https://sinusas.github.io/3d-scene-to-web/textures/Sinusas_Body_Color.jpg
+curl -O https://sinusas.github.io/3d-scene-to-web/textures/Sinusas_Face_Color.jpg
+curl -O https://sinusas.github.io/3d-scene-to-web/textures/Sinusas_Eyeball_Color.jpg
+curl -O https://sinusas.github.io/3d-scene-to-web/textures/Sinusas_Hair_Color.jpg
+curl -O https://sinusas.github.io/3d-scene-to-web/textures/Sinusas_GlassesFrame_Color.jpg
+curl -O https://sinusas.github.io/3d-scene-to-web/textures/Sinusas_Watch_Color.jpg
+cd ~/Downloads</pre>
+                                </div>
+                                <p class="small">Not sure if you already did it? Do it again: it does no harm.</p>
+                            </details>
                         </div>
                     </div>
                 </div>
@@ -116,6 +136,101 @@
                                 <li>Tip: type the first letters of a name and press <kbd>Tab</kbd>: Terminal finishes it.</li>
                             </ul>
                         </details>
+                        <details>
+                            <summary>See the script</summary>
+                            <p class="small">This is everything <code>make_glb.sh</code> does. The lines starting
+                                with <code>#</code> explain the line under them.</p>
+                            <div class="code">
+                                <div class="code-label">make_glb.sh</div>
+                                <!-- The script is typed out here, and script.js swaps in the newest copy of the file named in data-file -->
+                                <pre id="make-script" class="long wrap load-file" data-file="make_glb.sh">#!/bin/bash
+# make_glb.sh: turn your Maya scene into model.glb for your web page, in one go.
+#
+#   bash make_glb.sh "My Scene.mb"
+#
+# What it does:
+#   1. Maya (without opening its window) saves your scene as an FBX file, using maya_to_fbx.py.
+#   2. Blender (also without a window) turns the FBX into model.glb, using blender_to_glb.py.
+# model.glb ends up in the same folder as your .mb. The FBX stays there too.
+#
+# A line starting with # is a comment: a note for people. The computer skips it.
+
+# Where the guide lives on the web. ${SITE:-...} means "use SITE if it's already set, otherwise this".
+SITE="${SITE:-https://sinusas.github.io/3d-scene-to-web}"
+
+# $1 is the first thing you typed after the script's name: your .mb file's name
+scene="$1"
+
+# -z means "is empty": you didn't type a name
+if [ -z "$scene" ]; then
+  echo 'Type your .mb file name after the command, in quotes:  bash make_glb.sh "My Scene.mb"'
+  exit 1         # stop here. 1 means "something went wrong"
+fi
+
+# ! -f means "is not a file": there's no file with that name here
+if [ ! -f "$scene" ]; then
+  echo "Can't find \"$scene\" in this folder. These are the .mb files here:"
+  ls *.mb 2&gt;/dev/null || echo "  (none: are you in Downloads? Type  cd ~/Downloads  first)"
+  exit 1
+fi
+
+# The names of the files it will make. $( ... ) runs a command and uses what it prints.
+folder=$(cd "$(dirname "$scene")" &amp;&amp; pwd)       # the folder your .mb is in
+fbx="$folder/$(basename "${scene%.*}").fbx"     # ${scene%.*} is the name without ".mb": My Scene.fbx
+glb="$folder/model.glb"
+log="$folder/make_glb.log"
+here=$(cd "$(dirname "$0")" &amp;&amp; pwd)             # the folder this script is in
+
+# Download the two scripts this one runs, every time, so you always have the newest
+# (an old copy may have a bug that's fixed). If you're offline, use the copies already here.
+for f in maya_to_fbx.py blender_to_glb.py; do
+  if ! curl -sf -o "$here/$f.new" "$SITE/$f"; then
+    rm -f "$here/$f.new"
+    [ -f "$here/$f" ] || { echo "Couldn't download $f. Are you online?"; exit 1; }
+  else
+    mv "$here/$f.new" "$here/$f"
+  fi
+done
+
+# Where Maya and Blender are installed (the newest Maya, if there are several)
+MAYAPY="${MAYAPY:-$(ls -d /Applications/Autodesk/maya20*/Maya.app/Contents/bin/mayapy 2&gt;/dev/null | tail -1)}"
+BLENDER="${BLENDER:-/Applications/Blender.app/Contents/MacOS/Blender}"
+if [ -z "$MAYAPY" ]; then echo "Can't find Maya in /Applications/Autodesk. Ask Mr. Sinusas."; exit 1; fi
+if [ ! -x "$BLENDER" ]; then echo "Can't find Blender in /Applications. Ask Mr. Sinusas."; exit 1; fi
+
+# Maya and Blender print a lot. &gt;&gt; "$log" 2&gt;&amp;1 sends all of it to make_glb.log instead of
+# the screen, and only the important lines show here. ": &gt;" starts the log empty.
+: &gt; "$log"
+
+echo "1 of 2: Maya is exporting your scene (a minute or two)..."
+rm -f "$fbx"                                    # remove an old FBX, so we know a new one was made
+"$MAYAPY" "$here/maya_to_fbx.py" "$scene" "$fbx" &gt;&gt; "$log" 2&gt;&amp;1
+grep -E "^(Textures|Left out|Material)" "$log" | sed 's/^/   /'   # show what it found
+if [ ! -s "$fbx" ]; then                        # -s means "exists and isn't empty"
+  echo "Maya couldn't export it. Show Mr. Sinusas the end of make_glb.log (in the same folder)."
+  exit 1
+fi
+
+echo "2 of 2: Blender is making model.glb..."
+rm -f "$glb"
+"$BLENDER" -b --python "$here/blender_to_glb.py" -- "$fbx" "$glb" &gt;&gt; "$log" 2&gt;&amp;1
+if [ ! -s "$glb" ]; then
+  echo "Blender couldn't make model.glb. Show Mr. Sinusas the end of make_glb.log (in the same folder)."
+  exit 1
+fi
+
+# du -k gives the size in KB; the math turns it into MB with one decimal
+size=$(du -k "$glb" | cut -f1)
+echo "Done! model.glb ($((size / 1024)).$((size % 1024 * 10 / 1024)) MB) is in $(basename "$folder")."
+echo "Now drag it onto the viewer: $SITE/view.html"
+
+# On a Mac (uname says "Darwin"): show the file and open the viewer
+if [ "$(uname)" = "Darwin" ] &amp;&amp; [ -z "$NO_OPEN" ]; then
+  open -R "$glb"               # a Finder window with model.glb selected, ready to drag
+  open "$SITE/view.html"       # and the viewer, in your browser
+fi</pre>
+                            </div>
+                        </details>
                         <p class="small">Something went wrong? It says what. Maya and Blender's own messages are in
                             <code>make_glb.log</code>, in Downloads: show it to Mr. Sinusas.</p>
                     </div>
@@ -151,22 +266,30 @@ curl -O https://sinusas.github.io/3d-scene-to-web/make_glb.sh</pre>
                                 website folder goes on GitHub, where anyone can see it.</p>
                         </div>
                     </div>
-                    <!-- A picture of the folders, typed as text -->
-                    <pre class="folders">Desktop/
-    <b>blackbox_yourname/</b>      ← your website
-        blackbox.html
-        style.css
-        media/
-            <b>model.glb</b>       ← here
-            photo.jpg
-
-    Downloads/              ← stays on your Mac
-        My Scene.mb
-        my-scene.fbx
-        model.glb
-        make_glb.sh
-        maya_to_fbx.py
-        blender_to_glb.py</pre>
+                    <!-- A picture of the folders: each box is a folder, and what's inside the box is inside that folder -->
+                    <div class="finder">
+                        <p class="small">Each box is a folder. What's inside a box is inside that folder.</p>
+                        <div class="folder">
+                            <div class="folder-name">📁 Downloads <span class="folder-note">stays on your Mac</span></div>
+                            <div class="file">My Scene.mb</div>
+                            <div class="file">My Scene.fbx</div>
+                            <div class="file from">model.glb <span class="folder-note">drag it from here…</span></div>
+                            <div class="file">make_glb.sh, maya_to_fbx.py, blender_to_glb.py, make_glb.log</div>
+                        </div>
+                        <div class="folder">
+                            <div class="folder-name">📁 Desktop</div>
+                            <div class="folder site">
+                                <div class="folder-name">📁 blackbox_yourname <span class="folder-note">your website</span></div>
+                                <div class="file">blackbox.html</div>
+                                <div class="file">style.css</div>
+                                <div class="folder">
+                                    <div class="folder-name">📁 media</div>
+                                    <div class="file to">model.glb <span class="folder-note">…to here</span></div>
+                                    <div class="file">your pictures</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </section>
 
@@ -240,7 +363,7 @@ model-viewer {
                         <h2>Add your animation video</h2>
                         <ol>
                             <li>In Classroom, look under <b>Your work</b> in <b>ePortfolio Webpage: Final</b>: if
-                                <code>animation.mp4</code> is there, download it into <code>media</code> and go to step 3.
+                                <code>animation.mp4</code> is there, download it, drag it from Downloads into <code>media</code> and go to step 3.
                                 If not, open <b>Final Modeling, Animation &amp; Rendering for 3D Scene</b>. Under
                                 <b>Your work</b> is a video Mr. Sinusas made from your renders. Download it.</li>
                             <li>Rename it <code>animation.mp4</code> and put it in your <code>media</code> folder.</li>
@@ -283,7 +406,7 @@ video {
                         <h2>Add your animated diagram</h2>
                         <ol>
                             <li>Is <code>diagram.gif</code> under <b>Your work</b> in <b>ePortfolio Webpage: Final</b>?
-                                Download it into <code>media</code>, paste the black <b>HTML</b> box where it should go, and you're done.</li>
+                                Download it, drag it from Downloads into <code>media</code>, paste the black <b>HTML</b> box where it should go, and you're done.</li>
                             <li>If not: in Classroom, open <b>Animated 2D Diagram of Black Box Model</b> and download your
                                 <code>.psd</code>. Open it in Photoshop.</li>
                             <li><b>File › Export › Save for Web (Legacy)…</b> Pick <b>GIF</b>, set <b>Width</b> to
@@ -395,40 +518,6 @@ bash shrink_images.sh media</pre>
                 </div>
             </section>
 
-            <!-- ===== The Mr. Sinusas character's textures ===== -->
-            <section class="step maya" id="textures">
-                <div class="number">✚</div>
-                <div class="content columns">
-                    <div>
-                        <h2>Used the Mr. Sinusas character? Get his textures</h2>
-                        <p>His textures, the pictures that color his face, hair and clothes, aren't inside your
-                            .mb file. Without them, he comes out gray.</p>
-                        <ol>
-                            <li><b>Before step 2</b>, copy and paste the black <b>get his textures</b> box into
-                                Terminal and press <kbd>Return</kbd>. It downloads his six textures into your Downloads,
-                                where the export finds them.</li>
-                            <li>Then go on with <a href="#step2">step 2</a>.</li>
-                        </ol>
-                        <p class="small">Not sure if you already did it? Do it again: it does no harm.</p>
-                    </div>
-                    <div>
-                        <div class="code">
-                            <div class="code-label">Terminal: get his textures <button class="copy-button" data-copy="get-textures">Copy</button></div>
-                            <!-- NEW: mkdir -p makes a folder, and any folders on the way to it, if they aren't there yet -->
-                            <pre id="get-textures" class="wrap">mkdir -p ~/Downloads/MayaProject_wChar/sourceimages
-cd ~/Downloads/MayaProject_wChar/sourceimages
-curl -O https://sinusas.github.io/3d-scene-to-web/textures/Sinusas_Body_Color.jpg
-curl -O https://sinusas.github.io/3d-scene-to-web/textures/Sinusas_Face_Color.jpg
-curl -O https://sinusas.github.io/3d-scene-to-web/textures/Sinusas_Eyeball_Color.jpg
-curl -O https://sinusas.github.io/3d-scene-to-web/textures/Sinusas_Hair_Color.jpg
-curl -O https://sinusas.github.io/3d-scene-to-web/textures/Sinusas_GlassesFrame_Color.jpg
-curl -O https://sinusas.github.io/3d-scene-to-web/textures/Sinusas_Watch_Color.jpg
-cd ~/Downloads</pre>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
             <!-- ===== Troubleshooting ===== -->
             <section class="step help" id="help">
                 <div class="number">?</div>
@@ -440,7 +529,7 @@ cd ~/Downloads</pre>
                             <tr><td>"No such file or directory"</td><td>A name is spelled differently. Type <code>ls</code> to see the real names, and use <kbd>Tab</kbd> to finish them.</td></tr>
                             <tr><td>Empty box on your page</td><td>Normal until your page is on GitHub. Use the <a href="view.html">viewer</a> to see it now.</td></tr>
                             <tr><td>Everything is white or gray</td><td>Do step 2 again: the script translates the materials.</td></tr>
-                            <tr><td>The character is white or gray</td><td>Paste the <a href="#textures">get his textures</a> box, then do step 2 again.</td></tr>
+                            <tr><td>The character is white or gray</td><td>Open <a href="#textures">Get his textures</a> in step 1, paste that box, then do step 2 again.</td></tr>
                             <tr><td>Scene is tiny</td><td>Something is far from the rest, like a huge floor. Hide or delete it in Maya, save, then step 2 again.</td></tr>
                             <tr><td>Nothing moves</td><td>Check your timeline's start and end in Maya, save, then step 2 again.</td></tr>
                             <tr><td>A picture looks blurry after shrinking</td><td>Copy its original from <code>media/originals</code> back into <code>media</code>.</td></tr>

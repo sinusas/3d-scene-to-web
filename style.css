@@ -336,6 +336,11 @@ pre {
 }
 
 /* Terminal commands wrap onto the next line, so you can see the whole thing */
+/* Comments in a script: green, like in a code editor */
+.comment {
+  color: #7ee787;
+}
+
 .wrap {
   white-space: pre-wrap;     /* NEW: keep the spaces like <pre>, but allow wrapping */
   overflow-wrap: anywhere;   /* NEW: break at a space if it can, inside a long path if it must */
@@ -360,20 +365,49 @@ pre {
 }
 
 
-/* ---------- The folder picture in step 4 ---------- */
+/* ---------- The folder picture in step 3: folders drawn as boxes inside boxes ---------- */
 
-.folders {
-  background-color: var(--panel);
-  color: var(--text);
-  border: 1px solid var(--line);
+.finder .folder {
+  border: 2px solid var(--line);
   border-radius: 10px;
-  padding: 12px 16px;
-  font-size: 14px;
-  line-height: 1.6;
+  background-color: var(--panel);
+  padding: 8px 12px;
+  margin-bottom: 12px;
 }
 
-.folders b {
+/* A folder inside a folder: white, so you can see where each one starts and ends */
+.finder .folder .folder {
+  background-color: white;
+  margin: 8px 0 0 0;
+}
+
+.finder .site {
+  border-color: var(--web);
+}
+
+.folder-name {
+  font-weight: 700;
+}
+
+.file {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 14px;
+  padding: 2px 0 2px 24px;
+}
+
+/* The model.glb you drag, and where it goes */
+.file.from,
+.file.to {
   color: var(--web);
+  font-weight: 700;
+}
+
+.folder-note {
+  font-family: system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  color: #667085;
+  margin-left: 6px;
 }
 
 
@@ -656,6 +690,24 @@ summary {
   cursor: pointer;
   font-weight: 600;
   color: var(--maya);
+}
+
+/* In the red box: white, and a dark code box with room around it */
+.alert summary {
+  color: white;
+  text-decoration: underline;
+}
+
+.alert .code {
+  margin-top: 10px;
+}
+
+.alert kbd {
+  color: #111;
+}
+
+.alert .small {
+  color: white;
 }
 
 details[open] summary {

@@ -29,6 +29,7 @@ async function loadFile(box) {
     const response = await fetch(box.dataset.file);   // ask for the file, and wait for it
     if (!response.ok) throw new Error(response.status);
     box.textContent = await response.text();
+    showComments(box);
   } catch (error) {
     if (box.textContent.trim() !== "Loading…") return;   // the script is already typed out in the page: keep it
     // Couldn't show it here (for example, a page opened from your disk): link to the file instead
@@ -41,8 +42,31 @@ async function loadFile(box) {
   }
 }
 
+// Color the comments (# to the end of a line) so they stand apart from the commands.
+// A # inside quotes or right after $ (like "$#") isn't a comment, so only a # at the start
+// of a line or after a space counts.
+function showComments(box) {
+  const lines = box.textContent.split("\n");
+  box.textContent = "";
+  lines.forEach(function (line, i) {
+    const at = line.search(/(^|\s)#(?!!)/);
+    const start = at < 0 ? -1 : line.indexOf("#", at);
+    if (start < 0 || /["']/.test(line.slice(0, start).replace(/"[^"]*"|'[^']*'/g, "")) ) {
+      box.append(line);
+    } else {
+      box.append(line.slice(0, start));
+      const comment = document.createElement("span");
+      comment.className = "comment";
+      comment.textContent = line.slice(start);
+      box.append(comment);
+    }
+    if (i < lines.length - 1) box.append("\n");
+  });
+}
+
 for (const box of document.querySelectorAll(".load-file")) {
-  loadFile(box);
+  showComments(box);     // the copy typed into the page, right away
+  loadFile(box);         // then the newest copy of the file, if the page is online
 }
 
 
@@ -74,3 +98,14 @@ for (const part of document.querySelectorAll("mark.change")) {
     try { localStorage.setItem("change-" + field, text); } catch (error) {}
   });
 }
+
+
+// 4. A link to something folded away (like #textures) opens the fold, so you see what it points to
+
+function openTarget() {
+  const target = location.hash && document.querySelector(location.hash);
+  if (target && target.tagName === "DETAILS") target.open = true;
+}
+
+openTarget();                                         // when the page opens with #textures in its address
+window.addEventListener("hashchange", openTarget);   // and when you click a link to it

@@ -12,7 +12,7 @@ const dropMessage = document.getElementById("drop-message");
 // Show one file in the viewer
 function show(file) {
   if (!file.name.toLowerCase().endsWith(".glb")) {
-    dropMessage.textContent = "That's " + file.name + ". Drop your model.glb (from step 3 of the guide).";
+    dropMessage.textContent = "That's " + file.name + ". Drop your model.glb (from step 2 of the guide).";
     return;
   }
   scene.src = URL.createObjectURL(file);   // a temporary web address for the file on your Mac
