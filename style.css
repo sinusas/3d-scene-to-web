@@ -336,6 +336,15 @@ pre {
   max-height: 300px;
 }
 
+/* Something in a two-column step that spans both columns */
+.full {
+  grid-column: 1 / -1;     /* NEW: from the first column line to the last */
+}
+
+.full .long {
+  max-height: 520px;       /* wide, so it can show more */
+}
+
 /* Terminal commands wrap onto the next line, so you can see the whole thing */
 /* Comments in a script: green, like in a code editor */
 .comment {

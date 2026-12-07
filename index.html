@@ -136,14 +136,33 @@ cd ~/Downloads</pre>
                                 <li>Tip: type the first letters of a name and press <kbd>Tab</kbd>: Terminal finishes it.</li>
                             </ul>
                         </details>
-                        <details>
-                            <summary>See the script</summary>
-                            <p class="small">This is everything <code>make_glb.sh</code> does. The lines starting
-                                with <code>#</code> explain the line under them.</p>
-                            <div class="code">
-                                <div class="code-label">make_glb.sh</div>
-                                <!-- The script is typed out here, and script.js swaps in the newest copy of the file named in data-file -->
-                                <pre id="make-script" class="long wrap load-file" data-file="make_glb.sh">#!/bin/bash
+                        <p class="small">Something went wrong? It says what. Maya and Blender's own messages are in
+                            <code>make_glb.log</code>, in Downloads: show it to Mr. Sinusas.</p>
+                    </div>
+                    <div>
+                        <div class="code">
+                            <!-- NEW: data-copy is a made-up attribute. Names starting with data- are ours to use.
+                                 script.js reads it to know which box to copy. -->
+                            <div class="code-label">Terminal: get ready <button class="copy-button" data-copy="get-ready">Copy</button></div>
+                            <pre id="get-ready" class="wrap">cd ~/Downloads
+curl -O https://sinusas.github.io/3d-scene-to-web/make_glb.sh</pre>
+                        </div>
+                        <div class="code change">
+                            <!-- A red box: something in this code is yours to change before you run it -->
+                            <div class="change-note">✏️ Click the red part and type <b>your</b> .mb file's name, then Copy. The quotes stay.</div>
+                            <div class="code-label">Terminal: make model.glb <button class="copy-button" data-copy="make-command">Copy</button></div>
+                            <pre id="make-command" class="wrap">bash make_glb.sh "<mark class="change" data-field="scene" contenteditable="plaintext-only" spellcheck="false">My Scene.mb</mark>"</pre>
+                        </div>
+                    </div>
+                    <!-- Spans both columns (see .full in style.css): the script is easier to read wide -->
+                    <details class="full">
+                        <summary>See the script</summary>
+                        <p class="small">This is everything <code>make_glb.sh</code> does. The lines starting
+                            with <code>#</code> explain the line under them.</p>
+                        <div class="code">
+                            <div class="code-label">make_glb.sh</div>
+                            <!-- The script is typed out here, and script.js swaps in the newest copy of the file named in data-file -->
+                            <pre id="make-script" class="long wrap load-file" data-file="make_glb.sh">#!/bin/bash
 # make_glb.sh: turn your Maya scene into model.glb for your web page, in one go.
 #
 #   bash make_glb.sh "My Scene.mb"
@@ -229,26 +248,8 @@ if [ "$(uname)" = "Darwin" ] &amp;&amp; [ -z "$NO_OPEN" ]; then
   open -R "$glb"               # a Finder window with model.glb selected, ready to drag
   open "$SITE/view.html"       # and the viewer, in your browser
 fi</pre>
-                            </div>
-                        </details>
-                        <p class="small">Something went wrong? It says what. Maya and Blender's own messages are in
-                            <code>make_glb.log</code>, in Downloads: show it to Mr. Sinusas.</p>
-                    </div>
-                    <div>
-                        <div class="code">
-                            <!-- NEW: data-copy is a made-up attribute. Names starting with data- are ours to use.
-                                 script.js reads it to know which box to copy. -->
-                            <div class="code-label">Terminal: get ready <button class="copy-button" data-copy="get-ready">Copy</button></div>
-                            <pre id="get-ready" class="wrap">cd ~/Downloads
-curl -O https://sinusas.github.io/3d-scene-to-web/make_glb.sh</pre>
                         </div>
-                        <div class="code change">
-                            <!-- A red box: something in this code is yours to change before you run it -->
-                            <div class="change-note">✏️ Click the red part and type <b>your</b> .mb file's name, then Copy. The quotes stay.</div>
-                            <div class="code-label">Terminal: make model.glb <button class="copy-button" data-copy="make-command">Copy</button></div>
-                            <pre id="make-command" class="wrap">bash make_glb.sh "<mark class="change" data-field="scene" contenteditable="plaintext-only" spellcheck="false">My Scene.mb</mark>"</pre>
-                        </div>
-                    </div>
+                    </details>
                 </div>
             </section>
 
