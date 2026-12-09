@@ -53,10 +53,6 @@ fileInput.addEventListener("change", function () {
 
 
 // The buttons under the viewer
-document.getElementById("play-button").addEventListener("click", function () {
-  scene.paused ? scene.play() : scene.pause();
-});
-
 document.getElementById("picture-button").addEventListener("click", async function () {
   const picture = await scene.toBlob({ mimeType: "image/png" });   // what the viewer shows right now
   const link = document.createElement("a");
