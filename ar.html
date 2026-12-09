@@ -213,6 +213,21 @@
                         </div>
                         <p class="small"><code>target="_blank"</code> opens the link in a new tab, so your page stays open.
                             <code>width="160"</code> keeps the QR code big enough to scan.</p>
+                        <details>
+                            <summary>Another way: copy the QR code itself as code (SVG)</summary>
+                            <p>MERGE draws its QR code as an <b>SVG</b>: a picture made of code. You can copy that code
+                                instead of taking a screenshot.</p>
+                            <ol>
+                                <li>In MERGE's <b>Share</b> window, right-click the QR code and choose <b>Inspect</b>.</li>
+                                <li>In the panel that opens, find the highlighted line that starts with <code>&lt;svg</code>
+                                    (it may be just above the highlighted line).</li>
+                                <li>Right-click that <code>&lt;svg</code> line, then <b>Copy › Copy outerHTML</b>.</li>
+                                <li>In <code>blackbox.html</code>, paste it where the <code>&lt;img …&gt;</code> line goes
+                                    (you don't need the <code>&lt;img&gt;</code> line or <code>ar-qr.png</code> then).</li>
+                                <li>Too big or too small? In the pasted code, change the <code>width</code> and
+                                    <code>height</code> numbers in the first line to <code>160</code>.</li>
+                            </ol>
+                        </details>
                     </div>
                 </div>
             </section>
