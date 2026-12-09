@@ -25,7 +25,7 @@
             </p>
             <ol class="intro">
                 <li><b>On a MERGE Cube</b> (M1 to M5): turn in your MERGE link and your AR photo to <b>3D Model &amp; AR</b>.</li>
-                <li><b>A button, link and/or QR code on your page</b> (M6): visitors open your scene in AR.
+                <li><b>A link and/or QR code on your page</b> (M6): visitors open your scene in AR.
                     It counts toward <b>ePortfolio Webpage: Final</b>.</li>
             </ol>
 
@@ -164,15 +164,15 @@
                 <div class="number">M5</div>
                 <div class="content columns">
                     <div>
-                        <h2>Get your MERGE link and QR code</h2>
+                        <h2>Get your link and QR code</h2>
                         <ol>
                             <li>On your model, click <b>Share</b>. A link and a QR code pop up.</li>
                             <li>Click <b>Copy Link</b>, and paste it into a <b>Stickies</b> note for now.</li>
-                            <li>Save the QR code: right-click it, choose <b>Save Image As…</b>, go to your website's
-                                <code>media</code> folder and name it <code>ar-qr.png</code>.</li>
-                            <li>No <b>Save Image As…</b>? Take a screenshot of it instead: press <kbd>⌘ Cmd</kbd> + <kbd>Shift</kbd> +
-                                    <kbd>5</kbd>, drag a box around it, click <b>Capture</b>. It lands on your Desktop: rename it
-                                    <code>ar-qr.png</code> and move it into <code>media</code>.</li>
+                            <li>Screenshot the QR code: press <kbd>⌘ Cmd</kbd> + <kbd>Shift</kbd> + <kbd>5</kbd>, drag a box
+                                around the QR code, click <b>Capture</b>.</li>
+                            <li>It lands on your Desktop: rename it <code>ar-qr.png</code> and move it into your website's
+                                <code>media</code> folder.</li>
+                            <li>Turn in your link to <b>3D Model &amp; AR</b>.</li>
                         </ol>
                     </div>
                     <div class="box">
@@ -190,64 +190,29 @@
             <!-- ===== M6 ===== -->
             <section class="step merge" id="m6">
                 <div class="number">M6</div>
-                <div class="content">
-                    <div class="columns">
-                        <div>
-                            <h2>Put it on your page</h2>
-                            <ol>
-                                <li>Paste the <b>HTML</b> box in <code>blackbox.html</code>, under your 3D viewer. Use the button, the QR code, or both.</li>
-                                <li>Click the red part and paste your MERGE link over it, then Copy. Keep the quotes.</li>
-                                <li>Paste the <b>CSS</b> box at the end of your <code>style.css</code>.</li>
-                                <li>Save both, reload your page in Chrome, and click your new button.</li>
-                                    <li>Send it to your page: in Terminal, in your webpage folder, paste
-                                        <code>git add . &amp;&amp; git commit -m "Augmented Reality link" &amp;&amp; git push</code>.
-                                        That counts as your update after your first push.</li>
-                            </ol>
-                            <p>This button is just a link, <code>&lt;a href&gt;</code>, dressed up by CSS to look like a button.
-                                It uses <b>your</b> palette's variables, so it matches your page.</p>
-                        </div>
-                        <div>
-                            <div class="code change">
-                                <div class="change-note">✏️ Click the red part and paste <b>your</b> MERGE link, then Copy. Keep the quotes.</div>
-                                <div class="code-label">HTML <button class="copy-button" data-copy="merge-html">Copy</button></div>
-                                <pre id="merge-html" class="wrap">&lt;!-- My scene in Augmented Reality --&gt;
-&lt;p&gt;
-    &lt;a class="ar-button" href="<mark class="change" data-field="merge-link" contenteditable="plaintext-only" spellcheck="false">PASTE-YOUR-LINK-HERE</mark>" target="_blank"&gt;See it in Augmented Reality&lt;/a&gt;
-&lt;/p&gt;
-&lt;img class="ar-qr" src="media/ar-qr.png" alt="QR code: scan it with a phone to see my 3D scene in Augmented Reality"&gt;</pre>
-                            </div>
-                            <div class="code">
-                                <div class="code-label">CSS <button class="copy-button" data-copy="merge-css">Copy</button></div>
-                                <pre id="merge-css">/* A link that looks like a button */
-.ar-button {
-    display: inline-block;     /* padding works on it */
-    padding: 12px 24px;
-    border-radius: 999px;      /* round "pill" ends */
-    background-color: var(--accent);
-    color: var(--background);
-    font-family: var(--heading-font);
-    text-decoration: none;     /* no underline */
-}
-
-.ar-button:hover {
-    background-color: var(--text);
-}
-
-/* The QR code: big enough for a phone to scan */
-.ar-qr {
-    width: 160px;
-}</pre>
-                            </div>
-                        </div>
+                <div class="content columns">
+                    <div>
+                        <h2>Put it on your page</h2>
+                        <ol>
+                            <li>Paste the <b>HTML</b> box in <code>blackbox.html</code>, under your 3D viewer.</li>
+                            <li>Click the red part and paste your link over it, then Copy. Keep the quotes.
+                                Want only the link, or only the QR code? Leave out the other line.</li>
+                            <li>Save, and open <code>blackbox.html</code> in Chrome: click your link, and check the QR code shows.</li>
+                            <li>Send it to your page: in Terminal, in your webpage folder, paste
+                                <code>git add . &amp;&amp; git commit -m "Augmented Reality link" &amp;&amp; git push</code>.
+                                That counts as your update after your first push.</li>
+                        </ol>
                     </div>
-                    <div class="table-scroll">
-                        <table>
-                            <tr><th>Make it yours</th><th>How</th></tr>
-                            <tr><td>The words on the button</td><td>Change <code>See it in Augmented Reality</code>: "Hold my black box"…</td></tr>
-                            <tr><td>Its colors</td><td>Swap the variables: <code>var(--text)</code> behind it, <code>var(--accent)</code> on hover.</td></tr>
-                            <tr><td>Its shape</td><td><code>border-radius: 8px</code> for soft corners, <code>0</code> for square.</td></tr>
-                            <tr><td><code>target="_blank"</code></td><td>NEW: opens the link in a new tab, so your page stays open in the first one.</td></tr>
-                        </table>
+                    <div>
+                        <div class="code change">
+                            <div class="change-note">✏️ Click the red part and paste <b>your</b> link, then Copy. Keep the quotes.</div>
+                            <div class="code-label">HTML <button class="copy-button" data-copy="merge-html">Copy</button></div>
+                            <pre id="merge-html" class="wrap">&lt;!-- My scene in Augmented Reality: a link, and a QR code for phones --&gt;
+&lt;p&gt;&lt;a href="<mark class="change" data-field="merge-link" contenteditable="plaintext-only" spellcheck="false">PASTE-YOUR-LINK-HERE</mark>" target="_blank"&gt;See my scene in Augmented Reality&lt;/a&gt;&lt;/p&gt;
+&lt;img src="media/ar-qr.png" alt="QR code: scan it to see my 3D scene in Augmented Reality" width="160"&gt;</pre>
+                        </div>
+                        <p class="small"><code>target="_blank"</code> opens the link in a new tab, so your page stays open.
+                            <code>width="160"</code> keeps the QR code big enough to scan.</p>
                     </div>
                 </div>
             </section>
