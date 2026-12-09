@@ -34,10 +34,16 @@
                 visitor's room through their phone (everyone does this), and a <b>MERGE Cube</b> you hold
                 in your hand (only when Mr. Sinusas says so).
             </p>
+            <p class="intro">
+                Do this in the webpage folder you put on GitHub. The AR button and QR code count as one of the
+                four moving parts in the rubric (with your 3D model, video and GIF), and sending them to your page
+                counts as your update after your first push.
+            </p>
 
             <p class="more">
                 On this page:
                 <a href="#ar1">AR on your page</a> ·
+                <a href="#ar3">Send it to your page</a> ·
                 <a href="#merge">On a MERGE Cube</a> ·
                 <a href="#help">If something goes wrong</a>
             </p>
@@ -60,7 +66,7 @@
                     <div>
                         <h2>Turn on AR in your model's code</h2>
                         <ol>
-                            <li>Open <code>blackbox.html</code> in TextEdit and find your
+                            <li>Open <code>blackbox.html</code> from your webpage folder (the one you push to GitHub) and find your
                                 <code>&lt;model-viewer</code> … <code>&lt;/model-viewer&gt;</code> from step 4 of the 3D guide.</li>
                             <li>Select from <code>&lt;model-viewer</code> down to <code>&lt;/model-viewer&gt;</code>, and
                                 paste the <b>HTML</b> box over it. Keep the <code>&lt;script&gt;</code> line above it
@@ -138,13 +144,14 @@
                         <ol>
                             <li>Paste the <b>HTML</b> box in <code>blackbox.html</code>, under your Play / Pause button.</li>
                             <li>Paste the <b>CSS</b> box at the end of your <code>style.css</code>.</li>
-                            <li>Save both, and reload your page in Chrome: a QR code appears.</li>
+                            <li>Save both, and open <code>blackbox.html</code> from your folder in Chrome: a QR code appears.
+                                (Scanning it does nothing yet: see the box.)</li>
                         </ol>
                         <div class="box warning">
                             <h3>The QR code only works online</h3>
                             <p>It's a picture of the page's <b>address</b>. On your Mac that's a file on your Mac
                                 (<code>file:///Users/…</code>), which no phone can open. On GitHub Pages it's your real
-                                web address, so it works there. Nothing to change: it updates itself.</p>
+                                web address, so it works there after step 3. Nothing to change: it updates itself.</p>
                         </div>
                     </div>
                     <div>
@@ -182,14 +189,43 @@
             <!-- ===== Step 3 ===== -->
             <section class="step web" id="ar3">
                 <div class="number">3</div>
+                <div class="content columns">
+                    <div>
+                        <h2>Send it to your page</h2>
+                        <ol>
+                            <li>In Terminal, go into your webpage folder: type <code>cd</code> and a space, drag the
+                                folder in from Finder, press <kbd>Return</kbd>.</li>
+                            <li>Paste the box and press <kbd>Return</kbd>: it saves a version and sends it to GitHub.</li>
+                            <li>Wait about a minute, then open your page,
+                                <code>https://USERNAME.github.io/blackbox.html</code>, and reload it
+                                (<kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>). Your QR code is there now.</li>
+                        </ol>
+                        <div class="box">
+                            <h3>Not on GitHub yet?</h3>
+                            <p>Do the <a href="https://sinusas.github.io/publish/" target="_blank">Publish Your Page guide</a>
+                                first (steps 1 to 4), then come back here.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="code">
+                            <div class="code-label">Terminal <button class="copy-button" data-copy="ar-push">Copy</button></div>
+                            <pre id="ar-push" class="wrap">git add . &amp;&amp; git commit -m "AR button and QR code" &amp;&amp; git push</pre>
+                        </div>
+                        <p class="small">It says <code>Everything up-to-date</code> or <code>nothing to commit</code>?
+                            You didn't save in TextEdit, or you edited a copy in another folder.</p>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ===== Step 4 ===== -->
+            <section class="step web" id="ar4">
+                <div class="number">4</div>
                 <div class="content">
                     <div class="columns">
                         <div>
                             <h2>Try it on a phone</h2>
                             <ol>
-                                <li>Put your page on the web with the
-                                    <a href="https://sinusas.github.io/publish/" target="_blank">GitHub Pages guide</a>
-                                    (or update it, if it's already there).</li>
                                 <li>Open your page on a computer and scan your QR code with a phone (when Mr. Sinusas
                                     says phones are OK), or type your page's address into the phone.</li>
                                 <li>Tap your button, point the phone at the floor or a table, and move it slowly
@@ -443,7 +479,7 @@
                     <div class="table-scroll">
                         <table>
                             <tr><th>What you see</th><th>What to do</th></tr>
-                            <tr><td>No AR button on my Mac</td><td>That's right: Macs can't do AR. Try it on a phone (step 3).</td></tr>
+                            <tr><td>No AR button on my Mac</td><td>That's right: Macs can't do AR. Try it on a phone (step 4).</td></tr>
                             <tr><td>No AR button on a phone either</td><td>Is it your page on GitHub Pages, not a file? Is the button inside
                                 <code>&lt;model-viewer&gt;</code> … <code>&lt;/model-viewer&gt;</code>, with <code>slot="ar-button"</code>?
                                 Some older phones can't do AR at all: try another.</td></tr>
@@ -452,7 +488,9 @@
                             <tr><td>My 3D viewer is gone</td><td>Something got cut when you pasted. Compare your code with the HTML box
                                 in step 1, from <code>&lt;model-viewer</code> to <code>&lt;/model-viewer&gt;</code>.</td></tr>
                             <tr><td>It doesn't move on an iPhone</td><td>That's Apple's AR viewer: it only gets a still copy. It moves on Android.</td></tr>
-                            <tr><td>The QR code opens nothing</td><td>On your Mac it points to a file on your Mac. It works once your page is on GitHub Pages.</td></tr>
+                            <tr><td>The QR code opens nothing</td><td>On your Mac it points to a file on your Mac. Scan it on your GitHub page instead (step 3).</td></tr>
+                            <tr><td>My page online doesn't have the AR button or QR code</td><td>Did the push work (step 3)? Wait a minute and reload with
+                                <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>. Still old? Check you edited the <code>blackbox.html</code> in the folder you push.</td></tr>
                             <tr><td>No QR code at all</td><td>Check both <code>&lt;script&gt;</code> lines are there, and that
                                 <code>id="qr"</code> is spelled the same in the <code>&lt;div&gt;</code>.</td></tr>
                             <tr><td>MERGE: wrong password</td><td>Check it's <b>first.last@esums.tech</b>. Changed it and forgot? Ask Mr. Sinusas to reset it.</td></tr>
